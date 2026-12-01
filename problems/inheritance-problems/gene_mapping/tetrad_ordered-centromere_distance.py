@@ -164,36 +164,35 @@ def generate_html_for_pattern(pattern: str, color_dominant: str, color_recessive
 
 #=====================
 #=====================
-def get_octads_table(asci_count_dict, gene_letter):
+def get_octads_table(asci_count_dict: dict, gene_letter: str, *, two_across: bool = False) -> str:
+	"""Show each colored octad beside its count, with one total for the experiment."""
 	color_dominant, color_recessive = bptools.default_color_wheel(2)
+	octads_per_row = 2 if two_across else 1
 	octads_table = ''
 	octads_table += "<h6>Experimental Data</h6>"
-	octads_table += "<p>In the table below, the six different patterns of ordered asci in <i>Neurospora crassa</i> are listed along with the counts found in an experiment.</p>"
+	octads_table += ("<p>In the table below, the six different patterns of ordered asci in "
+		"<i>Neurospora crassa</i> are listed along with the counts found in an experiment.</p>")
 	octads_table += '<table style="border: 1px solid black; border-collapse: collapse;">'
-	octads_table += '<tr><th style="padding: 10px; border: 1px solid gray; background-color: lightgray;">'
-	octads_table += 'Octad'
-	octads_table += '</th>'
-	octads_table += '<th style="padding: 10px; border: 1px solid gray; background-color: lightgray;">'
-	octads_table += 'Asci<br/>Count'
-	octads_table += '</th></tr>'
-	# Generate and print the HTML for each pattern
-	for i, pattern in enumerate(patterns, start=1):
-		new_pattern = pattern.replace('a', gene_letter)
-		octads_table += '<tr><td style="padding: 6px; border: 1px solid gray; '
-		octads_table += 'color: #24341D; background-color: #FFFFFF;">'
-		html_for_pattern = generate_html_for_pattern(new_pattern, color_dominant, color_recessive)
-		octads_table += html_for_pattern
-		octads_table += '</td><td style="padding: 10px; border: 1px solid gray; text-align: right">'
-		octads_table += f'{asci_count_dict[pattern]:,d}&nbsp;'
-		octads_table += '</td></tr>'
-	octads_table += '<tr><td style="padding: 10px; border: 1px solid gray; '
-	octads_table += 'background-color: lightgray; text-align: right;">'
-	octads_table += "<strong>TOTAL</strong>"
-	octads_table += '</td><td style="padding: 10px; border: 1px solid gray; text-align: center">'
+	header = '<th scope="col" style="padding: 10px; border: 1px solid gray; background-color: lightgray;">'
+	octads_table += '<thead><tr>' + (f'{header}Octad</th>{header}Asci<br/>Count</th>' * octads_per_row)
+	octads_table += '</tr></thead><tbody>'
+	for start in range(0, len(patterns), octads_per_row):
+		octads_table += '<tr>'
+		for pattern in patterns[start:start + octads_per_row]:
+			new_pattern = pattern.replace('a', gene_letter)
+			octads_table += '<td style="padding: 6px; border: 1px solid gray; '
+			octads_table += 'color: #24341D; background-color: #FFFFFF;">'
+			octads_table += generate_html_for_pattern(new_pattern, color_dominant, color_recessive)
+			octads_table += '</td><td style="padding: 10px; border: 1px solid gray; text-align: right">'
+			octads_table += f'{asci_count_dict[pattern]:,d}&nbsp;</td>'
+		octads_table += '</tr>'
+	octads_table += '</tbody><tfoot><tr>'
+	octads_table += (f'<th scope="row" colspan="{2 * octads_per_row - 1}" style="padding: 10px; '
+		'border: 1px solid gray; background-color: lightgray; text-align: right;">TOTAL</th>')
+	octads_table += '<td style="padding: 10px; border: 1px solid gray; text-align: center">'
 	total_asci_count = sum(asci_count_dict.values())
 	octads_table += f'{total_asci_count:,d}'
-	octads_table += '</td></tr>'
-	octads_table += '</table>'
+	octads_table += '</td></tr></tfoot></table>'
 	bptools.is_valid_html(octads_table)
 	return octads_table
 
@@ -269,8 +268,9 @@ def make_choices(asci_count_dict, num_choices=6):
 	return list(choices_set), answer_text
 
 #=====================
-def generate_question(N: int, question_type: str, num_choices: int = 6) -> str:
-	"""Generates a formatted question string based on the question type and question number."""
+def generate_question(N: int, question_type: str, num_choices: int = 6,
+		*, two_across: bool = False) -> object | None:
+	"""Generate an ordered-ascus question with an optional two-across table."""
 	# Set up the genetic distance and calculate asci counts
 	# Set precision step based on question type
 	precision_step = 0.05 if question_type == 'mc' else 1.0
@@ -288,7 +288,7 @@ def generate_question(N: int, question_type: str, num_choices: int = 6) -> str:
 	formula = get_formula()
 	gene_letter = gml.get_gene_letters(1)
 	#print(f"GENE LETTER = {gene_letter}")
-	octads_table = get_octads_table(asci_count_dict, gene_letter)
+	octads_table = get_octads_table(asci_count_dict, gene_letter, two_across=two_across)
 	question_text = get_question_text(gene_letter)
 	full_question = background_text + octads_table + formula + question_text
 

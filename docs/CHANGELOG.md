@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01
+
+- Add an optional two-across ordered-octad table for print. The three data rows show
+  all six patterns and their counts under paired column headings, with one total row.
+
 ## 2026-11-18
 
 - Document local chromosome, testcross, and procedure color assignments in
