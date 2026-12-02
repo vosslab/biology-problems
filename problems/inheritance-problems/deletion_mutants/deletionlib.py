@@ -46,8 +46,14 @@ def ensure_most_alphabetical(itemlist: list[str]) -> list[str]:
 #==========================================================
 def generate_deletions(gene_order: list[str]) -> list[list[str]]:
 	min_deletions_list = None
-	for i in range(3):
+	valid_sets = 0
+	while valid_sets < 3:
 		deletions_list = generate_deletions_sub(gene_order)
+		# Each gene needs a distinct pattern to identify its position on the map.
+		profiles = {tuple(gene in row for row in deletions_list) for gene in gene_order}
+		if len(profiles) != len(gene_order):
+			continue
+		valid_sets += 1
 		if min_deletions_list is None or len(deletions_list) < len(min_deletions_list):
 			min_deletions_list = deletions_list
 	return min_deletions_list
@@ -252,8 +258,10 @@ def get_deletion_mutant_steps() -> str:
 	steps += '   <ul><li>Look for deletions that include specific pairs of genes.</li>'
 	steps += '   <li>Identify deletions that exclude certain genes to resolve ambiguities.</li></ul>'
 	steps += ' <li>Step 5: Verify the answer using all of the listed deletions.</li>'
-	steps += '   <ul><li>Deletion questions can be hard to solve, but once you have an answer, it is easy to check if it is correct!</li>'
-	steps += '   <li>Go through each deletion and confirm that the proposed gene order matches the genes included in that deletion.</li>'
+	steps += ('   <ul><li>Deletion questions can be hard to solve, but once you have an answer, '
+		'it is easy to check if it is correct!</li>')
+	steps += ('   <li>Go through each deletion and confirm that the proposed gene order matches '
+		'the genes included in that deletion.</li>')
 	steps += '   <li>If any deletion is inconsistent with the proposed order, your answer is wrong.</li></ul>'
 	steps += '</ul>'
 
@@ -396,12 +404,10 @@ def make_complementation_table(gene_order: list[str], deletions_list: list[list[
 #==========================================================
 #==========================================================
 def make_deletion_evidence(gene_order: list[str], deletions_list: list[list[str]],
-		deletion_colors: dict[str, str], evidence_format: str = 'gene-list') -> str:
-	"""Return the gene-list map or two independently exportable, wrapping evidence panels."""
+		deletion_colors: dict[str, str], evidence_format: str = 'complementation') -> str:
+	"""Return the two evidence panels. The legacy list is rendered in the question text."""
 	if evidence_format == 'gene-list':
-		return (DELETION_MAP_LEGEND + '<div style="max-width: 100%; overflow-x: auto;">'
-			+ make_html_table(gene_order, deletions_list, deletion_colors,
-				include_legend=False) + '</div>')
+		return ''
 	map_panel = '<p style="font-size: 15px; font-weight: bold; margin: 0 0 6px;">Deletion map</p>'
 	map_panel += make_html_table(gene_order, deletions_list, deletion_colors, include_legend=False)
 	panels = [map_panel, make_complementation_table(
@@ -548,7 +554,7 @@ def write_question_text(gene_order: list[str], deletions_list: list[list[str]],
 		)
 
 	# Add the first-letter hint if enabled
-	if first_letter is True:
+	if evidence_format == 'gene-list' and first_letter:
 		question += (
 			f"<p><strong>Hint</strong>: The first gene at the start of the chromosome is "
 			f"<strong>Gene {gene_order[0].upper()}</strong>.</p>"
@@ -567,9 +573,10 @@ def write_question_text(gene_order: list[str], deletions_list: list[list[str]],
 		)
 
 	# Add the final question prompt
-	question += (
-		f"<p>What is the correct order of the {num_genes_word} genes?</p>"
-	)
+	if evidence_format == 'complementation':
+		question += "<p>What is the order of the genes from left to right on the deletion map?</p>"
+	else:
+		question += f"<p>What is the correct order of the {num_genes_word} genes?</p>"
 
 	# Check for invalid newlines in the question
 	if '\n' in question:
@@ -602,18 +609,22 @@ assert insertCommas('ABCDE', 3) == "ABC,DE"
 
 #==========================================================
 #==========================================================
-def generate_fib_answer_variations(gene_order: list[str]) -> list[str]:
+def generate_fib_answer_variations(gene_order: list[str],
+		evidence_format: str = 'gene-list') -> list[str]:
 	"""
 	Generates various answer formats based on the original list of genes.
 
 	Args:
 		gene_order (list[str]): The original list of genes.
+		evidence_format (str): Whether the diagram fixes the reading direction.
 
 	Returns:
 		list[str]: A sorted list of unique answer variations.
 	"""
 	# Generate the base answer by joining the original list of genes
 	base_answer = ''.join(gene_order)
+	if evidence_format == 'complementation':
+		return [base_answer]
 
 	# Generate various base versions
 	base_versions = [
@@ -630,6 +641,18 @@ def generate_fib_answer_variations(gene_order: list[str]) -> list[str]:
 
 	# Deduplicate and sort the results
 	return sorted(set(all_variations))
+
+
+#=====================
+def add_evidence_args(parser: argparse.ArgumentParser, evidence_format: str) -> None:
+	parser.add_argument('-e', '--evidence-format', choices=(evidence_format,),
+		default=evidence_format, help=f'use {evidence_format} evidence')
+	if evidence_format == 'gene-list':
+		parser.add_argument('-F', '--first-letter', dest='first_letter', action='store_true',
+			help='give a hint about the first letter in the gene sequence')
+	parser.add_argument('-N', '--no-first-letter', dest='first_letter', action='store_false',
+		help='omit the first-letter hint')
+	parser.set_defaults(first_letter=None)
 
 
 #=====================

@@ -65,7 +65,7 @@ def generate_gene_list(num_genes: int, shuffle: bool=True) -> list[str]:
 
 #==========================================================
 #==========================================================
-def generate_mc_distractors(answer_gene_order: list[str], num_choices: int):
+def generate_mc_distractors(answer_gene_order: list[str], num_choices: int, *, keep_first: bool = False):
 	"""
 	Generates multiple-choice distractors for a gene order question.
 
@@ -87,8 +87,11 @@ def generate_mc_distractors(answer_gene_order: list[str], num_choices: int):
 		base_gene_order = list(random.choice(list(choices_set)))
 		choice_gene_order = base_gene_order[:]
 
-		# Introduce controlled randomness by swapping adjacent genes
-		index1 = random.randint(2, len(base_gene_order) - 1)  # Avoid the first gene
+		# Swap neighbors to model a misread of two adjacent positions.
+		if not keep_first and attempts == 0:
+			index1 = 1
+		else:
+			index1 = random.randint(2 if keep_first else 1, len(base_gene_order) - 1)
 		index2 = index1 - 1
 		choice_gene_order[index1], choice_gene_order[index2] = choice_gene_order[index2], choice_gene_order[index1]
 
@@ -98,9 +101,11 @@ def generate_mc_distractors(answer_gene_order: list[str], num_choices: int):
 
 	if len(choices_set) < num_choices:
 		num_genes = len(answer_gene_order)
-		# Fixing the first gene, permute the rest
-		max_choices = math.factorial(num_genes - 1)
-		raise ValueError(f"Only able to generate of {len(choices_set)} of {num_choices} choices with {num_genes} genes after {attempts} attempts. Maximum possible is {max_choices}.")
+		max_choices = math.factorial(num_genes - int(keep_first))
+		raise ValueError(
+			f"Generated {len(choices_set)} of {num_choices} choices with {num_genes} genes "
+			f"after {attempts} attempts. Maximum possible is {max_choices}."
+		)
 
 	# Generate the correct answer text
 	answer_text = deletionlib.format_choice(answer_gene_order)
@@ -156,8 +161,7 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 
 	deletion_colors = {''.join(deletion): color_wheel[i] for i, deletion in enumerate(deletions_list)}
 
-	print("Making TABLE")
-	table = deletionlib.make_deletion_evidence(answer_gene_order, deletions_list,
+	evidence = deletionlib.make_deletion_evidence(answer_gene_order, deletions_list,
 		deletion_colors, args.evidence_format)
 
 	# Create the question text based on the original and deleted genes
@@ -166,19 +170,19 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 				deletion_colors, False, args.first_letter,
 				evidence_format=args.evidence_format, question_type=args.question_type)
 
-	# Combine the question and table (if available) into the question text
-	question_text = background + steps + table + question
+	question_text = background + steps + evidence + question
 
 	# Format the question and answer into the final output structure
 	if args.question_type == 'fib':
 		# Collect all possible answer variations
 		print('generate_fib_answer_variations()')
-		answers_list = deletionlib.generate_fib_answer_variations(answer_gene_order)
+		answers_list = deletionlib.generate_fib_answer_variations(answer_gene_order, args.evidence_format)
 		complete_question = bptools.formatBB_FIB_Question(N, question_text, answers_list)
 	else:
 		# Collect all possible distractor variations
 		print('generate_mc_distractors()')
-		choices_list, answer_text = generate_mc_distractors(answer_gene_order, args.num_choices)
+		choices_list, answer_text = generate_mc_distractors(answer_gene_order, args.num_choices,
+			keep_first=args.evidence_format == 'gene-list')
 		complete_question = bptools.formatBB_MC_Question(N, question_text, choices_list, answer_text)
 
 	return complete_question
@@ -211,13 +215,13 @@ def apply_difficulty_defaults(args):
 	if args.num_choices is None:
 		args.num_choices = preset['num_choices']
 	if args.first_letter is None:
-		args.first_letter = preset['first_letter']
+		args.first_letter = args.evidence_format == 'gene-list' and preset['first_letter']
 
 	return args
 
 #==========================================================
 #==========================================================
-def main() -> None:
+def main(evidence_format: str = 'complementation') -> None:
 	"""
 	Main function that orchestrates question generation and file output.
 
@@ -229,7 +233,7 @@ def main() -> None:
 	5. Write all questions to the output file.
 	6. Print stats and status.
 	"""
-	args = parse_arguments()
+	args = parse_arguments(evidence_format)
 	evidence_suffix = 'complementation' if args.evidence_format == 'complementation' else None
 	outfile = bptools.make_outfile(f"{args.num_genes:02d}_genes",
 		evidence_suffix, args.question_type.upper()
@@ -237,27 +241,15 @@ def main() -> None:
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
 #==========================================================
-def parse_arguments() -> argparse.Namespace:
+def parse_arguments(evidence_format: str = 'complementation') -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description="Generate deletion mutant questions.")
 	parser = bptools.add_choice_args(parser, default=None)
 	parser = bptools.add_difficulty_args(parser)
-	parser.add_argument(
-		'-e', '--evidence-format', choices=('gene-list', 'complementation'),
-		default='gene-list', help='show uncovered gene lists (default) or complementation results'
-	)
+	deletionlib.add_evidence_args(parser, evidence_format)
 	parser.add_argument(
 		'-g', '--num-genes', metavar='#', type=int, dest='num_genes',
 		help='number of deleted genes on the chromosome', default=None
 	)
-	parser.add_argument(
-		'-F', '--first-letter', dest='first_letter', action='store_true',
-		help='give a hint about the first letter in the gene sequence'
-	)
-	parser.add_argument(
-		'-N', '--no-first-letter', dest='first_letter', action='store_false',
-		help='do not give a hint about the first letter in the gene sequence'
-	)
-	parser.set_defaults(first_letter=None)
 	parser = bptools.add_question_format_args(
 		parser,
 		types_list=['fib', 'mc'],

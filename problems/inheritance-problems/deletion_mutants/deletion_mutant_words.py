@@ -209,7 +209,7 @@ def get_gene_word_bank(num_genes: int, min_word_bank_size: int) -> list[str]:
 
 #==========================================================
 #==========================================================
-def generate_mc_distractors(answer_gene_order: list[str], num_choices: int):
+def generate_mc_distractors(answer_gene_order: list[str], num_choices: int, *, keep_first: bool = False):
 	"""
 	Generates multiple-choice distractors for a gene order question.
 
@@ -232,46 +232,18 @@ def generate_mc_distractors(answer_gene_order: list[str], num_choices: int):
 	if 0 < len(anagram_set) < 15:
 		print(f"ANAGRAMS: {', '.join(sorted(anagram_set))}")
 
-	# Separate anagrams that share the same first letter
-	first_letter = answer_gene_order[0].upper()
-	good_anagrams = []
-	other_anagrams = []
-	for anagram in sorted(anagram_set):
-		if anagram.startswith(first_letter):
-			good_anagrams.append(anagram)
-		else:
-			other_anagrams.append(anagram)
-
-	# Debug print for short good-anagram lists
-	if 0 < len(good_anagrams) < 15:
-		print(f"GOOD ANAGRAMS: {', '.join(good_anagrams)}")
-
-	# Summary diagnostic output
-	print(
-		f"Found {len(anagram_set)} anagrams and {len(good_anagrams)} good anagrams "
-		f"for {answer_word}.\n"
-	)
+	# Anagrams model putting the right genes in the wrong positions.
+	if keep_first:
+		anagram_set.discard(answer_word[::-1])
+		anagrams = sorted(anagram_set, key=lambda word: (word[0] != answer_word[0], word))
+	else:
+		anagrams = sorted(anagram_set)
+		random.shuffle(anagrams)
 
 	# Generate formatted correct answer text
 	answer_formatted_text = deletionlib.format_choice(answer_gene_order)
 
-	# Collect all formatted choices
-	choices_list: list[str] = []
-
-	# Fill the distractor choices from similar (good) anagrams
-	for word in good_anagrams:
-		formatted_choice_text = deletionlib.format_choice(list(word))
-		choices_list.append(formatted_choice_text)
-		if len(choices_list) == num_choices - 1:
-			break
-
-	# Fill remaining slots from other anagrams if needed
-	if len(choices_list) < num_choices - 1:
-		for word in other_anagrams:
-			formatted_choice_text = deletionlib.format_choice(list(word))
-			choices_list.append(formatted_choice_text)
-			if len(choices_list) == num_choices - 1:
-				break
+	choices_list = [deletionlib.format_choice(list(word)) for word in anagrams[:num_choices - 1]]
 
 	# Add the correct answer to the choice list
 	choices_list.append(answer_formatted_text)
@@ -333,8 +305,7 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 
 	deletion_colors = {''.join(deletion): color_wheel[i] for i, deletion in enumerate(deletions_list)}
 
-	print("Making TABLE")
-	table = deletionlib.make_deletion_evidence(answer_gene_order, deletions_list,
+	evidence = deletionlib.make_deletion_evidence(answer_gene_order, deletions_list,
 		deletion_colors, args.evidence_format)
 
 	# Create the question text based on the original and deleted genes
@@ -343,19 +314,19 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 				deletion_colors, True, args.first_letter,
 				evidence_format=args.evidence_format, question_type=args.question_type)
 
-	# Combine the question and table into the question text
-	question_text = background + steps + table + question
+	question_text = background + steps + evidence + question
 
 	# Format the question and answer into the final output structure
 	if args.question_type == 'fib':
 		# Collect all possible answer variations
 		print('generate_fib_answer_variations()')
-		answers_list = deletionlib.generate_fib_answer_variations(answer_gene_order)
+		answers_list = deletionlib.generate_fib_answer_variations(answer_gene_order, args.evidence_format)
 		complete_question = bptools.formatBB_FIB_Question(N, question_text, answers_list)
 	else:
 		# Collect all possible distractor variations
 		print('generate_mc_distractors()')
-		choices_list, answer_text = generate_mc_distractors(answer_gene_order, args.num_choices)
+		choices_list, answer_text = generate_mc_distractors(answer_gene_order, args.num_choices,
+			keep_first=args.evidence_format == 'gene-list')
 		complete_question = bptools.formatBB_MC_Question(N, question_text, choices_list, answer_text)
 
 	return complete_question
@@ -387,13 +358,13 @@ def apply_difficulty_defaults(args):
 	if args.num_choices is None:
 		args.num_choices = preset['num_choices']
 	if args.first_letter is None:
-		args.first_letter = preset['first_letter']
+		args.first_letter = args.evidence_format == 'gene-list' and preset['first_letter']
 
 	return args
 
 #==========================================================
 #==========================================================
-def main() -> None:
+def main(evidence_format: str = 'complementation') -> None:
 	"""
 	Main function that orchestrates question generation and file output.
 
@@ -405,7 +376,7 @@ def main() -> None:
 	5. Write all questions to the output file.
 	6. Print stats and status.
 	"""
-	args = parse_arguments()
+	args = parse_arguments(evidence_format)
 	evidence_suffix = 'complementation' if args.evidence_format == 'complementation' else None
 	gene_count = '05-06_genes' if args.num_genes is None else f'{args.num_genes:02d}_genes'
 	outfile = bptools.make_outfile(gene_count,
@@ -414,27 +385,15 @@ def main() -> None:
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
 #==========================================================
-def parse_arguments() -> argparse.Namespace:
+def parse_arguments(evidence_format: str = 'complementation') -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description="Generate deletion mutant word questions.")
 	parser = bptools.add_choice_args(parser, default=None)
 	parser = bptools.add_difficulty_args(parser)
-	parser.add_argument(
-		'-e', '--evidence-format', choices=('gene-list', 'complementation'),
-		default='gene-list', help='show uncovered gene lists (default) or complementation results'
-	)
+	deletionlib.add_evidence_args(parser, evidence_format)
 	parser.add_argument(
 		'-g', '--num-genes', metavar='#', type=int, dest='num_genes',
 		help='fix the gene count; Medium otherwise mixes five and six genes', default=None
 	)
-	parser.add_argument(
-		'-F', '--first-letter', dest='first_letter', action='store_true',
-		help='give a hint about the first letter in the gene sequence'
-	)
-	parser.add_argument(
-		'-N', '--no-first-letter', dest='first_letter', action='store_false',
-		help='do not give a hint about the first letter in the gene sequence'
-	)
-	parser.set_defaults(first_letter=None)
 	parser = bptools.add_question_format_args(
 		parser,
 		types_list=['fib', 'mc'],

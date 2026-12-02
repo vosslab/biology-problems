@@ -2,8 +2,18 @@
 
 ## 2026-12-01
 
+### Additions and New Features
+
 - Add an optional two-across ordered-octad table for print. The three data rows show
   all six patterns and their counts under paired column headings, with one total row.
+- Preserve uncovered-gene list questions in `legacy_deletion_random.py` and
+  `legacy_deletion_words.py`, with the original Easy first-letter hint.
+
+### Behavior or Interface Changes
+
+- Default both deletion mapping generators to the chromosome diagram and complementation table.
+  Ask for left-to-right order without a first-letter hint and key fill-in answers to that direction.
+  Require a distinct deletion pattern for each gene so the two panels identify every position.
 
 ## 2026-11-18
 

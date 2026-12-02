@@ -120,14 +120,14 @@ See [PEDIGREE_PIPELINE.md](../problems/inheritance-problems/pedigrees/PEDIGREE_P
 
 [deletion_mutant_random.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py)
 and [deletion_mutant_words.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py)
-retain their gene-list presentation by default. Add `-e complementation` (or
-`--evidence-format complementation`) to replace uncovered-gene lists with an experimental
-matrix beside the numbered chromosome map, wrapping below it when space is limited:
+show the numbered deletion chromosomes alongside a complementation table. Students use the two
+panels to read the gene order from left to right. The table wraps below the map when space is limited.
+Easy uses four genes. All difficulty levels omit the first-letter hint.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py -g 6 -e complementation --mc -d 5 -B -I --selftest
-python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py --medium -e complementation --fib -d 5 --selftest
+python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py -g 6 --mc -d 5 -B -I --selftest
+python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py --medium --fib -d 5 --selftest
 ```
 
 Gene columns are alphabetical. `+` means complementation and a wild-type phenotype;
@@ -138,6 +138,11 @@ use the same wrapping flex layout as the four-gene testcross problem. Each table
 separate image, preserving the wrapping layout and independent scaling on narrow screens.
 
 Complementation banks include `complementation` in their filenames.
+
+For the older uncovered-gene lists, run
+[legacy_deletion_random.py](../problems/inheritance-problems/deletion_mutants/legacy_deletion_random.py)
+or [legacy_deletion_words.py](../problems/inheritance-problems/deletion_mutants/legacy_deletion_words.py).
+Both keep the original first-letter hint on Easy. Use `-F` to enable it or `-N` to omit it.
 The word generator's `--medium` samples five or six genes independently for each question in
 one bank, using the `05-06_genes` filename suffix. Its existing `--num-genes` option fixes the
 count when supplied. Both sizes keep the existing unique-letter/anagram filter.

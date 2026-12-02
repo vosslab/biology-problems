@@ -68,22 +68,25 @@ def test_complementation_results_match_deletions_in_alphabetical_columns() -> No
 		assert f"color: #{color};" in row[0][0].get("style")
 
 
-def test_complementation_prompt_retains_hints_without_uncovered_gene_lists() -> None:
+def test_complementation_prompt_asks_for_left_to_right_order_without_first_letter_hint() -> None:
 	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
 	markup = deletionlib.make_deletion_evidence(list("FADBEC"), [list("ADF")],
-		{"ADF": "843b62"}, "complementation")
+		{"ADF": "843b62"})
 	markup += deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
 		{"ADF": "843b62"}, False, True, evidence_format="complementation", question_type="mc")
 	fragment = lxml.html.fragment_fromstring(markup, create_parent="div")
 	text = fragment.text_content()
+	assert len(fragment.xpath(".//table")) == 2
 	assert not fragment.xpath(".//ul")
-	assert "Gene F" in text and "random sequence" in text
+	assert "The first gene" not in text
+	assert "left to right on the deletion map" in text
 	assert "complementation (wild-type phenotype)" in text
 	assert "failure to complement (mutant phenotype; the deletion uncovers the mutation)" in text
 	assert "Enter your answer in the blank" not in text
 	fib = deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
 		{"ADF": "843b62"}, False, evidence_format="complementation", question_type="fib")
 	assert "Enter all six (6) gene letters in order without spaces or commas" in fib
+	assert deletionlib.generate_fib_answer_variations(list("FADBEC"), "complementation") == ["FADBEC"]
 	mc = deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
 		{"ADF": "843b62"}, False, question_type="mc")
 	assert "Enter your answer in the blank" not in mc
@@ -92,7 +95,7 @@ def test_complementation_prompt_retains_hints_without_uncovered_gene_lists() -> 
 def test_medium_word_questions_mix_five_and_six_genes(monkeypatch: pytest.MonkeyPatch) -> None:
 	"""One Medium run must support both sizes with matching evidence and answer keys."""
 	words = import_from_repo_path('problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py')
-	monkeypatch.setattr(sys, 'argv', [words.__file__, '--medium', '--fib', '-e', 'complementation'])
+	monkeypatch.setattr(sys, 'argv', [words.__file__, '--medium', '--fib'])
 	args = words.parse_arguments()
 	monkeypatch.setattr(words, 'random', random.Random(0))
 	monkeypatch.setattr(words, 'get_gene_word_bank',

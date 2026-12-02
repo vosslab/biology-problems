@@ -51,8 +51,8 @@ GENERATORS = [
 	# ---- CRITICAL: content destroyed (color, script, or layout carries the data) ----
 	{
 		# Color = data. Colored deletion bars across the gene grid are the map the
-		# student reads to deduce gene order; Ultra strips the cell color and the
-		# map vanishes into empty cells.
+		# student compares with the complementation table to deduce gene order;
+		# Ultra strips the cell color and the map vanishes into empty cells.
 		'label': '01_color_data_deletion_map',
 		'script': 'problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py',
 		'extra_args': ['--num-genes', '6'],
