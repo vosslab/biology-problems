@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-06
+
+### Behavior or Interface Changes
+
+- Teach how cytoband digits identify a region, band, sub-band, and finer subdivision.
+- Correct whole-chromosome and structural notation, describe each mosaic cell line,
+  and exclude equivalent disorder answer choices.
+- Derive chromosome totals from the karyotype when writing count distractors, and
+  check inversion and Robertsonian translocation notation.
+- Align cytogenetic exercises with ISCN 2024. Use real bands for ordering, show
+  metaphase counts and the correct mosaic line order, distinguish terminal and
+  interstitial deletions and tandem duplication orientations, and use `rob` for
+  constitutional Robertsonian translocations.
+
+### Fixes and Maintenance
+
+- Share cytogenetic notation rules across the five cytogenetics generators.
+- Wrap long Python lines in the hybrid cross, epistasis, and chi-square code.
+- Synchronized shared style guides, tests, and repository support files from the starter template.
+## 2026-12-04
+
+### Behavior or Interface Changes
+
+- Add `-M`, `-m`, `-f`, and `-t` as short flags for visual chromosome alteration questions.
+
 ## 2026-12-01
 
 ### Additions and New Features

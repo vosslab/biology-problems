@@ -19,19 +19,23 @@ choices = [
 	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
 		+'<span style="color: darkblue; font-weight: bold;">GREATER than</span> '
 		+'the critical value and we '
-		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the '
+		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
 	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
 		+'<span style="color: darkblue; font-weight: bold;">GREATER than</span> '
 		+'the critical value and we '
-		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the '
+		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
 	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
 		+'<span style="color: Indigo; font-weight: bold;">LESS than</span> '
 		+'the critical value and we '
-		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the '
+		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
 	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
 		+'<span style="color: Indigo; font-weight: bold;">LESS than</span> '
 		+'the critical value and we '
-		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the '
+		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
 ]
 
 letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -148,8 +152,14 @@ def normalGoodStats(p, F, N):
 #===================
 #===================
 def createDataTable(stats_list, title=None):
-	table = chisquarelib.create_data_table(stats_list, title,
-		labels=["<span style='color: #b02020; background-color: #ffffff;'>Red</span> Flowers", "<span style='color: #ad246f; background-color: #ffffff;'>Pink</span> Flowers", "<span style='color: #595959; background-color: #ffffff;'>White</span> Flowers"])
+	table = chisquarelib.create_data_table(
+		stats_list, title,
+		labels=[
+			"<span style='color: #b02020; background-color: #ffffff;'>Red</span> Flowers",
+			"<span style='color: #ad246f; background-color: #ffffff;'>Pink</span> Flowers",
+			"<span style='color: #595959; background-color: #ffffff;'>White</span> Flowers",
+		],
+	)
 	return table
 
 #===================
@@ -164,7 +174,10 @@ def questionContent(p):
 	question += 'Then they did a chi-square (&chi;<sup>2</sup>) test for your Hardy-Weinberg data.</p>'
 
 	question += "<p>They need you to decide whether you reject or fail to reject "
-	question += "the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span> using the information provided.</p> "
+	question += (
+		"the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span> "
+		"using the information provided.</p> "
+	)
 	return question
 
 #===================

@@ -33,8 +33,10 @@ error2choice = {
 choices = [
 	'The wrong numbers in the calculation were used for division, you need to divide by a different number.',
 	'The numbers in the calculation have to be squared and they are not squared.',
-	'The wrong rejection criteria was used. the <span style="color: #8601af;">level of significance (&alpha;)</span> is wrong.',
-	'The expected progeny for the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> is incorrect. They did the calculation wrong. ',
+	'The wrong rejection criteria was used. the '
+	'<span style="color: #8601af;">level of significance (&alpha;)</span> is wrong.',
+	'The expected progeny for the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> is incorrect. '
+	'They did the calculation wrong. ',
 	'The degrees of freedom is wrong, it should be a different value.',
 ]
 
@@ -254,17 +256,26 @@ def questionContent(chisq: float, df: int=3, alpha: float=0.05, flip: bool=False
 
 	# Start building the first part of the question string
 	# Now using f-strings for string formatting
-	question += "<p>The final result gives the <span style='color: #935d00;'>chi-square statistic (&chi;<sup>2</sup>)</span> of "
+	question += (
+		"<p>The final result gives the "
+		"<span style='color: #935d00;'>chi-square statistic (&chi;<sup>2</sup>)</span> of "
+	)
 	question += f"{chisq:.2f} with {df} degrees of freedom. "
 
 	# Append information about the critical value and significance level
-	question += "Consulting the Table of &chi;&sup2; Critical Values and a <span style='color: #8601af;'>level of significance (&alpha;)</span>="
+	question += (
+		"Consulting the Table of &chi;&sup2; Critical Values and a "
+		"<span style='color: #8601af;'>level of significance (&alpha;)</span>="
+	)
 	question += f"{alpha:.2f}, we obtain a critical value of {critical_value:.2f}.</p>"
 
 
 	#keep in case I want to change question in future
 	#question += "They calculated a p-value of {2:.3f} ({3:.1f}%). ".format(chisq, df, pvalue, pvalue*100)
-	#question += "Since the p-value was {0} than the level of significance &alpha;=0.05 (5%), the null hypothesis was {1}.</p>".format("less", "rejected")
+	#question += (
+	#	"Since the p-value was {0} than the level of significance &alpha;=0.05 (5%), "
+	#	"the null hypothesis was {1}.</p>"
+	#).format("less", "rejected")
 
 	# Debugging print statements for the chi-squared and critical values
 	print(f"chi_square     = {chisq:.3f}")
@@ -275,8 +286,15 @@ def questionContent(chisq: float, df: int=3, alpha: float=0.05, flip: bool=False
 
 	# Build the last part of the question string based on the results of the chi-squared test
 	# Complete the question string with chi-squared test results
-	question += f"<p>Since the <span style=\"color: #935d00;\">chi-square statistic (&chi;<sup>2</sup>)</span> of {chisq:.2f} is {results[0]} than the "
-	question += f"critical value of {critical_value:.2f}, the <span style=\"color: #0247fe;\">null hypothesis (H<sub>0</sub>)</span> has {results[1].upper()}.</p>"
+	question += (
+		'<p>Since the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> '
+		f'of {chisq:.2f} is {results[0]} than the '
+	)
+	question += (
+		f'critical value of {critical_value:.2f}, the '
+		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> '
+		f'has {results[1].upper()}.</p>'
+	)
 
 	# Add a scenario involving a lab partner
 	question += "<p>Your lab partner completed a chi-square (&chi;<sup>2</sup>) test on your lab data (above) "

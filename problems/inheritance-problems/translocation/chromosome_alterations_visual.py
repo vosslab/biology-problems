@@ -159,14 +159,14 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 def parse_arguments() -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description='Identify chromosome alterations from diagrams.')
 	group = parser.add_mutually_exclusive_group()
-	group.add_argument('--matching', dest='question_type', action='store_const',
+	group.add_argument('-M', '--matching', dest='question_type', action='store_const',
 		const='matching', help='Match all four alteration names to diagrams (default).')
-	group.add_argument('--mc', dest='question_type', action='store_const',
+	group.add_argument('-m', '--mc', dest='question_type', action='store_const',
 		const='mc', help='Name the alteration in a rearranged chromosome diagram.')
 	parser.set_defaults(question_type='matching')
-	parser.add_argument('--flip', action='store_true',
+	parser.add_argument('-f', '--flip', action='store_true',
 		help='With --mc, choose a diagram for the named alteration.')
-	parser.add_argument('--always-two', action='store_true',
+	parser.add_argument('-t', '--always-two', action='store_true',
 		help='With --mc, keep both chromosomes visible for every alteration.')
 	args = parser.parse_args()
 	if args.flip and args.question_type != 'mc':

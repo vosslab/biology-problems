@@ -154,8 +154,12 @@ def create_observed_progeny(N: int = 160, ratio: str = "9:2:4:1") -> list:
 
 #===============
 #===============
-PEA_PHENOTYPES = ["<span style='color: #806000; background-color: #ffffff;'>Yellow</span> Round (Y&ndash;R&ndash;)", "<span style='color: #806000; background-color: #ffffff;'>Yellow</span> Wrinkled (Y&ndash;rr)",
-	"<span style='color: #246b36; background-color: #ffffff;'>Green</span> Round (yyR&ndash;)", "<span style='color: #246b36; background-color: #ffffff;'>Green</span> Wrinkled (yyrr)"]
+PEA_PHENOTYPES = [
+	"<span style='color: #806000; background-color: #ffffff;'>Yellow</span> Round (Y&ndash;R&ndash;)",
+	"<span style='color: #806000; background-color: #ffffff;'>Yellow</span> Wrinkled (Y&ndash;rr)",
+	"<span style='color: #246b36; background-color: #ffffff;'>Green</span> Round (yyR&ndash;)",
+	"<span style='color: #246b36; background-color: #ffffff;'>Green</span> Wrinkled (yyrr)",
+]
 CALCULATION_HEADERS = ["Category", "Expected", "Observed", "Calculation", "Statistic"]
 
 
@@ -201,8 +205,14 @@ def render_table(headers: list, rows: list, title: str = None, *,
 		sample_size, statistic = footer
 		value = "__" if statistic == "__" else f"{float(statistic):.3f}"
 		text += '<tfoot><tr>'
-		text += f'<td colspan="{len(headers) - 1}" style="{style} text-align: left; font-style: italic; background: #ffffff;">N = {float(sample_size):g}</td>'
-		text += f'<td style="{style} color: #935d00; background: #f4efe6; font-weight: bold;">&chi;<sup>2</sup> = {value}</td></tr></tfoot>'
+		text += (
+			f'<td colspan="{len(headers) - 1}" style="{style} '
+			f'text-align: left; font-style: italic; background: #ffffff;">N = {float(sample_size):g}</td>'
+		)
+		text += (
+			f'<td style="{style} color: #935d00; background: #f4efe6; font-weight: bold;">'
+			f'&chi;<sup>2</sup> = {value}</td></tr></tfoot>'
+		)
 	text += '</table>'
 	return text
 

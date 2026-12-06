@@ -90,10 +90,22 @@ def digenic_inheritance(color_set):
 
 	description = table+'<br/>'
 	description += 'A two step metabolic pathway determines the pigment color. '
-	description += 'Gene 1 when dominant expresses an enzyme that creates the {0} pigment from the {1} precursor pigment. '.format(Ab_color, ab_color)
-	description += 'Gene 2 when dominant expresses an enzyme that creates the {0} pigment from the {1} precursor pigment. '.format(aB_color, ab_color)
-	description += 'When both genes are dominant, the two enzymes pathways combine to form the new {0} pigment. '.format(AB_color)
-	description += 'If neither of the genes are dominant, then there is no pigment change and the {0} precursor pigment remains. '.format(ab_color)
+	description += (
+		'Gene 1 when dominant expresses an enzyme '
+		'that creates the {0} pigment from the {1} precursor pigment. '
+	).format(Ab_color, ab_color)
+	description += (
+		'Gene 2 when dominant expresses an enzyme '
+		'that creates the {0} pigment from the {1} precursor pigment. '
+	).format(aB_color, ab_color)
+	description += (
+		'When both genes are dominant, '
+		'the two enzymes pathways combine to form the new {0} pigment. '
+	).format(AB_color)
+	description += (
+		'If neither of the genes are dominant, '
+		'then there is no pigment change and the {0} precursor pigment remains. '
+	).format(ab_color)
 	return description
 
 
@@ -134,10 +146,19 @@ def recessive_epistasis(color_set):
 
 	description = table+'<br/>'
 	description += 'A two step metabolic pathway determines the pigment color. '
-	description += 'When gene 1 is dominant, the gene expresses an enzyme that converts the {0} precursor pigment into the {1} pigment. '.format(ab_color, Ab_color)
-	description += 'When gene 1 is homozygous recessive, there is no pigment change and the {0} precursor pigment remains. '.format(ab_color)
+	description += (
+		'When gene 1 is dominant, the gene expresses an enzyme that '
+		'converts the {0} precursor pigment into the {1} pigment. '
+	).format(ab_color, Ab_color)
+	description += (
+		'When gene 1 is homozygous recessive, '
+		'there is no pigment change and the {0} precursor pigment remains. '
+	).format(ab_color)
 	description += 'Gene 2 only has an effect on the pigment when gene 1 is dominant. '
-	description += 'When gene 2 is dominant, the gene expresses an enzyme that converts the {0} pigment into the {1} pigment. '.format(Ab_color, AB_color)
+	description += (
+		'When gene 2 is dominant, the gene expresses an enzyme that '
+		'converts the {0} pigment into the {1} pigment. '
+	).format(Ab_color, AB_color)
 	return description
 
 #===================
@@ -237,9 +258,18 @@ def duplicate_recessive_epistasis(color_set):
 
 	description = table+'<br/>'
 	description += 'A two step metabolic pathway determines the pigment color. '
-	description += 'When gene 1 is dominant, the gene expresses an enzyme that converts the {0} precursor pigment into a a second molecule with the same {0} pigment. '.format(ab_color)
-	description += 'When gene 2 is dominant, the gene expresses an enzyme that converts the second {0} pigment molecule from gene 1 into the {1} pigment. '.format(ab_color, AB_color)
-	description += 'The {0} pigment forms only when both genes are dominant, if either gene is homozygous recessive, the {1} pigment will remain. '.format(AB_color, ab_color)
+	description += (
+		'When gene 1 is dominant, the gene expresses an enzyme that '
+		'converts the {0} precursor pigment into a a second molecule with the same {0} pigment. '
+	).format(ab_color)
+	description += (
+		'When gene 2 is dominant, the gene expresses an enzyme that '
+		'converts the second {0} pigment molecule from gene 1 into the {1} pigment. '
+	).format(ab_color, AB_color)
+	description += (
+		'The {0} pigment forms only when both genes are dominant, '
+		'if either gene is homozygous recessive, the {1} pigment will remain. '
+	).format(AB_color, ab_color)
 	return description
 
 #===================
@@ -307,12 +337,19 @@ def duplicate_interaction_epistasis(color_set):
 	#print(hybridcrosslib.createDiHybridTable('A', 'B', assigned_colors, 'duplicate interaction epistasis'))
 
 	#Complete dominance at both gene pairs; however, when either gene is dominant, it hides the effects of the other gene
-	#Certain phenotypic traits depend on the dominant alleles of two gene loci. When dominant is present it will show its phenotype. The ratio will be 9: 6: 1.
+	# Certain phenotypic traits depend on the dominant alleles of two gene loci. When dominant is
+	# present it will show its phenotype. The ratio will be 9: 6: 1.
 
 	description = table+'<br/>'
-	description += 'Both Gene 1 and Gene 2 when dominant express an enzyme that convert the {0} precursor pigment into the {1} pigment. '.format(ab_color, Ab_color)
+	description += (
+		'Both Gene 1 and Gene 2 when dominant express an enzyme that '
+		'convert the {0} precursor pigment into the {1} pigment. '
+	).format(ab_color, Ab_color)
 	description += 'When both genes are dominant, the two enzymes combine to form the new {0} pigment. '.format(AB_color)
-	description += 'If neither of the genes are dominant, then there is no pigment change and only the {0} precursor pigment remains. '.format(ab_color)
+	description += (
+		'If neither of the genes are dominant, '
+		'then there is no pigment change and only the {0} precursor pigment remains. '
+	).format(ab_color)
 	return description
 
 
@@ -349,8 +386,14 @@ def duplicate_dominant_epistasis(color_set):
 	#print(hybridcrosslib.createDiHybridTable('A', 'B', assigned_colors, 'duplicate dominant epistasis'))
 
 	description = table+'<br/>'
-	description += 'When either gene 1 or gene 2 is dominant, they express an enzyme that converts the {0} precursor pigment into the {1} pigment. '.format(ab_color, AB_color)
-	description += 'If both gene 1 and gene 2 are homozygous recessive, then only the {0} precursor pigment is present'.format(ab_color)
+	description += (
+		'When either gene 1 or gene 2 is dominant, they express an enzyme that '
+		'converts the {0} precursor pigment into the {1} pigment. '
+	).format(ab_color, AB_color)
+	description += (
+		'If both gene 1 and gene 2 are homozygous recessive, '
+		'then only the {0} precursor pigment is present'
+	).format(ab_color)
 	return description
 
 #===================
@@ -385,10 +428,22 @@ def dominant_and_recessive_epistasis(color_set):
 
 	description = table+'<br/>'
 	description += 'When gene 2 is dominant and gene 1 is homozygous recessive, '
-	description += 'gene 2 expresses an active enzyme that converts the {0} precursor pigment into the {1} pigment. '.format(AB_color, ab_color)
-	description += 'Whenever gene 1 is dominant, then gene 1 expresses a protein that completely suppresses the activity of gene 2. '
-	description += 'When both genes are dominant, the inhibited gene 2 is unable to produce the {0} pigment, so the {1} precursor pigment remains. '.format(ab_color, AB_color)
-	description += 'If neither of the genes are dominant, then there is no active enzyme and again only the {0} precursor pigment remains. '.format(AB_color)
+	description += (
+		'gene 2 expresses an active enzyme that '
+		'converts the {0} precursor pigment into the {1} pigment. '
+	).format(AB_color, ab_color)
+	description += (
+		'Whenever gene 1 is dominant, then gene 1 '
+		'expresses a protein that completely suppresses the activity of gene 2. '
+	)
+	description += (
+		'When both genes are dominant, the inhibited gene 2 is unable '
+		'to produce the {0} pigment, so the {1} precursor pigment remains. '
+	).format(ab_color, AB_color)
+	description += (
+		'If neither of the genes are dominant, '
+		'then there is no active enzyme and again only the {0} precursor pigment remains. '
+	).format(AB_color)
 
 	return description
 

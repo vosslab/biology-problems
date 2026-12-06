@@ -173,6 +173,20 @@ The original generator and its output bank remain available. The visual bank use
 The visual generator requires at least three genes per fragment, as required by that model.
 All choices contain fragments from both originals, so color alone does not identify the answer.
 
+## Cytogenetic notation questions
+
+The five cytogenetic notation scripts share the local
+[cytogenetic_lib.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_lib.py)
+module. The aneuploidy script asks about whole chromosomes, the sub-band script asks
+how to read the nested digits in a location such as `4q21.23`, and the band-order script
+asks which human band is closest to or farthest from the centromere. The rearrangement
+and disorder scripts use conventional karyotype notation from
+[ISCN 2024](https://doi.org/10.1159/000538512), with `rob` for constitutional Robertsonian
+translocations. Bundled mosaic cases show metaphase counts and list the typical diploid
+cell line last. The DiGeorge questions use band-level notation for an already established
+deletion, which routine chromosome banding generally cannot resolve. The shared parser
+covers the conventional notation used in these exercises.
+
 ## Visual chromosome alterations
 
 [chromosome_alterations_visual.py](../problems/inheritance-problems/translocation/chromosome_alterations_visual.py)
@@ -197,6 +211,9 @@ python3 problems/inheritance-problems/translocation/chromosome_alterations_visua
 python3 problems/inheritance-problems/translocation/chromosome_alterations_visual.py --mc -d 5 -B -I --selftest
 python3 problems/inheritance-problems/translocation/chromosome_alterations_visual.py --mc --flip -d 5 -B -I --selftest
 ```
+
+The short flags are `-M` for `--matching`, `-m` for `--mc`, `-f` for `--flip`,
+and `-t` for `--always-two`.
 
 Matching is the default, with four name-diagram pairs. `--mc` shows an altered
 chromosome arrangement and asks for its alteration name; `--mc --flip` gives the full name

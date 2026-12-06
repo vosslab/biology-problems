@@ -667,7 +667,7 @@ def discover_files(
 	repo_root: str | None = None,
 ) -> list[str]:
 	"""
-	Discover all tracked files for a hygiene scan.
+	Discover tracked regular files present in the working tree for a hygiene scan.
 
 	This is the canonical file-discovery helper for repo-hygiene tests. It
 	owns all invariant discovery work (absolute-path join, dedupe, skip-dir
@@ -690,8 +690,8 @@ def discover_files(
 	Args:
 		extensions: Optional iterable of file extensions to keep (each like
 			".py"); None means all files. Extension match is case-insensitive.
-		extra_filter: Optional callable receiving a REPO-RELATIVE POSIX path
-			and returning True to keep the file. None means keep all.
+		extra_filter: Optional callable receiving the REPO-RELATIVE POSIX path
+			of an existing regular file and returning True to keep it. None means keep all.
 		test_key: Keyword-only. Vendored test key (the test filename stem
 			without the leading "test_", for example "pyflakes_code_lint")
 			used to select per-test-key Layer 2 patterns. None means only the
@@ -749,11 +749,11 @@ def discover_files(
 		# Step 7: Layer 2 -- repo-local hygiene excludes from conftest.
 		if any(fnmatch.fnmatchcase(rel, pattern) for pattern in hygiene_patterns):
 			continue
-		# Step 8: Layer 3 -- per-test selection filter on the relative path.
-		if extra_filter is not None and not extra_filter(rel):
-			continue
-		# Step 9: keep only real files.
+		# Step 8: exclude tracked paths absent from the working tree before content inspection.
 		if not os.path.isfile(abs_path):
+			continue
+		# Step 9: Layer 3 -- per-test selection filter on the relative path.
+		if extra_filter is not None and not extra_filter(rel):
 			continue
 		matches.append(abs_path)
 

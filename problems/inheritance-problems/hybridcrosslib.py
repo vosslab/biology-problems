@@ -61,7 +61,8 @@ gene_type_description = {
 	6: ('A dominant allele at one gene or a homozygous recessive genotype at the other '
 		'produces the same phenotype'),
 	7: 'If the two genes are both dominant or both recessive they produce the same phenotype',
-	8: 'If the two genes have the same dominant/recessive, then they produce one phenotype, if they are opposite dominant/recessive, then they produce a second phenotype',
+	8: ('If the two genes have the same dominant/recessive, then they produce one phenotype, '
+		'if they are opposite dominant/recessive, then they produce a second phenotype'),
 	9: 'The phenotype is only determined by one of the two genes',
 	10: 'When the second gene is homozygous recessive, it hides the phenotype of the first gene',
 }
@@ -81,7 +82,8 @@ gene_type_ratios = {
 	10: '9:4:3',
 }
 
-# Mapping of gene interaction type IDs to the number of distinct phenotype colors expected (used to select plausible distractors)
+# Mapping of gene interaction type IDs to the number of distinct phenotype colors expected (used to
+# select plausible distractors)
 gene_type_num_colors = {
 	0: 4, #'9:3:3:1',
 	1: 3, #'9:3:4',
@@ -175,12 +177,19 @@ def get_four_color_sets():
 def formatHeterozygoes(gene_type, letter, color_set):
 	table = ''
 	if gene_type == 'complete dominance':
-		table += " <td align='center' style='background-color: {0};'>{1}{2}</td>".format(color_set[0], letter.upper(), letter.lower())
+		table += " <td align='center' style='background-color: {0};'>{1}{2}</td>".format(
+			color_set[0], letter.upper(), letter.lower(),
+		)
 	elif gene_type == 'incomplete dominance':
-		table += " <td align='center' style='background-color: {0};'>{1}{2}</td>".format(color_set[1], letter.upper(), letter.lower())
+		table += " <td align='center' style='background-color: {0};'>{1}{2}</td>".format(
+			color_set[1], letter.upper(), letter.lower(),
+		)
 	elif gene_type == 'codominance':
 		symbol = "&#10057;&#10057;"
-		table += " <td align='center' style='background-color: {1};'><span style='color: {2};'>{0}{0}{0}<br/>{0}</span> {3}{4} <span style='color: {2};'>{0}<br/>{0}{0}{0}</span></td>".format(symbol, color_set[0], color_set[2], letter.upper(), letter.lower())
+		table += (
+			" <td align='center' style='background-color: {1};'><span style='color: {2};'>{0}{0}{0}<br/>{0}</span>"
+			" {3}{4} <span style='color: {2};'>{0}<br/>{0}{0}{0}</span></td>"
+		).format(symbol, color_set[0], color_set[2], letter.upper(), letter.lower())
 	return table
 
 #===================
@@ -395,52 +404,127 @@ def createDiHybridTable(letter1, letter2, assigned_colors, title=None):
 	if title is not None:
 		table += " <th align='center' colspan='2' rowspan='2' style='background-color: lightgray'>{0}</th> ".format(title)
 	else:
-		table += " <th align='center' colspan='2' rowspan='2' style='background-color: lightgray; vertical-align: middle;'>Dihybrid<br/>Cross</th> "
+		table += (
+			" <th align='center' colspan='2' rowspan='2' style='background-color: lightgray; vertical-align: middle;'>"
+			"Dihybrid<br/>Cross</th> "
+		)
 	table += " <th align='center' colspan='4'>Female &female;</th> "
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 	table += "<tr>"
 	table += " <th align='center' rowspan='4' style='vertical-align: middle;'>Male<br/>&male;</th> "
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][0]};'>{letter1_upper}{letter1_upper}{letter2_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][1]};'>{letter1_upper}{letter1_upper}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][2]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][3]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][0]};'>"
+		f"{letter1_upper}{letter1_upper}{letter2_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][1]};'>"
+		f"{letter1_upper}{letter1_upper}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][2]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][3]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][0]};'>{letter1_upper}{letter1_upper}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][1]};'>{letter1_upper}{letter1_upper}{letter2_lower}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][2]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][3]};'>{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][0]};'>"
+		f"{letter1_upper}{letter1_upper}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][1]};'>"
+		f"{letter1_upper}{letter1_upper}{letter2_lower}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][2]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][3]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][0]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][1]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][2]};'>{letter1_lower}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][3]};'>{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][0]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][1]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][2]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][3]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][0]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][1]};'>{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][2]};'>{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][3]};'>{letter1_lower}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][0]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][1]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][2]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][3]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
@@ -465,37 +549,67 @@ def createTestCrossTable(letter1, letter2, assigned_colors, title=None):
 	if title is not None:
 		table += " <th align='center' colspan='2' rowspan='2' style='background-color: lightgray'>{0}</th> ".format(title)
 	else:
-		table += " <th align='center' colspan='2' rowspan='2' style='background-color: lightgray; vertical-align: middle;'>Test<br/>Cross</th> "
+		table += (
+			" <th align='center' colspan='2' rowspan='2' style='background-color: lightgray; vertical-align: middle;'>"
+			"Test<br/>Cross</th> "
+		)
 	table += " <th align='center' colspan='1'>Female &female;</th> "
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 	table += "<tr>"
 	table += " <th align='center' rowspan='4' style='vertical-align: middle;'>Male<br/>&male;</th> "
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][3]};'>{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[0][3]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_upper}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][3]};'>{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_upper}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[1][3]};'>"
+		f"{letter1_upper}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_upper}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][3]};'>{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_upper}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[2][3]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_upper}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 
 	table += "<tr>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>{letter1_lower}{letter2_lower}</td>"
-	table += f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][3]};'>{letter1_lower}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: lightgray'>"
+		f"{letter1_lower}{letter2_lower}</td>"
+	)
+	table += (
+		f" <td align='center' style='font-family: monospace; font-size: 1em; background-color: {assigned_colors[3][3]};'>"
+		f"{letter1_lower}{letter1_lower}{letter2_lower}{letter2_lower}</td>"
+	)
 	table += "</tr>"
 
 

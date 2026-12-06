@@ -10,8 +10,8 @@ chromosomal disorders:
       notation:
          - 47,XX,+21
          - 47,XY,+21
-         - 46,XX/47,XX,+21
-         - 46,XY/47,XY,+21
+         - mos 47,XX,+21[12]/46,XX[18]
+         - mos 47,XY,+21[16]/46,XY[14]
       notes: Mosaic forms list two cell lines separated by a slash.
 
    Edwards syndrome:
@@ -21,8 +21,8 @@ chromosomal disorders:
       notation:
          - 47,XX,+18
          - 47,XY,+18
-         - 46,XX/47,XX,+18
-         - 46,XY/47,XY,+18
+         - mos 47,XX,+18[12]/46,XX[18]
+         - mos 47,XY,+18[16]/46,XY[14]
 
    Patau syndrome:
       complete: True
@@ -31,8 +31,8 @@ chromosomal disorders:
       notation:
          - 47,XX,+13
          - 47,XY,+13
-         - 46,XX/47,XX,+13
-         - 46,XY/47,XY,+13
+         - mos 47,XX,+13[12]/46,XX[18]
+         - mos 47,XY,+13[16]/46,XY[14]
 
    Turner syndrome:
       complete: True
@@ -40,8 +40,8 @@ chromosomal disorders:
       caused by: monosomy X or X mosaicism
       notation:
          - 45,X
-         - 45,X/46,XX
-         - 45,X/46,XY
+         - mos 45,X[12]/46,XX[18]
+         - mos 45,X[16]/46,XY[14]
 
    Klinefelter syndrome:
       complete: True
@@ -49,7 +49,7 @@ chromosomal disorders:
       caused by: extra X chromosome in a male
       notation:
          - 47,XXY
-         - 46,XY/47,XXY
+         - mos 47,XXY[10]/46,XY[20]
 
    Triple X syndrome:
       complete: True
@@ -57,7 +57,7 @@ chromosomal disorders:
       caused by: extra X chromosome in a female
       notation:
          - 47,XXX
-         - 46,XX/47,XXX
+         - mos 47,XXX[10]/46,XX[20]
 
    XYY syndrome:
       complete: True
@@ -65,7 +65,7 @@ chromosomal disorders:
       caused by: extra Y chromosome in a male
       notation:
          - 47,XYY
-         - 46,XY/47,XYY
+         - mos 47,XYY[10]/46,XY[20]
 
    Cri-du-chat syndrome:
       complete: True
@@ -88,16 +88,17 @@ chromosomal disorders:
       abbreviation: 22q11.2 del
       caused by: microdeletion at 22q11.2
       notation:
-         - 46,XX,del(22)(q11.2)
-         - 46,XY,del(22)(q11.2)
+         # Illustrative band-level notation for a confirmed interstitial deletion.
+         - 46,XX,del(22)(q11.2q11.2)
+         - 46,XY,del(22)(q11.2q11.2)
 
    CML with Philadelphia chromosome:
       complete: True
       abbreviation: t(9;22)
       caused by: reciprocal translocation between 9q34 and 22q11.2
       notation:
-         - 46,XX,t(9;22)(q34;q11.2)
-         - 46,XY,t(9;22)(q34;q11.2)
+         - 46,XX,t(9;22)(q34;q11.2)[20]
+         - 46,XY,t(9;22)(q34;q11.2)[20]
 
    Down syndrome due to Robertsonian translocation:
       complete: True
