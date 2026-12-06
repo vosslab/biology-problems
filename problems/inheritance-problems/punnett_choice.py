@@ -16,19 +16,31 @@ import bptools
 PUNNETT_CONTEXTS = [
 	("AA x AA", "a cross of two different true-breeding purple flower plants?"),
 
-	("AA x Aa", "a backcross between a true-breeding purple flower plant from the P generation and a purple F<sub>1</sub> hybrid plant?"),
+	("AA x Aa", (
+		"a backcross between a true-breeding purple flower plant from the P generation "
+		"and a purple F<sub>1</sub> hybrid plant?"
+	)),
 	("AA x Aa", "a cross between a true-breeding purple-flowered plant and a purple hybrid from the F<sub>1</sub> generation?"),
 
 	("AA x aa", "the first cross between the parental generation to produce the F<sub>1</sub> hybrids in a monohybrid cross?"),
 	("AA x aa", "a cross between a true-breeding purple flower plant and a true-breeding white flower plant?"),
-	("AA x aa", "a monohybrid cross between two true-breeding parents, one with purple dominant and one with white recessive phenotypes?"),
+	("AA x aa", (
+		"a monohybrid cross between two true-breeding parents, "
+		"one with purple dominant and one with white recessive phenotypes?"
+	)),
 
-	("Aa x Aa", "the cross between the hybrids of the F<sub>1</sub> generation to produce the F<sub>2</sub> generation in a monohybrid cross?"),
+	("Aa x Aa", (
+		"the cross between the hybrids of the F<sub>1</sub> generation to produce the F<sub>2</sub> "
+		"generation in a monohybrid cross?"
+	)),
 	("Aa x Aa", "the cross between two different F<sub>1</sub> hybrid plants that have purple flowers?"),
 	("Aa x Aa", "a cross between two purple-flowered plants, both from the F<sub>1</sub> generation?"),
 	("Aa x Aa", "a mating between two F<sub>1</sub> hybrids that each came from true-breeding purple and white parents?"),
 
-	("Aa x aa", "a backcross between a true-breeding white flower plant from the P generation and a purple F<sub>1</sub> hybrid plant?"),
+	("Aa x aa", (
+		"a backcross between a true-breeding white flower plant from the P generation "
+		"and a purple F<sub>1</sub> hybrid plant?"
+	)),
 	("Aa x aa", "a backcross between a purple F<sub>1</sub> hybrid plant and a true-breeding white flower plant?"),
 
 	("aa x aa", "a cross of two different white flower plants of unknown genotype?"),

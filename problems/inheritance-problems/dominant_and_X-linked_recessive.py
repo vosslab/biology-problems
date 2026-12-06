@@ -74,12 +74,18 @@ def write_question(N, args):
 	question_text += f'The {parent} of the man is wild-type phenotype and does not have the {AD_short_name} genetic disorder.</p> '
 
 	# Add a reminder about which disorder is which type
-	question_text += f'<p>Reminder: {XLR_short_name} is {XLR_disorder_dict["type"]} and {AD_short_name} is {AD_disorder_dict["type"]}.</p>'
+	question_text += (
+		f'<p>Reminder: {XLR_short_name} is {XLR_disorder_dict["type"]} '
+		f'and {AD_short_name} is {AD_disorder_dict["type"]}.</p>'
+	)
 
 	# Randomly choose whether the question asks about daughters or sons
 	offspring_gender = random.choice(['daughters (&female;)' , 'sons (&male;)'])
 	# Ask what fraction of those offspring will have both disorders
-	question_text += f'<p>What fraction of their {offspring_gender} will have both {XLR_short_name} and {AD_short_name} genetic disorders?</p>'
+	question_text += (
+		f'<p>What fraction of their {offspring_gender} will have both {XLR_short_name} '
+		f'and {AD_short_name} genetic disorders?</p>'
+	)
 
 	# Get the standard multiple-choice list of answer options
 	choices_list = md.getStandardChoicesList()

@@ -320,7 +320,10 @@ def generate_question(N: int, question_type, num_choices) -> str:
 	# Combine all parts of the question into a single HTML string
 	# This includes the phenotype descriptions, the HTML table, the question setup, and any instructional steps
 	full_question = question_header + phenotype_info_str + html_table + footer_steps
-	statement = f"<h5>Determine the distance between the two genes {gene_letters_str[0].upper()} and {gene_letters_str[1].upper()}</h5>"
+	statement = (
+		f"<h5>Determine the distance between the two genes {gene_letters_str[0].upper()} "
+		f"and {gene_letters_str[1].upper()}</h5>"
+	)
 
 	# Format question based on type
 	if question_type == 'mc':

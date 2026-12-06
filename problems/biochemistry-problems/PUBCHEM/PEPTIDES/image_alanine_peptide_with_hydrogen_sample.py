@@ -28,9 +28,27 @@ polyalanine = "[NH3+][C@@H](C)(C(=O)N[C@@H](C)(C(=O)N[C@@H](C)(C(=O)N[C@@H](C)(C
 polyalanine = "[NH3+][CH](C)(C(=O)N[CH](C)(C(=O)N[CH](C)(C(=O)N[CH](C)(C(=O)N[CH](C)(C(=O)[O-])))))"
 polyalanine = "N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)O"
 polyserine = "[NH3+][C@@H](CO)(C(=O)N[C@@H](CO)(C(=O)N[C@@H](CO)(C(=O)N[C@@H](CO)(C(=O)N[C@@H](CO)(C(=O)[O-])))))"
-polythreonine = "[NH3+][C@@H]([C@H](O)C)(C(=O)N[C@@H]([C@H](O)C)(C(=O)N[C@@H]([C@H](O)C)(C(=O)N[C@@H]([C@H](O)C)(C(=O)N[C@@H]([C@H](O)C)(C(=O)[O-])))))"
-polytrp = "[NH3+][C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)[O-])))))"
-polyisoleucine = "[NH3+][C@@H]([C@H](CC)C)(C(=O)N[C@@H]([C@H](CC)C)(C(=O)N[C@@H]([C@H](CC)C)(C(=O)N[C@@H]([C@H](CC)C)(C(=O)N[C@@H]([C@H](CC)C)(C(=O)[O-])))))"
+polythreonine = (
+	"[NH3+][C@@H]([C@H](O)C)"
+	"(C(=O)N[C@@H]([C@H](O)C)"
+	"(C(=O)N[C@@H]([C@H](O)C)"
+	"(C(=O)N[C@@H]([C@H](O)C)"
+	"(C(=O)N[C@@H]([C@H](O)C)(C(=O)[O-])))))"
+)
+polytrp = (
+	"[NH3+][C@@H](CC1=CC=C2C(=C1)C(=CN2))"
+	"(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))"
+	"(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))"
+	"(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))"
+	"(C(=O)N[C@@H](CC1=CC=C2C(=C1)C(=CN2))(C(=O)[O-])))))"
+)
+polyisoleucine = (
+	"[NH3+][C@@H]([C@H](CC)C)"
+	"(C(=O)N[C@@H]([C@H](CC)C)"
+	"(C(=O)N[C@@H]([C@H](CC)C)"
+	"(C(=O)N[C@@H]([C@H](CC)C)"
+	"(C(=O)N[C@@H]([C@H](CC)C)(C(=O)[O-])))))"
+)
 
 # Read back the template
 mol_from_file = Chem.MolFromMolFile("polyglycine_template.mol", removeHs=False)

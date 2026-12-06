@@ -190,7 +190,10 @@ if __name__ == '__main__':
 	sorted_trees = sorted(tree_objects)
 	print("Sorted tree_codes based on similarity to base trees:")
 	for i, tree in enumerate(sorted_trees):
-		print(f".. {i+1} Leaves: {tree.num_leaves} Base Score: {tree.base_comb_similarity_score:.3f}, Code: {tree.tree_code_str}, ")
+		print(
+			f".. {i+1} Leaves: {tree.num_leaves} Base Score: {tree.base_comb_similarity_score:.3f}, "
+			f"Code: {tree.tree_code_str}, "
+		)
 
 	# Step 5: Verify equality comparison
 	if tree_objects[0] == tree_objects[0]:

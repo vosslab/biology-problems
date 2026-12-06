@@ -53,7 +53,10 @@ monoprotic = {
 	'lactate':
 	{	'acid_name':	'lactic acid',
 		'base_name':	'lactate',
-		'description':	'is produced by anaerobic respiration in animal muscles, which can accumulate in the muscles and produce cramps',
+		'description':	(
+			'is produced by anaerobic respiration in animal muscles, '
+			'which can accumulate in the muscles and produce cramps'
+		),
 		'pKa_list':		[3.86,],
 		'state_list':	['CH3CHOHCOOH', 'CH3CHOHCOO-1',],
 	},
@@ -103,7 +106,10 @@ diprotic = {
 	'succinate':
 	{	'acid_name':	'succinic acid',
 		'base_name':	'succinate',
-		'description':	'is an intermediate in the citric acid cycle and can act as a signaling molecule reflecting the cellular metabolic state',
+		'description':	(
+			'is an intermediate in the citric acid cycle and can act as a signaling molecule reflecting the '
+			'cellular metabolic state'
+		),
 		'pKa_list':		[4.2, 5.6,],
 		'state_list':	['(CH2)2(COOH)2', '(CH2)2(COOH)(COO)-1', '(CH2)2(COO)2-2',],
 	},

@@ -334,7 +334,10 @@ def get_problem_statement(sorted_taxa, distance_dict, answer_treecode_cls, inclu
 	taxa_name_map = answer_treecode_cls.output_cls.taxa_name_map
 
 	#named_taxa = [taxa_name_map.get(taxon.lower(), taxon) for taxon in sorted_taxa]
-	colored_taxa = [f'<span style="color: {font_colors.get(taxon.lower(), "black")};">{taxa_name_map.get(taxon.lower(), taxon)}</span>' for taxon in sorted_taxa]
+	colored_taxa = [ (
+		'<span style="color: '
+		f'{font_colors.get(taxon.lower(), "black")};">{taxa_name_map.get(taxon.lower(), taxon)}</span>'
+	) for taxon in sorted_taxa]
 
 	# Add the descriptive question statement
 	taxon1 = sorted_taxa[0]

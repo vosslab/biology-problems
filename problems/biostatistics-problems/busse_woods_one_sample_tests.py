@@ -254,7 +254,11 @@ def format_question_html(values: list, mu: float, sigma: float, method: str, tai
 		q += "<p>Use a one sample t test. Population sd is unknown.</p>"
 		q += f"<p>Fixed value: mu = {mu:.2f}. Estimate sd from the sample.</p>"
 		q += "<p>The alternative hypothesis, H<sub>a</sub>: diversity is lower than the benchmark.</p>"
-		q += f"<p>Use a <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{tail_label} test</strong> with the alternative hypothesis, H<sub>a</sub>: mean &lt; mu.</p>"
+		q += (
+			f"<p>Use a <strong style='color:{tail_color}; font-weight:700; "
+			f"font-size:110%;'>{tail_label} test</strong> with the alternative hypothesis, "
+			"H<sub>a</sub>: mean &lt; mu.</p>"
+		)
 		tutorial_link = t_link
 
 	q += "<p>Sample Data Table:<br/>"
@@ -264,9 +268,19 @@ def format_question_html(values: list, mu: float, sigma: float, method: str, tai
 	q += "<em>Copy this text and use "
 	q += "<strong>Data &rarr; Split text to columns &rarr; Comma</strong> in Google Sheets.</em></p>"
 	q += f"<p><span style='font-family: monospace; background-color:#eee;'>{rows}</span></p>"
-	q += f"<p>Follow the workflow in the tutorial: <a href='{tutorial_link}' target='_blank' rel='noopener'>link here</a>.</p>"
-	q += f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
-	q += "<p><em>Consider whether you would reject or fail to reject the <span style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	q += (
+		f"<p>Follow the workflow in the tutorial: <a href='{tutorial_link}' target='_blank' "
+		"rel='noopener'>link here</a>.</p>"
+	)
+	q += (
+		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; "
+		f"font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
+	)
+	q += (
+		"<p><em>Consider whether you would reject or fail to reject the <span "
+		"style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, "
+		"at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	)
 	return q
 
 #===========================================================

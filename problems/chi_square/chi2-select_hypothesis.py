@@ -33,7 +33,8 @@ SCENARIOS = [
 		"wrong_ratio": "1:1:1",
 		"labels": ["Red flowers (RR)", "Pink flowers (Rr)", "White flowers (rr)"],
 		"context": (
-			"<p>In a plant species with incomplete dominance, you cross two <span style='color: #ad246f; background-color: #ffffff;'>pink</span> "
+			"<p>In a plant species with incomplete dominance, you cross two <span style='color: #ad246f; "
+			"background-color: #ffffff;'>pink</span> "
 			"individuals (Rr &times; Rr) and score flower color.</p>"
 		),
 	},

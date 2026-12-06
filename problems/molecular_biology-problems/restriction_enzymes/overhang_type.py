@@ -62,11 +62,20 @@ def write_question(N, enzyme_class, use_overhang_type):
 	organism = web_data.get('Organism')
 
 	# Constructing the quiz question
-	opening =  '<p>Restriction enzymes are proteins that cut DNA at specific sequences to produce fragments for further study.'
+	opening =  (
+		'<p>Restriction enzymes are proteins that cut DNA at specific sequences to produce fragments for '
+		'further study.'
+	)
 	source = "These enzymes are obtained from various types of bacteria and "
 	source += "have the ability to recognize short nucleotide sequences within a larger DNA molecule.</p>"
-	setup = f"<p>The restriction enzyme we are focusing on is <strong><i>{name}</i></strong> and is obtained from the bacteria {organism}.</p>"
-	cut_info = f"<p><strong><i>{name}</i></strong> cuts the DNA sequence as follows: {cut_description} where the '|' indicates the cut location.</p>"
+	setup = (
+		f"<p>The restriction enzyme we are focusing on is <strong><i>{name}</i></strong> and is obtained "
+		f"from the bacteria {organism}.</p>"
+	)
+	cut_info = (
+		f"<p><strong><i>{name}</i></strong> cuts the DNA sequence as follows: {cut_description} "
+		"where the '|' indicates the cut location.</p>"
+	)
 	prompt = "<p>Based on this info, can you identify the type of cut this enzyme makes?</p>"
 
 	question = " ".join([opening, source, setup, cut_info, prompt])

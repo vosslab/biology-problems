@@ -29,10 +29,38 @@ def get_background_context():
 	background_text = ''
 	background_text += "<h3>Ordered Tetrads in <i>Neurospora crassa</i></h3>"
 	background_text += "<h6>Background Information</h6>"
-	background_text += "<p><strong><i>Neurospora crassa</i></strong> is an organism that has significantly contributed to the understanding of genetics. This fungus exhibits a distinctive genetic feature: the formation of ordered tetrads. These ordered tetrads result from the typical two rounds of meiotic divisions followed by a single round of mitotic division within an ascus, resulting in eight ascospores arranged in a predictable sequence. The position of each ascospore reflects the series of genetic events during cell division, providing a snapshot of the meiotic process.</p>"
-	background_text += "<p>The analysis of these ordered tetrads in <i>Neurospora crassa</i> allows for the classification of ascospores based on their allele arrangements into different segregation patterns.</p>"
-	background_text += "<p>The central principle in this analysis is the distinction between first-division and second-division segregation, which is based on the behavior of alleles in the presence or absence of crossover between a gene and its centromere. When alleles separate during the first meiotic division, it indicates first-division segregation. Conversely, if alleles separate during the second division, this suggests that a crossover event has occurred, leading to second-division segregation.</p>"
-	background_text += "<p>Counting the frequency of second-division segregation events within these ordered tetrads can provide an estimate of the genetic distance between a gene and its centromere. This frequency, reflective of the crossover events during meiosis, is used to calculate the recombination frequency. Such estimates are crucial for constructing genetic maps, which serve as a guide to the genetic landscape of Neurospora crassa, enhancing our understanding of genetic linkage and the location of genes relative to centromeres.</p>"
+	background_text += (
+		"<p><strong><i>Neurospora crassa</i></strong> is an organism that has significantly contributed "
+		"to the understanding of genetics. This fungus exhibits a distinctive genetic feature: the "
+		"formation of ordered tetrads. These ordered tetrads result "
+		"from the typical two rounds of meiotic divisions followed by a single round of mitotic division "
+		"within an ascus, resulting in eight ascospores arranged in a predictable sequence. "
+		"The position of each ascospore reflects the series of genetic events during cell division, "
+		"providing a snapshot of the meiotic process.</p>"
+	)
+	background_text += (
+		"<p>The analysis of these ordered tetrads in <i>Neurospora crassa</i> allows for the "
+		"classification of ascospores based on their allele arrangements into different segregation "
+		"patterns.</p>"
+	)
+	background_text += (
+		"<p>The central principle in this analysis is the distinction between first-division "
+		"and second-division segregation, which is based on the behavior of alleles in the presence "
+		"or absence of crossover between a gene and its centromere. "
+		"When alleles separate during the first meiotic division, "
+		"it indicates first-division segregation. Conversely, "
+		"if alleles separate during the second division, this suggests that a crossover event has "
+		"occurred, leading to second-division segregation.</p>"
+	)
+	background_text += (
+		"<p>Counting the frequency of second-division segregation events within these ordered tetrads "
+		"can provide an estimate of the genetic distance between a gene and its centromere. "
+		"This frequency, reflective of the crossover events during meiosis, "
+		"is used to calculate the recombination frequency. Such estimates are crucial for constructing "
+		"genetic maps, which serve as a guide to the genetic landscape of Neurospora crassa, "
+		"enhancing our understanding of genetic linkage and the location of genes relative to "
+		"centromeres.</p>"
+	)
 	return background_text
 
 #=====================

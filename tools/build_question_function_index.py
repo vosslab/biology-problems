@@ -433,7 +433,10 @@ def write_markdown(repo_root: str, entries: list[QuestionFunction], out_path: st
 	lines.append(f"- Git HEAD: `{head_hash}` ({head_date})")
 	lines.append("- Date source: earliest commit that introduces `def <name>` in that file (`git log --follow -G ...`)")
 	lines.append("- Also shown: file birth date (`git log --follow --diff-filter=A`)")
-	lines.append("- Fallbacks: `git blame` on the `def ...` line; uncommitted/untracked files use file mtime (commit `WORKTREE`)")
+	lines.append(
+		"- Fallbacks: `git blame` on the `def ...` line; uncommitted/untracked files use file mtime "
+		"(commit `WORKTREE`)"
+	)
 	lines.append("- YAML-driven banks are tracked separately in `docs/YAML_QUESTION_BANK_INDEX.md`.")
 	lines.append("")
 

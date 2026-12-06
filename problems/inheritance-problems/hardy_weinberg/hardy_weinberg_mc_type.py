@@ -76,21 +76,36 @@ def make_html_fraction_line(numerator, denominator):
 
 def make_html_fraction_table(numerator, denominator):
 	font_size = "90%"
-	html_txt = '&nbsp;<table style="display: inline-table; border-collapse: collapse; line-height: 1; vertical-align: middle;">'
+	html_txt = (
+		'&nbsp;<table style="display: inline-table; border-collapse: collapse; line-height: 1; '
+		'vertical-align: middle;">'
+	)
 	html_txt += '  <tr>'
 	if isinstance(numerator, int):
-		html_txt += f'    <td style="border: none; font-size: {font_size}; padding: 2px; text-align: center;">&nbsp;{numerator:,d}&nbsp;</td>'
+		html_txt += (
+			f'    <td style="border: none; font-size: {font_size}; padding: 2px; '
+			f'text-align: center;">&nbsp;{numerator:,d}&nbsp;</td>'
+		)
 	else:
-		html_txt += f'    <td style="border: none; font-size: {font_size}; padding: 2px; text-align: center;">&nbsp;{numerator}&nbsp;</td>'
+		html_txt += (
+			f'    <td style="border: none; font-size: {font_size}; padding: 2px; '
+			f'text-align: center;">&nbsp;{numerator}&nbsp;</td>'
+		)
 	html_txt += '  </tr>'
 	html_txt += '  <tr>'
 	html_txt += '    <td style="border: none; padding: 0; height: 2px; background-color: black;"></td>'
 	html_txt += '  </tr>'
 	html_txt += '  <tr>'
 	if isinstance(denominator, int):
-		html_txt += f'    <td style="border: none; font-size: {font_size}; padding: 2px; text-align: center;">&nbsp;{denominator:,d}&nbsp;</td>'
+		html_txt += (
+			f'    <td style="border: none; font-size: {font_size}; padding: 2px; '
+			f'text-align: center;">&nbsp;{denominator:,d}&nbsp;</td>'
+		)
 	else:
-		html_txt += f'    <td style="border: none; font-size: {font_size}; padding: 2px; text-align: center;">&nbsp;{denominator}&nbsp;</td>'
+		html_txt += (
+			f'    <td style="border: none; font-size: {font_size}; padding: 2px; '
+			f'text-align: center;">&nbsp;{denominator}&nbsp;</td>'
+		)
 	html_txt += '  </tr>'
 	html_txt += '</table>&nbsp;'
 	return html_txt

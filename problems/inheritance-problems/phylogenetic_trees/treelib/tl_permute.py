@@ -274,7 +274,10 @@ def get_all_permutations_from_tree_code(tree_code_str: str) -> list:
 	tree_code_str_list = []
 	all_inner_node_permutated_tree_codes = get_all_inner_node_permutations_from_tree_code(tree_code_str)
 	#print("^^ ^^ len(all_inner_node_permutated_tree_codes)=", len(all_inner_node_permutated_tree_codes))
-	print(f"__ processing inner node {len(all_inner_node_permutated_tree_codes)} tree codes and {len(all_taxa_permutations)} taxa orders")
+	print(
+		f"__ processing inner node {len(all_inner_node_permutated_tree_codes)} tree codes "
+		f"and {len(all_taxa_permutations)} taxa orders"
+	)
 	for i, permuted_tree_code in enumerate(all_inner_node_permutated_tree_codes):
 		if (i+1) % 100 == 0:
 			print(f".. {i+1:,d} of {len(all_inner_node_permutated_tree_codes):,d}")

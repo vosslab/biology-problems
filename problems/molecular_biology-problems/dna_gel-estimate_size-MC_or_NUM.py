@@ -127,7 +127,10 @@ class GelMigration(object):
 
 		question = ''
 		question += " <h6>Gel Migration Problem</h6> "
-		question += '<p><table cellpadding="2" cellspacing="2" style="text-align:center; border: 1px solid black; font-size: 14px;">'
+		question += (
+			'<p><table cellpadding="2" cellspacing="2" style="text-align:center; border: 1px solid black; '
+			'font-size: 14px;">'
+		)
 		question += (
 			"<tr><th align='center' style='vertical-align: bottom;'>DNA Marker</th>"
 			"<th align='center'>&num; of<br/>Base Pairs<br/>(bp)</th>"
@@ -146,7 +149,10 @@ class GelMigration(object):
 			f"<td align='right'>{unknown_dist:.2f}</td></tr>"
 		)
 		question += "</table></p>"
-		question += '<p>The standard DNA ladder and unknown DNA strand listed in the table were separated using an agarose gel</p>'
+		question += (
+			'<p>The standard DNA ladder and unknown DNA strand listed in the table were separated using an '
+			'agarose gel</p>'
+		)
 		question += '<p><b>Estimate the number of base pairs of the unknown DNA strand.</b></p>'
 
 		if question_type == 'mc':

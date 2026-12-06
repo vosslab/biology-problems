@@ -518,8 +518,14 @@ class SugarStructure(object):
 		if extra_columns is True:
 			top_connector += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
 		top_connector += f' <td style="border: solid white 0px; padding: 0; border-top: 2px solid black;">{hidden_char}</td>'
-		top_connector += f' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black; border-top: 2px solid black;">{hidden_char}</td>'
-		top_connector += f' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black; border-top: 2px solid black;">{hidden_char}</td>'
+		top_connector += (
+			' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black; '
+			f'border-top: 2px solid black;">{hidden_char}</td>'
+		)
+		top_connector += (
+			' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black; '
+			f'border-top: 2px solid black;">{hidden_char}</td>'
+		)
 		top_connector += f' <td style="border: solid white 0px; padding: 0; border-top: 2px solid black;">{hidden_char}</td>'
 		if extra_columns is True:
 			top_connector += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
@@ -534,12 +540,24 @@ class SugarStructure(object):
 			content = [self.HO_text, self.H_text]
 		bottom_content = ''
 		bottom_content += '<tr>'
-		bottom_content += f' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: right; vertical-align: middle;">{content[0]}</td>'
+		bottom_content += (
+			' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: right; '
+			f'vertical-align: middle;">{content[0]}</td>'
+		)
 		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid black;">{hidden_char}</td>'
-		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black; border-bottom: 2px solid black;">{hidden_char}</td>'
-		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black; border-bottom: 2px solid black;">{hidden_char}</td>'
+		bottom_content += (
+			' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black; '
+			f'border-bottom: 2px solid black;">{hidden_char}</td>'
+		)
+		bottom_content += (
+			' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black; '
+			f'border-bottom: 2px solid black;">{hidden_char}</td>'
+		)
 		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid black;">{hidden_char}</td>'
-		bottom_content += f' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: left; vertical-align: middle;">{content[1]}</td>'
+		bottom_content += (
+			' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: left; '
+			f'vertical-align: middle;">{content[1]}</td>'
+		)
 		bottom_content += '</tr>'
 		return bottom_content
 
@@ -547,7 +565,10 @@ class SugarStructure(object):
 	def _html_carboxyl(self):
 		bottom_content = ''
 		bottom_content += '<tr>'
-		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black;" colspan="3">{hidden_char}</td>'
+		bottom_content += (
+			' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black;" '
+			f'colspan="3">{hidden_char}</td>'
+		)
 		bottom_content += ' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black;" colspan="3">'
 		bottom_content += '  <span style="font-size: medium;">==</span>O<span style="font-size: x-large;">&nbsp;</span></td>'
 		bottom_content += '</tr>'

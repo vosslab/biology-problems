@@ -9,7 +9,10 @@ phenotype_dict = {
 	'elephant':  'cells absorb excessive amounts of liquid, resulting in giant, swollen cells.',
 	'fuzzy':     'colonies are covered in soft, fine filaments, giving them a fuzzy, cotton-like texture.',
 	'gloomy':    'produces dark, matte colonies with a shadowy and somber appearance.',
-	'hairy':     'cells develop long, thread-like filaments that extend outward, creating a hairy, shaggy texture on the colony.',
+	'hairy':     (
+		'cells develop long, thread-like filaments that extend outward, creating a hairy, '
+		'shaggy texture on the colony.'
+	),
 	'ivory':    'forms pale, off-white colonies that stand out from the typical beige yeast color.',
 	'jeweled':   'colonies appear dotted with tiny, iridescent spots that sparkle under light.',
 	'knotted':   'cells grow in twisted, coiled shapes, resulting in a knotted or gnarled appearance.',

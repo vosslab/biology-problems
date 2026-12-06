@@ -202,10 +202,19 @@ class GelMigration(object):
 		question_text += " <h6>Gel Migration Problem</h6> "
 
 
-		question_text += '<p>In this task, data from an SDS-PAGE experiment, where proteins are separated based on molecular weight, is provided. '
-		question_text += 'The gel results table below shows some standard proteins with known molecular weights and one unknown protein.</p>'
+		question_text += (
+			'<p>In this task, data from an SDS-PAGE experiment, where proteins are separated based on '
+			'molecular weight, is provided. '
+		)
+		question_text += (
+			'The gel results table below shows some standard proteins with known molecular weights '
+			'and one unknown protein.</p>'
+		)
 
-		question_text += '<p><table cellpadding="2" cellspacing="2" style="text-align:center; border: 2px solid black; font-size: 14px;">'
+		question_text += (
+			'<p><table cellpadding="2" cellspacing="2" style="text-align:center; border: 2px solid black; '
+			'font-size: 14px;">'
+		)
 		# Modified header row with light gray background and a border
 		question_text += '<tr style="background-color: #f2f2f2; border-bottom: 3px solid grey;">'
 		question_text += '<th>Protein Name</th><th>Molecular<br/>Weight (kDa)</th><th>Migration<br/>Distance (cm)</th></tr>'
@@ -223,7 +232,10 @@ class GelMigration(object):
 		question_text += f'  <td align="center">{unknown_dist:.2f}</td></tr>'
 		question_text += "</table></p>"
 
-		question_text += '<p>Estimate the molecular weight of the unknown protein by comparing its gel migration distance with those of the standards.</p>'
+		question_text += (
+			'<p>Estimate the molecular weight of the unknown protein by comparing its gel migration '
+			'distance with those of the standards.</p>'
+		)
 
 		if question_type == 'mc':
 			choices_list = []

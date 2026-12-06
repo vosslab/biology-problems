@@ -77,7 +77,10 @@ def write_directionless_mc_question(N, seqlen, num_choices=5):
 
 	question_text = dna_complement_context()
 	question_text += question_table
-	question_text += "<h5>Which one of the following DNA sequences is complementary to the direction-less DNA sequence shown above?</h5>"
+	question_text += (
+		"<h5>Which one of the following DNA sequences is complementary to the direction-less DNA "
+		"sequence shown above?</h5>"
+	)
 
 	#============================
 	choice_list = []

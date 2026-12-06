@@ -365,7 +365,10 @@ def make_question(
 			question += f"<p>Research question: Do the 2014 and 2024 population {parameter}s differ in either direction?</p>"
 
 	if kind == "pair":
-		question += "<p>Which option correctly states the null hypothesis, H<sub>0</sub>, and the alternative hypothesis, H<sub>a</sub>?</p>"
+		question += (
+			"<p>Which option correctly states the null hypothesis, H<sub>0</sub>, "
+			"and the alternative hypothesis, H<sub>a</sub>?</p>"
+		)
 		choices_list, answer_text = _wrong_pair_choices(scenario, tail)
 	else:
 		if kind == "null":

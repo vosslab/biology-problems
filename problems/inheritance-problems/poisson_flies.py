@@ -109,7 +109,10 @@ def print_distribution_table(distribution):
 		"<span style='font-weight: 400;'>&male;</span>"
 		"<span style='font-weight: 400;'>)</span>"
 	)
-	mystr = '<table cellpadding="2" cellspacing="2" style="border-collapse: collapse; text-align:center; border: 1px solid black; font-size: 14px;">'
+	mystr = (
+		'<table cellpadding="2" cellspacing="2" style="border-collapse: collapse; text-align:center; '
+		'border: 1px solid black; font-size: 14px;">'
+	)
 	mystr += f"<tr><th>phenotype</th><th>{female_label}</th><th>{male_label}</th></tr> "
 	mystr += "<tr><td><span style='color: darkred;'>red-eyed (wildtype)</span></td> "
 	mystr +=   f"<td align='center'>{pcount.get('red female (&female;)', 0)}</td>"

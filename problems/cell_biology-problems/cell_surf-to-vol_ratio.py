@@ -50,7 +50,10 @@ def makeCells():
 		'answer': True,
 		'vol': base_volume,
 		'surf': (16*base_volume)**(2/3.),
-		'desc': 'the highest surface area-to-volume ratio which facilitates the exchange of materials between a cell and its environment.',
+		'desc': (
+			'the highest surface area-to-volume ratio which facilitates the exchange of materials between a '
+			'cell and its environment.'
+		),
 		}
 	processCell(ideal_ratio)
 	#======================================
@@ -102,8 +105,14 @@ def makeCells():
 #======================================
 #======================================
 def makeTable(cells):
-	center_style = 'style="text-align: center; background-color: #ced4d9; vertical-align: middle; border-style: solid; border-width: 1px;"'
-	table = '<table border="2px" cellpadding="10" cellspacing="10" style="border-collapse: collapse; border-color: #000000; border-style: solid;">'
+	center_style = (
+		'style="text-align: center; background-color: #ced4d9; vertical-align: middle; '
+		'border-style: solid; border-width: 1px;"'
+	)
+	table = (
+		'<table border="2px" cellpadding="10" cellspacing="10" style="border-collapse: collapse; '
+		'border-color: #000000; border-style: solid;">'
+	)
 	table += ' <tr><th {0}><i>name</i></th>'.format(center_style)
 	table += '  <th {0}>Volume<br/>(&mu;m<sup>3</sup>)</th> '.format(center_style)
 	table += '  <th {0}>Surface area<br/>(&mu;m<sup>2</sup>)</th> '.format(center_style)

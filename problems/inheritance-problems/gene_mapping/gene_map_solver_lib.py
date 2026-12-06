@@ -118,9 +118,15 @@ def gene_map_solver(genotype_counts: dict) -> str:
 		expected_dco = distances_list[0]*distances_list[1]*progeny_size/10000.
 		if debug is True:
 			print(f'expected_double_crossovers = {expected_dco}')
-			print(f'distances=({distances_list[1]:.0f}, {distances_list[0]:.0f}) and {distances_list[2]:.3f} vs {predict_dist:.1f})')
+			print(
+				f'distances=({distances_list[1]:.0f}, {distances_list[0]:.0f}) '
+				f'and {distances_list[2]:.3f} vs {predict_dist:.1f})'
+			)
 		if abs(distances_list[2] - predict_dist) > 1e-6:
-			print(f'distances=({distances_list[1]:.0f}, {distances_list[0]:.0f}) and {distances_list[2]:.3f} vs {predict_dist:.1f})')
+			print(
+				f'distances=({distances_list[1]:.0f}, {distances_list[0]:.0f}) '
+				f'and {distances_list[2]:.3f} vs {predict_dist:.1f})'
+			)
 			raise ValueError("Distance values are off?!?")
 		observed_dco_star = int(round(observed_dco*100))
 		expected_dco_star = int(round(expected_dco*100))

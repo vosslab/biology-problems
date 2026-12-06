@@ -138,7 +138,10 @@ def get_question_text(molecule_name, pcl):
 	question_text += info_table
 	question_text += '</td></tr></table>'
 
-	question_text +=  f"<h3>Which one of the four main types of macromolecules is represented by the chemical structure of {molecule_name} shown above?</h3>"
+	question_text +=  (
+		"<h3>Which one of the four main types of macromolecules is represented by the chemical "
+		f"structure of {molecule_name} shown above?</h3>"
+	)
 	question_text += moleculelib.generate_load_script()
 
 	return question_text

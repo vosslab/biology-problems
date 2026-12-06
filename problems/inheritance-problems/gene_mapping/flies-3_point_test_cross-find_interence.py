@@ -63,11 +63,17 @@ def get_interference_steps():
 	steps += '<ul>'
 	steps += ' <li>Step 1: Count the observed number of double crossovers from the data table.</li>'
 	steps += ' <li>Step 2: Calculate the probability of independent crossovers between distant genes.</li>'
-	steps += '   <ul><li>Multiply the two individual crossover probabilities (based on their distance) for both adjacent gene pairs.</li></ul>'
+	steps += (
+		'   <ul><li>Multiply the two individual crossover probabilities (based on their distance) for '
+		'both adjacent gene pairs.</li></ul>'
+	)
 	steps += ' <li>Step 3: Determine the expected number of double crossovers.</li>'
 	steps += '   <ul><li>Multiply the combined probability (from Step 2) by the total progeny count.</li></ul>'
 	steps += ' <li>Step 4: Calculate the Coefficient of Coincidence (CoC).</li>'
-	steps += '   <ul><li>Divide the observed number of double crossovers (from Step 1) by the expected number (from Step 3).</li></ul>'
+	steps += (
+		'   <ul><li>Divide the observed number of double crossovers (from Step 1) by the expected number '
+		'(from Step 3).</li></ul>'
+	)
 	steps += ' <li>Step 5: Calculate Interference.</li>'
 	steps += '   <ul><li>Interference is given by the formula: Interference = 1 - CoC.</li></ul>'
 	steps += '</ul>'

@@ -21,7 +21,10 @@ def get_question_text() -> str:
 	Returns:
 		str: The question text in HTML format.
 	"""
-	return "<h4>Based on the chemical properties of amino acid side chains, which pair of amino acids listed below can form an ionic bond between their side chains?</h4>"
+	return (
+		"<h4>Based on the chemical properties of amino acid side chains, "
+		"which pair of amino acids listed below can form an ionic bond between their side chains?</h4>"
+	)
 
 #======================================
 #======================================

@@ -198,7 +198,10 @@ def format_question_html(
 		"</tr>"
 	)
 	for site, v14, v24 in pairs:
-		table_html += f"<tr><td>{site}</td><td style='text-align:right;'>{v14:.2f}</td><td style='text-align:right;'>{v24:.2f}</td></tr>"
+		table_html += (
+			f"<tr><td>{site}</td><td style='text-align:right;'>{v14:.2f}</td>"
+			f"<td style='text-align:right;'>{v24:.2f}</td></tr>"
+		)
 	table_html += "</table>"
 
 	# Build CSV-style block for copy/paste
@@ -213,14 +216,18 @@ def format_question_html(
 		tail_label = "one-tailed"
 		tail_color = "#00775f"
 		q += (
-			"<p>Use a <strong style='color:#00775f; font-weight:700; font-size:110%;'>one-tailed</strong> <strong style='color:#007a00;'>Welch two-sample t-test</strong> to test whether "
+			"<p>Use a <strong style='color:#00775f; font-weight:700; "
+			"font-size:110%;'>one-tailed</strong> <strong style='color:#007a00;'>Welch two-sample "
+			"t-test</strong> to test whether "
 			"the population mean Shannon Index is lower in 2024 than in 2014.</p>"
 		)
 	else:
 		tail_label = "two-tailed"
 		tail_color = "#b74300"
 		q += (
-			"<p>Use a <strong style='color:#b74300; font-weight:700; font-size:110%;'>two-tailed</strong> <strong style='color:#007a00;'>Welch two-sample t-test</strong> to test whether "
+			"<p>Use a <strong style='color:#b74300; font-weight:700; "
+			"font-size:110%;'>two-tailed</strong> <strong style='color:#007a00;'>Welch two-sample "
+			"t-test</strong> to test whether "
 			"the population mean Shannon Index differs between 2014 and 2024.</p>"
 		)
 
@@ -233,14 +240,24 @@ def format_question_html(
 
 	# CSV format
 	q += "<p>Alternate Copyable Format:<br/>"
-	q += "<em>Copy this text and use <strong>Data &rarr; Split text to columns &rarr; Comma</strong> in Google Sheets.</em></p>"
+	q += (
+		"<em>Copy this text and use <strong>Data &rarr; Split text to columns &rarr; Comma</strong> in "
+		"Google Sheets.</em></p>"
+	)
 	q += f"<p><span style='font-family: monospace; background-color:#eee;'>{csv_rows}</span></p>"
 
 	# Instructions
 	q += "<p>Compute the p-value in Google Sheets using the tutorial: "
 	q += f"<a href='{tutorial_link}' target='_blank' rel='noopener'>link here</a>.</p>"
-	q += f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
-	q += "<p><em>Consider whether you would reject or fail to reject the <span style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	q += (
+		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; "
+		f"font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
+	)
+	q += (
+		"<p><em>Consider whether you would reject or fail to reject the <span "
+		"style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, "
+		"at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	)
 	return q
 
 #============================================

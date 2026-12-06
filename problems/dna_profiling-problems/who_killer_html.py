@@ -415,14 +415,35 @@ def write_question(N, params, debug):
 
 	# Define the sub-headings and questions as HTML
 	the_question = "<h6>The Question</h6><p>Based on the DNA gel profile, which suspect left blood at the crime scene?</p>"
-	background = "<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology technique employed to differentiate between closely related DNA samples. This technique is frequently used in forensic investigations to identify individuals.</p>"
-	instructions = "<h6>Instructions</h6><p>Utilize the provided DNA gel profile to identify the perpetrator. Each band in the gel represents a DNA fragment. The perpetrator's DNA will display overlapping fragments with the blood sample found at the crime scene.</p>"
+	background = (
+		"<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology "
+		"technique employed to differentiate between closely related DNA samples. "
+		"This technique is frequently used in forensic investigations to identify individuals.</p>"
+	)
+	instructions = (
+		"<h6>Instructions</h6><p>Utilize the provided DNA gel profile to identify the perpetrator. "
+		"Each band in the gel represents a DNA fragment. The perpetrator's DNA will display overlapping "
+		"fragments with the blood sample found at the crime scene.</p>"
+	)
 
 	# Define the sub-headings and questions as HTML
-	background = "<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology method used to differentiate between closely related DNA samples. It is often used in forensic investigations.</p>"
+	background = (
+		"<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology "
+		"method used to differentiate between closely related DNA samples. "
+		"It is often used in forensic investigations.</p>"
+	)
 	the_question = "<h6>The Question</h6><p>Which suspect left blood at the crime scene?</p>"
-	legal_disclaimer = "<h6>Disclaimer</h6><p>In adherence to the principles of due process, all individuals in this exercise shall be presumed innocent until proven guilty beyond a reasonable doubt in a court of law.</p>"
-	instructions = "<h6>Instructions</h6><p>Examine the provided DNA gel profile to identify which suspect is responsible for leaving the blood sample. Each band in the gel signifies a DNA fragment. The killer's DNA will match with the blood sample found at the crime scene.</p>"
+	legal_disclaimer = (
+		"<h6>Disclaimer</h6><p>In adherence to the principles of due process, "
+		"all individuals in this exercise shall be presumed innocent until proven guilty beyond a "
+		"reasonable doubt in a court of law.</p>"
+	)
+	instructions = (
+		"<h6>Instructions</h6><p>Examine the provided DNA gel profile to identify "
+		"which suspect is responsible for leaving the blood sample. "
+		"Each band in the gel signifies a DNA fragment. The killer's DNA will match "
+		"with the blood sample found at the crime scene.</p>"
+	)
 
 	# Combine all elements to form the full question
 	full_question = "{0} {1} {2} {3} {4}".format(the_question, table, background, legal_disclaimer, instructions)

@@ -201,8 +201,10 @@ def write_question(N, args):
 	details = ''
 	if dna_type == 'strand':
 		details += (
-			"<p><strong>Note:</strong> The dashes at both ends of the strand indicate that the next restriction site is far away "
-			"and outside the visible region. Because this segment is part of a much larger molecule, any uncut or very large fragments "
+			"<p><strong>Note:</strong> The dashes at both ends of the strand indicate that the next "
+			"restriction site is far away "
+			"and outside the visible region. Because this segment is part of a much larger molecule, "
+			"any uncut or very large fragments "
 			"will not travel into the gel and will appear to be stuck in the well.</p>"
 		)
 	if args.difficulty in ('medium', 'rigorous'):

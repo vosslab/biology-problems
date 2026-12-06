@@ -339,10 +339,23 @@ def write_question(N, params, debug):
 
 	# Define the sub-headings and questions as HTML
 	the_question = "<h6>The Question</h6> <p>Who is the father of the child?</p>"
-	background = "<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology technique used to distinguish between closely related DNA samples. It's commonly employed in paternity tests, among other applications.</p>"
-	instructions = "<h6>Instructions</h6><p>Use the provided DNA gel profile to determine paternity. Each band in the gel corresponds to a DNA fragment. Fragments are inherited; thus, the child's DNA will have overlapping fragments with the true father.</p>"
+	background = (
+		"<h6>Background</h6><p>Restriction Fragment Length Polymorphism (RFLP) is a molecular biology "
+		"technique used to distinguish between closely related DNA samples. "
+		"It's commonly employed in paternity tests, among other applications.</p>"
+	)
+	instructions = (
+		"<h6>Instructions</h6><p>Use the provided DNA gel profile to determine paternity. "
+		"Each band in the gel corresponds to a DNA fragment. Fragments are inherited; thus, "
+		"the child's DNA will have overlapping fragments with the true father.</p>"
+	)
 	# Add a disclaimer
-	legal_disclaimer = "<h6>Disclaimer</h6><p>In actual diagnostic processes, the results of RFLP for confirming paternity are often cited to provide a 99.9% accuracy level or higher. However, no test is foolproof. Legal confirmation may involve additional procedures and evaluations to ensure the integrity and admissibility of the test.</p>"
+	legal_disclaimer = (
+		"<h6>Disclaimer</h6><p>In actual diagnostic processes, "
+		"the results of RFLP for confirming paternity are often cited to provide a 99.9% accuracy level "
+		"or higher. However, no test is foolproof. Legal confirmation may involve additional procedures "
+		"and evaluations to ensure the integrity and admissibility of the test.</p>"
+	)
 
 	# Combine all elements to form the full question
 	full_question = "{0} {1} {2} {3} {4}".format(the_question, table, background, legal_disclaimer, instructions)

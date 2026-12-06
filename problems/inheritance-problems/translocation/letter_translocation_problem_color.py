@@ -520,7 +520,10 @@ def parse_arguments():
 	if args.min_fragment_size < 2:
 		raise ValueError("Sorry, you must have at least 2 genes per fragment")
 	if args.min_chromosome_size < 2 * args.min_fragment_size:
-		raise ValueError(f"Sorry, chromosomes min={args.min_chromosome_size} must be at least twice as long as fragments min={args.min_fragment_size}")
+		raise ValueError(
+			f"Sorry, chromosomes min={args.min_chromosome_size} must be at least twice as long as fragments "
+			f"min={args.min_fragment_size}"
+		)
 	if args.min_fragment_size > 5:
 		raise ValueError("Sorry, you cant have a minimum bigger than 5 genes per fragment")
 	if args.min_chromosome_size > 9:

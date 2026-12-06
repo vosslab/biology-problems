@@ -9,7 +9,8 @@ from pathlib import Path
 
 MAIN_GUARD_RE = re.compile(r'^[ \t]*if[ \t]+__name__[ \t]*==[ \t]*[\'"]__main__[\'"]:[ \t]*$', re.M)
 SCRIPT_CANDIDATE_RE = re.compile(
-	r"(argparse\.ArgumentParser|make_arg_parser|collect_and_write_questions|write_questions_to_file|make_outfile|^\s*def\s+main\s*\()",
+	r"(argparse\.ArgumentParser|make_arg_parser|collect_and_write_questions|write_questions_to_file|"
+	r"make_outfile|^\s*def\s+main\s*\()",
 	re.M,
 )
 WRITE_QUESTION_BATCH_RE = re.compile(r"^[ \t]*def[ \t]+write_question_batch[ \t]*\(", re.M)
@@ -244,12 +245,19 @@ def main():
 	write_lines(
 		out_new,
 		bins["new_framework"],
-		header_comment="Scripts under problems/ that have a python shebang + __main__ guard and use the bptools question CLI framework (make_arg_parser + (collect_and_write_questions OR collect_question_batches/write_question_batch/write_questions_to_file)).",
+		header_comment=(
+			"Scripts under problems/ that have a python shebang + __main__ guard "
+			"and use the bptools question CLI framework (make_arg_parser + (collect_and_write_questions OR "
+			"collect_question_batches/write_question_batch/write_questions_to_file))."
+		),
 	)
 	write_lines(
 		out_old,
 		bins["not_new_framework"],
-		header_comment="Scripts under problems/ that have a python shebang + __main__ guard and import bptools, but do not match the bptools framework heuristic.",
+		header_comment=(
+			"Scripts under problems/ that have a python shebang + __main__ guard and import bptools, "
+			"but do not match the bptools framework heuristic."
+		),
 	)
 	write_lines(
 		out_no_bptools,
@@ -269,27 +277,42 @@ def main():
 	write_lines_if_nonempty(
 		out_missing_main_guard,
 		bins["missing_main_guard"],
-		header_comment="Script-like python files under problems/ that appear runnable but are missing an if __name__ == \"__main__\": guard.",
+		header_comment=(
+			"Script-like python files under problems/ that appear runnable but are missing an if __name__ "
+			"== \"__main__\": guard."
+		),
 	)
 	write_lines_if_nonempty(
 		out_missing_either,
 		bins["missing_either"],
-		header_comment="Script-like python files under problems/ missing a python shebang and/or an if __name__ == \"__main__\": guard (tab-separated).",
+		header_comment=(
+			"Script-like python files under problems/ missing a python shebang "
+			"and/or an if __name__ == \"__main__\": guard (tab-separated)."
+		),
 	)
 	write_lines(
 		out_shebang_not_exec,
 		bins["shebang_not_executable"],
-		header_comment="Scripts under problems/ with a python shebang but not executable (+x); tab-separated with main_guard_missing flag.",
+		header_comment=(
+			"Scripts under problems/ with a python shebang but not executable (+x); tab-separated "
+			"with main_guard_missing flag."
+		),
 	)
 	write_lines(
 		out_batch,
 		bins["batch_style"],
-		header_comment="Scripts under problems/ with a python shebang + __main__ guard that look batch-style (collect_question_batches and/or write_question_batch and/or write_questions_to_file).",
+		header_comment=(
+			"Scripts under problems/ with a python shebang + __main__ guard that look batch-style "
+			"(collect_question_batches and/or write_question_batch and/or write_questions_to_file)."
+		),
 	)
 	write_lines(
 		out_single,
 		bins["single_style"],
-		header_comment="Scripts under problems/ with a python shebang + __main__ guard that look single-question style (collect_and_write_questions and not batch-style).",
+		header_comment=(
+			"Scripts under problems/ with a python shebang + __main__ guard that look single-question style "
+			"(collect_and_write_questions and not batch-style)."
+		),
 	)
 	# Back-compat cleanup: older runs wrote this name.
 	(out_dir / "bptools_scripts_other_style.txt").unlink(missing_ok=True)
@@ -319,7 +342,8 @@ def main():
 		"# - Has python shebang and __main__ guard",
 		"#",
 		"# New framework heuristic:",
-		"# - contains make_arg_parser and (collect_and_write_questions OR collect_question_batches OR write_questions_to_file OR def write_question_batch(...))",
+		"# - contains make_arg_parser and (collect_and_write_questions OR collect_question_batches OR "
+		"write_questions_to_file OR def write_question_batch(...))",
 		"#",
 		f"# Files scanned (non-lib .py): {py_files_scanned}",
 		f"# Library modules (*lib.py) under problems/: {len(libs)}",

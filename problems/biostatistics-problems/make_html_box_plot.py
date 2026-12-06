@@ -222,13 +222,22 @@ def write_box_row_html(grid, level="top"):
 		elif cell == 'inside_box':
 			html += f'    <td style="border-{level}: {border} {backgr} {width}">&nbsp;</td>\n'
 		elif cell == 'left_median':
-			html += f'    <td style="border-right: {border} border-{level}: {border} {backgr} text-align: center; {width}">&nbsp;</td>\n'
+			html += (
+				f'    <td style="border-right: {border} border-{level}: {border} {backgr} text-align: center; '
+				f'{width}">&nbsp;</td>\n'
+			)
 		elif cell == 'right_median':
-			html += f'    <td style="border-left: {border} border-{level}: {border} {backgr} text-align: center; {width}">&nbsp;</td>\n'
+			html += (
+				f'    <td style="border-left: {border} border-{level}: {border} {backgr} text-align: center; '
+				f'{width}">&nbsp;</td>\n'
+			)
 		elif cell == 'left_mean':
 			if level == 'bottom':
 				continue
-			html += f'    <td colspan=2 rowspan=2 style="border-top: {border} border-bottom: {border} {backgr} text-align: center; width: 60px;">&#10005;</td>\n'
+			html += (
+				f'    <td colspan=2 rowspan=2 style="border-top: {border} border-bottom: {border} {backgr} '
+				'text-align: center; width: 60px;">&#10005;</td>\n'
+			)
 		elif cell == 'right_mean':
 			continue
 	html += '  </tr>\n'

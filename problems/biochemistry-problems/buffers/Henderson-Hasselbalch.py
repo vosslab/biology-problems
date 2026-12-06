@@ -427,11 +427,17 @@ def _write_pH_question(N: int, args) -> str:
 
 		question_text = ""
 		question_text += "<p><b>Use the Henderson-Hasselbalch equation to calculate the pH.</b></p>"
-		question_text += (f"<p>A solution contains {_html_monospace(f'{m_acid_g:.1f} g')} of "
+		question_text += (
+			f"<p>A solution contains {_html_monospace(f'{m_acid_g:.1f} g')} of "
 			f"<strong>HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub></strong> and {_html_monospace(f'{m_salt_g:.1f} g')} of "
-			f"<strong>NaC<sub>2</sub>H<sub>3</sub>O<sub>2</sub></strong> in {_html_monospace(f'{vol_ml:.1f} mL')} of solution.</p>")
+			"<strong>NaC<sub>2</sub>H<sub>3</sub>O<sub>2</sub></strong> in "
+			f"{_html_monospace(f'{vol_ml:.1f} mL')} of solution.</p>"
+		)
 		question_text += f"<p>(pK<sub>a</sub> of {buffer_dict['acid_name']} = {_format_pK(pKa)})</p>"
-		question_text += "<p>Molar masses: HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = 60.05 g/mol; NaC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = 82.03 g/mol.</p>"
+		question_text += (
+			"<p>Molar masses: HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = 60.05 g/mol; "
+			"NaC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = 82.03 g/mol.</p>"
+		)
 		question_text += "<p>Henderson-Hasselbalch equation:</p>"
 		question_text += equation_html
 	else:

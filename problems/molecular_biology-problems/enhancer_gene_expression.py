@@ -34,7 +34,10 @@ def reorder_list(my_list):
 #========================================
 def enhancer_block(color_name, letter):
 	color_id = colors[color_name]
-	block = f'<td align="center" bgcolor="{color_id}" style="width: 30px; border: 3px solid #000000; color: #e8e8e8;"><strong>{letter}{letter}</strong></td>'
+	block = (
+		f'<td align="center" bgcolor="{color_id}" style="width: 30px; border: 3px solid #000000; '
+		f'color: #e8e8e8;"><strong>{letter}{letter}</strong></td>'
+	)
 	return block
 
 #========================================
@@ -166,7 +169,10 @@ def setup_question():
 
 #========================================
 def pre_text():
-	html_text = "<p>To promote gene expression, enhancers are specific DNA sequences that can be recognized and bound by transcription factors, including activator proteins.</p>"
+	html_text = (
+		"<p>To promote gene expression, enhancers are specific DNA sequences that can be recognized "
+		"and bound by transcription factors, including activator proteins.</p>"
+	)
 	html_text += "<p>Consider the following set of activator proteins:</p>"
 	return html_text
 

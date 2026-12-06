@@ -39,7 +39,10 @@ def get_filtered_color_sets() -> list:
 #==================================
 def build_question(color_set):
 	question_text = ""
-	question_text += "F&ouml;rster resonance energy transfer (FRET) requires both an acceptor fluorescent protein and a donor fluorescent protein. "
+	question_text += (
+		"F&ouml;rster resonance energy transfer (FRET) requires both an acceptor fluorescent protein "
+		"and a donor fluorescent protein. "
+	)
 	question_text += "Which one of the following color combinations would be an effective FRET setup? "
 	permuations = list(itertools.permutations(color_set))
 	random.shuffle(permuations)

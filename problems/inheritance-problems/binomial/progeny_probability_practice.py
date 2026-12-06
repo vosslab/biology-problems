@@ -10,10 +10,21 @@ import binomiallib
 
 
 SCENARIOS = (
-	("<p>You cross two (2) <span style='color: #7030a0; background-color: #ffffff;'>purple</span>-flowered pea plants (Pp &times; Pp).</p>",
-		"<span style='color: #7030a0; background-color: #ffffff;'>purple</span>", "<span style='color: #595959; background-color: #ffffff;'>white</span>", fractions.Fraction(3, 4)),
-	("<p>You cross two (2) heterozygous mice (Bb &times; Bb). "
-		"<span style='color: #202020; background-color: #ffffff;'>Black</span> fur is dominant to <span style='color: #804000; background-color: #ffffff;'>brown</span> fur.</p>", "<span style='color: #804000; background-color: #ffffff;'>brown</span>", "<span style='color: #202020; background-color: #ffffff;'>black</span>", fractions.Fraction(1, 4)),
+	(
+		"<p>You cross two (2) <span style='color: #7030a0; background-color: #ffffff;'>purple</span>"
+		"-flowered pea plants (Pp &times; Pp).</p>",
+		"<span style='color: #7030a0; background-color: #ffffff;'>purple</span>",
+		"<span style='color: #595959; background-color: #ffffff;'>white</span>",
+		fractions.Fraction(3, 4),
+	),
+	(
+		"<p>You cross two (2) heterozygous mice (Bb &times; Bb). "
+		"<span style='color: #202020; background-color: #ffffff;'>Black</span> fur is dominant to "
+		"<span style='color: #804000; background-color: #ffffff;'>brown</span> fur.</p>",
+		"<span style='color: #804000; background-color: #ffffff;'>brown</span>",
+		"<span style='color: #202020; background-color: #ffffff;'>black</span>",
+		fractions.Fraction(1, 4),
+	),
 )
 SURVIVORS = (
 	"<p>You cross two (2) short-tailed mice (Tt &times; Tt). TT offspring do not survive. "

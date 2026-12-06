@@ -77,7 +77,10 @@ def _pale_color(color: str) -> str:
 def _make_genotype_box(genotype: str, colors: tuple,
 		pale_colors: tuple) -> str:
 	"""Render one grouped, aligned spore genotype."""
-	table = '<div style="display: inline-block; vertical-align: middle; border: 1px solid #B8BEC5; border-radius: 6px; overflow: hidden;">'
+	table = (
+		'<div style="display: inline-block; vertical-align: middle; border: 1px solid #B8BEC5; '
+		'border-radius: 6px; overflow: hidden;">'
+	)
 	table += '<table style="border-collapse: collapse; font-family: monospace; font-size: 1.2em;"><tr>'
 	for gene_index, allele in enumerate(genotype):
 		if allele == '+':
@@ -357,8 +360,10 @@ def get_progeny_ascii_table(num_genes_int, progeny_tetrads_count_dict, progeny_c
 
 	# Header and alignment for columns
 	header = (
-		f"{vertical_line} Tetrad {vertical_line} Genotypes of {' ' * (genotypes_col_width - 14)}{vertical_line}  # of   {vertical_line}\n"
-		f"{vertical_line}  Set # {vertical_line} Tetrad Spores{' ' * (genotypes_col_width - 14)}{vertical_line} Tetrads {vertical_line}\n"
+		f"{vertical_line} Tetrad {vertical_line} Genotypes of "
+		f"{' ' * (genotypes_col_width - 14)}{vertical_line}  # of   {vertical_line}\n"
+		f"{vertical_line}  Set # {vertical_line} Tetrad "
+		f"Spores{' ' * (genotypes_col_width - 14)}{vertical_line} Tetrads {vertical_line}\n"
 	)
 
 	# Initialize table with headers and top border
@@ -401,7 +406,10 @@ def get_progeny_ascii_table(num_genes_int, progeny_tetrads_count_dict, progeny_c
 	# Add bottom separator and total row
 	ascii_table += separator
 	total_str = gml.right_justify_int(progeny_count_int, 8)
-	ascii_table += f"{vertical_line}{'TOTAL':^8}{vertical_line}{' ' * genotypes_col_width}{vertical_line}{total_str} {vertical_line}\n"
+	ascii_table += (
+		f"{vertical_line}{'TOTAL':^8}{vertical_line}"
+		f"{' ' * genotypes_col_width}{vertical_line}{total_str} {vertical_line}\n"
+	)
 	ascii_table += bottom_border
 
 	return ascii_table

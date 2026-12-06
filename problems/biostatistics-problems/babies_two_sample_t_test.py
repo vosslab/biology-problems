@@ -167,14 +167,20 @@ def format_question_html(group1: list[float], group2: list[float], tails: int) -
 		tail_label = "one-tailed (right-tail)"
 		tail_color = "#00775f"
 		q += "<p>Test whether the population mean birth weight at Joe's Hospital is greater than at Green Veggies.</p>"
-		q += ("<p>Use a <strong style='color:#00775f; font-weight:700; font-size:110%;'>one-tailed (right-tail)</strong> two-sample t-test for "
-			"the alternative hypothesis, H<sub>a</sub>: &mu;<sub>Joe</sub> &gt; &mu;<sub>Veggies</sub>.</p>")
+		q += (
+			"<p>Use a <strong style='color:#00775f; font-weight:700; font-size:110%;'>one-tailed (right-tail)</strong> "
+			"two-sample t-test for the alternative hypothesis, H<sub>a</sub>: "
+			"&mu;<sub>Joe</sub> &gt; &mu;<sub>Veggies</sub>.</p>"
+		)
 	else:
 		tail_label = "two-tailed"
 		tail_color = "#b74300"
 		q += "<p>Test whether the population mean birth weights differ between the hospitals in either direction.</p>"
-		q += ("<p>Use a <strong style='color:#b74300; font-weight:700; font-size:110%;'>two-tailed</strong> two-sample t-test for "
-			"the alternative hypothesis, H<sub>a</sub>: &mu;<sub>Joe</sub> &ne; &mu;<sub>Veggies</sub>.</p>")
+		q += (
+			"<p>Use a <strong style='color:#b74300; font-weight:700; font-size:110%;'>two-tailed</strong> "
+			"two-sample t-test for the alternative hypothesis, H<sub>a</sub>: "
+			"&mu;<sub>Joe</sub> &ne; &mu;<sub>Veggies</sub>.</p>"
+		)
 	q += "<p>Assume unequal variances (Welch's t test).</p>"
 	q += "<p><b>Sample data</b></p>"
 	q += "<table style='border-collapse:collapse;'><tr>"
@@ -191,9 +197,16 @@ def format_question_html(group1: list[float], group2: list[float], tails: int) -
 	q += "<p>Compute the p value in Google Sheets using the tutorial:"
 	q += f" <a href='{tutorial_link}' target='_blank' rel='noopener'>link here</a>.</p>"
 	q += "<p><b>Result to report</b></p>"
-	q += f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1 "
+	q += (
+		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; "
+		f"font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1 "
+	)
 	q += "(for example, 0.084, not 8.4%).</p>"
-	q += "<p><em>Consider whether you would reject or fail to reject the <span style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	q += (
+		"<p><em>Consider whether you would reject or fail to reject the <span "
+		"style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, "
+		"at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	)
 	return q
 
 

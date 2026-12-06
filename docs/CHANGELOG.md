@@ -20,6 +20,7 @@
 - Wrap long Python lines in the hybrid cross, epistasis, and chi-square code.
 - Wrap long Python lines in the gene-mapping illustrations and gallery builder.
 - Format the gallery's embedded CSS as readable rules and media blocks.
+- Split oversized Python string literals while preserving question text and output.
 - Synchronized shared style guides, tests, and repository support files from the starter template.
 ## 2026-12-04
 

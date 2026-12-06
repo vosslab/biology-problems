@@ -10,7 +10,10 @@ def html_print(ordered, metabolites, classes):
 
 	tdopen = '<td align="center" valign="middle">'
 	width = 60 * (len(ordered) + 1)
-	htmltext += ('<table width="{0:d}px" cellpadding="2" cellspacing="2" style="text-align:center; border: 1px solid black; font-size: 14px;">'.format(width))
+	htmltext += ( (
+		'<table width="{0:d}px" cellpadding="2" cellspacing="2" style="text-align:center; '
+		'border: 1px solid black; font-size: 14px;">'
+	).format(width))
 	htmltext += ('<tr><td></td>')
 	for molecule in ordered:
 		htmltext += ('{0}{1}</td>'.format(tdopen, molecule))

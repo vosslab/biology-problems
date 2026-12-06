@@ -177,14 +177,16 @@ def get_choices():
 	# Good choices: valid, sensible options
 	good_choices_list = [
 		f'The two genes are <strong {linked_style}>LINKED</strong> and on the <strong {same_style}>SAME</strong> chromosome.',
-		f'The two genes are <strong {unlinked_style}>UNLINKED</strong> but may be on either the <strong {same_style}>SAME</strong> or <strong {different_style}>DIFFERENT</strong> chromosomes.'
+		f'The two genes are <strong {unlinked_style}>UNLINKED</strong> but may be on either the <strong '
+		f'{same_style}>SAME</strong> or <strong {different_style}>DIFFERENT</strong> chromosomes.'
 	]
 
 	# Wrong choices: nonsensical or logically incorrect options
 	wrong_choices_list = [
 		f'The two genes are <strong {neither_style}>NEITHER</strong> <strong>linked</strong> NOR <strong>unlinked</strong>.',
 		f'The two genes are <strong {both_style}>BOTH</strong> <strong>linked</strong> AND <strong>unlinked</strong>.',
-		f'The two genes are <strong {linked_style}>LINKED</strong> but are likely on <strong {different_style}>DIFFERENT</strong> chromosomes.',
+		f'The two genes are <strong {linked_style}>LINKED</strong> but are likely on <strong '
+		f'{different_style}>DIFFERENT</strong> chromosomes.',
 	]
 
 	# Combine good and wrong choices into one list

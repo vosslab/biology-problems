@@ -252,16 +252,28 @@ def validate_z_scores(villages: list, z_scores: dict) -> bool:
 	print("\n=== Validation Debug Output ===")
 
 	print(f"\nHighest Cumulative Z-score Village: {highest_cumulative_score_village}")
-	print(f"  Total = {totals[highest_cumulative_score_village]:.2f}, Scores = {[f'{score:.2f}' for score in z_scores[highest_cumulative_score_village]]}")
+	print(
+		f"  Total = {totals[highest_cumulative_score_village]:.2f}, "
+		f"Scores = {[f'{score:.2f}' for score in z_scores[highest_cumulative_score_village]]}"
+	)
 
 	print(f"\nLowest Cumulative Z-score Village: {lowest_cumulative_score_village}")
-	print(f"  Total = {totals[lowest_cumulative_score_village]:.2f}, Scores = {[f'{score:.2f}' for score in z_scores[lowest_cumulative_score_village]]}")
+	print(
+		f"  Total = {totals[lowest_cumulative_score_village]:.2f}, "
+		f"Scores = {[f'{score:.2f}' for score in z_scores[lowest_cumulative_score_village]]}"
+	)
 
 	print(f"\nHighest Village Individual Score: {highest_individual_score_village}")
-	print(f"  Highest individual Z-score = {highest_individual_score:.2f}, Scores = {[f'{score:.2f}' for score in z_scores[highest_individual_score_village]]}")
+	print(
+		f"  Highest individual Z-score = {highest_individual_score:.2f}, "
+		f"Scores = {[f'{score:.2f}' for score in z_scores[highest_individual_score_village]]}"
+	)
 
 	print(f"\nLowest Village Individual Score: {lowest_individual_score_village}")
-	print(f"  Lowest individual Z-score = {lowest_individual_score:.2f}, Scores = {[f'{score:.2f}' for score in z_scores[lowest_individual_score_village]]}")
+	print(
+		f"  Lowest individual Z-score = {lowest_individual_score:.2f}, "
+		f"Scores = {[f'{score:.2f}' for score in z_scores[lowest_individual_score_village]]}"
+	)
 
 	# Final check: Ensure each criterion is assigned to a different village
 	if len(set([

@@ -71,8 +71,10 @@ def format_question_html(weights: list[float], tails: int) -> str:
 		"standard deviation.</p>"
 	)
 	tail_color = "#00775f" if tails == 1 else "#b74300"
-	question += (f"<p>Use a <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{test_description} test</strong> "
-		f"({'right tail' if tails == 1 else 'either direction'}).</p>")
+	question += (
+		f"<p>Use a <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>"
+		f"{test_description} test</strong> ({'right tail' if tails == 1 else 'either direction'}).</p>"
+	)
 	question += f"<p>the alternative hypothesis, H<sub>a</sub>: &mu;<sub>Joe</sub> {hypothesis} 7.5 lb</p>"
 	question += "<p><b>Sample data</b></p>"
 	question += (
@@ -90,10 +92,16 @@ def format_question_html(weights: list[float], tails: int) -> str:
 	)
 	question += "<p><b>Result to report</b></p>"
 	question += (
-		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{test_description} p-value</strong> shown in cell {answer_cell} as a decimal between 0 and 1 "
+		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; "
+		f"font-size:110%;'>{test_description} p-value</strong> shown in cell {answer_cell} as a decimal "
+		"between 0 and 1 "
 		"(for example, 0.084).</p>"
 	)
-	question += "<p><em>Consider whether you would reject or fail to reject the <span style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	question += (
+		"<p><em>Consider whether you would reject or fail to reject the <span "
+		"style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, "
+		"at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	)
 	return question
 
 

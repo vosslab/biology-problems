@@ -114,7 +114,11 @@ def get_question_text(rows: list) -> str:
 	html = ""
 	html += "A sample of N = 40 observations is summarized by the cumulative frequency table below.<br/>\n"
 	html += table_html
-	html += "Quartiles use Tukey hinges: for rank k, choose the smallest value whose cumulative count is at least k; for even N, average the two middle ranks in each half (Q1: k=10,11; median: k=20,21; Q3: k=30,31), and ties are allowed.<br/>\n"
+	html += (
+		"Quartiles use Tukey hinges: for rank k, choose the smallest value whose cumulative count is at "
+		"least k; for even N, average the two middle ranks in each half (Q1: k=10,11; median: k=20,21; "
+		"Q3: k=30,31), and ties are allowed.<br/>\n"
+	)
 	html += "Which box plot matches this cumulative frequency table?"
 	html += "<br/>The &times; marks the mean; the vertical line marks the median."
 	return html

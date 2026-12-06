@@ -182,14 +182,18 @@ def format_question_html(
 		tail_label = "one-tailed"
 		tail_color = "#00775f"
 		q += (
-			"<p>Use a <strong style='color:#00775f; font-weight:700; font-size:110%;'>one-tailed</strong> <strong style='color:#c80085;'>F-test</strong> to test whether the population "
+			"<p>Use a <strong style='color:#00775f; font-weight:700; "
+			"font-size:110%;'>one-tailed</strong> <strong style='color:#c80085;'>F-test</strong> to test "
+			"whether the population "
 			"variance of the Shannon Index is lower in 2024 than in 2014.</p>"
 		)
 	else:
 		tail_label = "two-tailed"
 		tail_color = "#b74300"
 		q += (
-			"<p>Use a <strong style='color:#b74300; font-weight:700; font-size:110%;'>two-tailed</strong> <strong style='color:#c80085;'>F-test</strong> to test whether the population "
+			"<p>Use a <strong style='color:#b74300; font-weight:700; "
+			"font-size:110%;'>two-tailed</strong> <strong style='color:#c80085;'>F-test</strong> to test "
+			"whether the population "
 			"variance of the Shannon Index differs between 2014 and 2024.</p>"
 		)
 
@@ -198,12 +202,22 @@ def format_question_html(
 	q += table_html
 
 	q += "<p>Alternate Copyable Format:<br/>"
-	q += "<em>Copy this text and use <strong>Data &rarr; Split text to columns &rarr; Comma</strong> in Google Sheets.</em></p>"
+	q += (
+		"<em>Copy this text and use <strong>Data &rarr; Split text to columns &rarr; Comma</strong> in "
+		"Google Sheets.</em></p>"
+	)
 	q += f"<p><span style='font-family: monospace; background-color:#eee;'>{csv_rows}</span></p>"
 
-	q += f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
+	q += (
+		f"<p>Enter the <strong style='color:{tail_color}; font-weight:700; "
+		f"font-size:110%;'>{tail_label} p-value</strong> as a decimal between 0 and 1.</p>"
+	)
 	q += f"<p>Workflow: <a href='{tutorial_link}' target='_blank' rel='noopener'>link here</a>.</p>"
-	q += "<p><em>Consider whether you would reject or fail to reject the <span style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	q += (
+		"<p><em>Consider whether you would reject or fail to reject the <span "
+		"style='color:#49358c;'>null hypothesis, H<sub>0</sub></span>, "
+		"at the stated <span style='color:#a719db;'>significance level</span>.</em></p>"
+	)
 	return q
 
 #============================================

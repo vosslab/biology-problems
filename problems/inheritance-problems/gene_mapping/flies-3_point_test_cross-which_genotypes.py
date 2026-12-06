@@ -26,7 +26,10 @@ def get_question_text(question_type='parental', gene_pair=None):
 		gene_pair_text =   f'genes <b>{gene_pair[0].upper()}</b> and <b>{gene_pair[1].upper()}</b>'
 		question_string += '<span style="color: DarkBlue;"><strong>'
 		question_string +=   f'all recombinant genotypes</strong></span> for {gene_pair_text}. '
-		question_string += f'These genotypes result from crossover events that occur between the two {gene_pair_text} during meiosis.</p> '
+		question_string += (
+			f'These genotypes result from crossover events that occur between the two {gene_pair_text} '
+			'during meiosis.</p> '
+		)
 	else:
 		print('failed question type')
 		raise ValueError
