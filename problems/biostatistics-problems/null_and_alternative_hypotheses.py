@@ -281,13 +281,17 @@ def _wrong_single_choices(scenario: dict, tail: str, kind: str) -> tuple[list[st
 		family = scenario["family"]
 		choices = [correct, _mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", ha)]
 		if family == "anova":
-			choices.append(_mk_statement(scenario, "The null hypothesis, H<sub>0</sub>", "At least one group mean is different."))
+			choices.append(_mk_statement(
+				scenario, "The null hypothesis, H<sub>0</sub>", "At least one group mean is different."
+			))
 			choices.append(_mk_statement(scenario, "The null hypothesis, H<sub>0</sub>", "The sample means are all equal."))
 		elif family == "one_mean":
 			param = _mk_param(scenario["param_html"], scenario.get("param_text"))
 			v0 = scenario["null_value_html"]
 			choices.append(_mk_statement(scenario, "The null hypothesis, H<sub>0</sub>", f"{param} &gt; {v0}"))
-			choices.append(_mk_statement(scenario, "The null hypothesis, H<sub>0</sub>", "The sample mean equals the population mean."))
+			choices.append(_mk_statement(
+				scenario, "The null hypothesis, H<sub>0</sub>", "The sample mean equals the population mean."
+			))
 		else:
 			p1 = _mk_param(scenario["param1_html"], scenario.get("param1_text"))
 			p2 = _mk_param(scenario["param2_html"], scenario.get("param2_text"))
@@ -302,17 +306,25 @@ def _wrong_single_choices(scenario: dict, tail: str, kind: str) -> tuple[list[st
 		choices = [correct, _mk_statement(scenario, "The null hypothesis, H<sub>0</sub>", h0)]
 		if family == "anova":
 			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", "All group means are equal."))
-			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", "The sample means are all equal."))
+			choices.append(_mk_statement(
+				scenario, "The alternative hypothesis, H<sub>a</sub>", "The sample means are all equal."
+			))
 		elif family == "one_mean":
 			param = _mk_param(scenario["param_html"], scenario.get("param_text"))
 			v0 = scenario["null_value_html"]
 			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", f"{param} = {v0}"))
-			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", "The sample mean is not equal to the population mean."))
+			choices.append(_mk_statement(
+				scenario,
+				"The alternative hypothesis, H<sub>a</sub>",
+				"The sample mean is not equal to the population mean.",
+			))
 		else:
 			p1 = _mk_param(scenario["param1_html"], scenario.get("param1_text"))
 			p2 = _mk_param(scenario["param2_html"], scenario.get("param2_text"))
 			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", f"{p1} = {p2}"))
-			choices.append(_mk_statement(scenario, "The alternative hypothesis, H<sub>a</sub>", "The sample means are not equal."))
+			choices.append(_mk_statement(
+				scenario, "The alternative hypothesis, H<sub>a</sub>", "The sample means are not equal."
+			))
 		_validate_unique_choices(choices)
 		return choices, correct
 
@@ -358,9 +370,15 @@ def make_question(
 	else:
 		parameter = "variance" if scenario["family"] == "two_variance" else "mean"
 		if tail == "greater":
-			question += f"<p>Research question: Is the 2024 population {parameter} larger than the 2014 population {parameter}?</p>"
+			question += (
+				f"<p>Research question: Is the 2024 population {parameter} larger than the 2014 population "
+				f"{parameter}?</p>"
+			)
 		elif tail == "less":
-			question += f"<p>Research question: Is the 2024 population {parameter} smaller than the 2014 population {parameter}?</p>"
+			question += (
+				f"<p>Research question: Is the 2024 population {parameter} smaller than the 2014 population "
+				f"{parameter}?</p>"
+			)
 		else:
 			question += f"<p>Research question: Do the 2014 and 2024 population {parameter}s differ in either direction?</p>"
 

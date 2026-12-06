@@ -35,9 +35,15 @@ def write_question(N, sugar_name, anomeric, ring_type, sugar_codes_cls, num_choi
 	fischer = sugar_struct.Fischer_projection_html()
 
 	question = ''
-	#question += 'This is a challenging questiom, so it is <b>extra credit</b>. Don&prime;t waste too much time solving it.<br/> '
+	# question += (
+	#     'This is a challenging questiom, so it is <b>extra credit</b>. '
+	#     'Don&prime;t waste too much time solving it.<br/> '
+	# )
 	question += f'Above is a Fischer projection of the monosaccharide {sugar_name}. '
-	question += f'Which one of the following Haworth projections is of the monosaccharide <b>&{anomeric};-{sugar_name}</b>? '
+	question += (
+		'Which one of the following Haworth projections is of the monosaccharide '
+		f'<b>&{anomeric};-{sugar_name}</b>? '
+	)
 	answer_code = sugar_code
 	enantiomer_code = sugar_codes_cls.get_enantiomer_code_from_code(sugar_code)
 	choice_codes = [(answer_code, anomeric), ]

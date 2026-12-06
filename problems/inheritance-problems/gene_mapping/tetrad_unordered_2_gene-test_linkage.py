@@ -79,7 +79,8 @@ def construct_progeny_counts(question_type_str: str, distance_int: int, progeny_
 	# For "linked" questions, it represents the distance between two genes.
 
 	if question_type_str == "unlinked":
-		# For unlinked genes, both the Parental Ditype (PD) and Non-Parental Ditype (NPD) need to be greater than Tetratype count.
+		# For unlinked genes, both the Parental Ditype (PD) and Non-Parental Ditype (NPD) need to be
+		# greater than Tetratype count.
 		# If the distance is above 16 cM, we reduce it to half to keep counts realistic.
 		if distance_int > 16:
 			distance_int //= 2

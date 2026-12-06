@@ -3,7 +3,8 @@
 import random
 
 """
-82. A certain plant is found to be an octoploid (8n) with 40 chromosomes, what are the monoploid (m) and haploid (h) numbers? Note: 40/8 = 5 and 40/2 = 20.
+82. A certain plant is found to be an octoploid (8n) with 40 chromosomes, what are the monoploid (m)
+and haploid (h) numbers? Note: 40/8 = 5 and 40/2 = 20.
 A. m=5; h=5
 B. m=5; h=20
 C. m=20; h=5
@@ -11,7 +12,11 @@ D. m=20; h=20
 """
 
 """
-Specific terms are triploid (3 sets), tetraploid (4 sets), pentaploid (5 sets), hexaploid (6 sets), heptaploid[2] or septaploid[3] (7 sets), octoploid (8 sets), nonaploid (9 sets), decaploid (10 sets), undecaploid (11 sets), dodecaploid (12 sets), tridecaploid (13 sets), tetradecaploid (14 sets), etc.[29][30][31][32] Some higher ploidies include hexadecaploid (16 sets), dotriacontaploid (32 sets), and tetrahexacontaploid (64 sets)
+Specific terms are triploid (3 sets), tetraploid (4 sets), pentaploid (5 sets), hexaploid (6 sets),
+heptaploid[2] or septaploid[3] (7 sets), octoploid (8 sets), nonaploid (9 sets), decaploid (10 sets),
+undecaploid (11 sets), dodecaploid (12 sets), tridecaploid (13 sets), tetradecaploid (14 sets),
+etc.[29][30][31][32] Some higher ploidies include hexadecaploid (16 sets), dotriacontaploid (32 sets),
+and tetrahexacontaploid (64 sets)
 """
 
 import bptools

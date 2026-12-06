@@ -17,7 +17,9 @@ def test_protein_ladder_lib_calculate_mw_gaps_requires_reverse_sorted():
 
 
 def test_kaleidoscope_ladder_mapping_both_mode_can_retry_estimate(monkeypatch):
-	mod = import_from_repo_path("problems/biochemistry-problems/electrophoresis/kaleidoscope_ladder/kaleidoscope_ladder_mapping.py")
+	mod = import_from_repo_path(
+		"problems/biochemistry-problems/electrophoresis/kaleidoscope_ladder/kaleidoscope_ladder_mapping.py"
+	)
 	args = type("Args", (), {"question_type": "both", "table_height": 200})()
 	monkeypatch.setattr(mod.random, "choice", lambda choices: False)
 	monkeypatch.setattr(mod, "write_prelim_estimate_unknown_question", lambda N: f"estimate {N}")

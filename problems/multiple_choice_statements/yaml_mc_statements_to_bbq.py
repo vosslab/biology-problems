@@ -121,7 +121,10 @@ def checkIfConflict(statement1_id, statement2_id, conflict_rules):
 		#print(statement1_id, "+", statement2_id, "=", answer)
 		if (conflict_rule.get(statement1_id, False) is True
 			and conflict_rule.get(statement2_id, False) is True):
-			#print(statement1_id, statement2_id, conflict_rule.get(statement1_id, False), conflict_rule.get(statement2_id, False))
+			# print(
+			#     statement1_id, statement2_id,
+			#     conflict_rule.get(statement1_id, False), conflict_rule.get(statement2_id, False),
+			# )
 			return True
 	return False
 
@@ -257,7 +260,9 @@ def sortStatements(yaml_data, notrue=False, nofalse=False, num_choices=5):
 	if notrue is False and question_text is not None:
 		for true_statement_id,true_statement in true_statement_tree.items():
 
-			filtered_false_statement_nested_list = filterOpposingStatements(true_statement_id, false_statement_tree, conflict_rules)
+			filtered_false_statement_nested_list = filterOpposingStatements(
+				true_statement_id, false_statement_tree, conflict_rules
+			)
 			question_string_list = makeQuestionsFromStatement(
 				true_statement, filtered_false_statement_nested_list, question_text,
 				replacement_rules_dict, num_choices=num_choices)
@@ -270,7 +275,9 @@ def sortStatements(yaml_data, notrue=False, nofalse=False, num_choices=5):
 	if nofalse is False and question_text is not None:
 		for false_statement_id,false_statement in false_statement_tree.items():
 
-			filtered_true_statement_nested_list = filterOpposingStatements(false_statement_id, true_statement_tree, conflict_rules)
+			filtered_true_statement_nested_list = filterOpposingStatements(
+				false_statement_id, true_statement_tree, conflict_rules
+			)
 			question_string_list = makeQuestionsFromStatement(
 				false_statement, filtered_true_statement_nested_list, question_text,
 				replacement_rules_dict, num_choices=num_choices)

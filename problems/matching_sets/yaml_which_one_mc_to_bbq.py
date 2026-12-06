@@ -67,7 +67,9 @@ def makeQuestions(yaml_data, num_choices=None):
 
 		list_of_complete_questions.append(complete_question)
 
-	list_of_complete_questions = bptools.applyReplacementRulesToList(list_of_complete_questions, yaml_data.get('replacement_rules'))
+	list_of_complete_questions = bptools.applyReplacementRulesToList(
+		list_of_complete_questions, yaml_data.get('replacement_rules')
+	)
 	return list_of_complete_questions
 """
 
@@ -188,7 +190,9 @@ def makeQuestions2(yaml_data, num_choices=None, flip=False):
 		complete_question = bptools.formatBB_MC_Question(N, question, choices_list, answer)
 		list_of_complete_questions.append(complete_question)
 
-	#list_of_complete_questions = bptools.applyReplacementRulesToList(list_of_complete_questions, yaml_data.get('replacement_rules'))
+	# list_of_complete_questions = bptools.applyReplacementRulesToList(
+	#     list_of_complete_questions, yaml_data.get('replacement_rules'),
+	# )
 	return list_of_complete_questions
 
 #=======================

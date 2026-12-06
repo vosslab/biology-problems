@@ -229,7 +229,9 @@ def gen_band_row(mw_kda: int, color_map: dict[int, str], label: str) -> str:
 	)
 
 #====================================================================
-def gen_kaleidoscope_table(mw_values, color_map, table_height: int, show_labels: bool=True, label_prefix: str="") -> str:
+def gen_kaleidoscope_table(
+	mw_values, color_map, table_height: int, show_labels: bool=True, label_prefix: str=""
+) -> str:
 	"""
 	Generate an HTML table representing a pre-stained protein ladder.
 
@@ -321,9 +323,13 @@ def main():
 	args = parser.parse_args()
 
 	mw_values = get_kaleidoscope_mw_values()
-	html_table = gen_kaleidoscope_table(mw_values, KALEIDOSCOPE_MW_COLOR_MAP, args.height, show_labels=True, label_prefix="")
+	html_table = gen_kaleidoscope_table(
+		mw_values, KALEIDOSCOPE_MW_COLOR_MAP, args.height, show_labels=True, label_prefix=""
+	)
 	html_table += "&nbsp;"
-	html_table += gen_kaleidoscope_table(mw_values, DEFAULT_BLUE_COLOR_MAP, args.height, show_labels=False, label_prefix="")
+	html_table += gen_kaleidoscope_table(
+		mw_values, DEFAULT_BLUE_COLOR_MAP, args.height, show_labels=False, label_prefix=""
+	)
 
 	with open(args.outfile, "w") as handle:
 		handle.write(html_table)

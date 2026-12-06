@@ -5,7 +5,16 @@ import bptools
 
 ###
 
-# <table border="0"><tbody><tr><td style="vertical-align: middle;">P10</td><td style="vertical-align: middle;"><table border="1"><tbody><tr><td align="center"><span style="color: black;">0</span></td></tr><tr><td align="center"><span style="color: black;">2</span></td></tr><tr><td align="center"><span style="color: red;">3</span></td></tr></tbody></table></td></tr></tbody></table>
+# <table border="0"><tbody><tr>
+#   <td style="vertical-align: middle;">P10</td>
+#   <td style="vertical-align: middle;">
+#     <table border="1"><tbody>
+#       <tr><td align="center"><span style="color: black;">0</span></td></tr>
+#       <tr><td align="center"><span style="color: black;">2</span></td></tr>
+#       <tr><td align="center"><span style="color: red;">3</span></td></tr>
+#     </tbody></table>
+#   </td>
+# </tr></tbody></table>
 
 ##=========================
 pipet_choices = ['P10', 'P100', 'P1000']

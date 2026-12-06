@@ -495,7 +495,10 @@ class SugarStructure(object):
 		hydrogen_cap += '<tr>'
 		hydrogen_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
 		hydrogen_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
-		hydrogen_cap += f' <td colspan="2" style="border: solid white 0px; padding: 0; text-align: center;">{self.H_text}</td>'
+		hydrogen_cap += (
+			' <td colspan="2" style="border: solid white 0px; padding: 0; '
+			f'text-align: center;">{self.H_text}</td>'
+		)
 		hydrogen_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
 		hydrogen_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
 		hydrogen_cap += '</tr>'
@@ -507,7 +510,10 @@ class SugarStructure(object):
 		hydroxymethyl_cap += '<tr>'
 		hydroxymethyl_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
 		hydroxymethyl_cap += f' <td style="border: solid white 0px; padding: 0;">{hidden_char}</td>'
-		hydroxymethyl_cap += f' <td colspan="4" style="border: solid white 0px; padding: 0; text-align: left;">{self.CH2OH_text}</td>'
+		hydroxymethyl_cap += (
+			' <td colspan="4" style="border: solid white 0px; padding: 0; '
+			f'text-align: left;">{self.CH2OH_text}</td>'
+		)
 		hydroxymethyl_cap += '</tr>'
 		return hydroxymethyl_cap
 
@@ -544,7 +550,10 @@ class SugarStructure(object):
 			' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: right; '
 			f'vertical-align: middle;">{content[0]}</td>'
 		)
-		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid black;">{hidden_char}</td>'
+		bottom_content += (
+			' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid '
+			f'black;">{hidden_char}</td>'
+		)
 		bottom_content += (
 			' <td style="border: solid white 0px; padding: 0; border-right: 2px solid black; '
 			f'border-bottom: 2px solid black;">{hidden_char}</td>'
@@ -553,7 +562,10 @@ class SugarStructure(object):
 			' <td style="border: solid white 0px; padding: 0; border-left: 2px solid black; '
 			f'border-bottom: 2px solid black;">{hidden_char}</td>'
 		)
-		bottom_content += f' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid black;">{hidden_char}</td>'
+		bottom_content += (
+			' <td style="border: solid white 0px; padding: 0; border-bottom: 2px solid '
+			f'black;">{hidden_char}</td>'
+		)
 		bottom_content += (
 			' <td rowspan="2" style="border: solid white 0px; padding: 0; text-align: left; '
 			f'vertical-align: middle;">{content[1]}</td>'

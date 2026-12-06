@@ -54,17 +54,20 @@ class GelMigration(object):
 
 	def get_protein_set_for_gel(self, num_proteins=3):
 		"""
-		Selects a set of proteins for gel simulation from a pre-filtered list of proteins based on their molecular weight (MW).
+		Selects a set of proteins for gel simulation from a pre-filtered list of proteins based on their
+		molecular weight (MW).
 
-		This function first selects a random subset of 24 proteins from the available protein list. It then sorts this subset by MW and
-		picks proteins to create a varied set, ensuring a range of MWs that simulate a realistic gel migration pattern.
+		This function first selects a random subset of 24 proteins from the available protein list.
+		It then sorts this subset by MW and picks proteins to create a varied set, ensuring a range of MWs
+		that simulate a realistic gel migration pattern.
 
 		Args:
 			num_proteins (int): The number of proteins to select for the gel, excluding the smallest and largest proteins
 				which are always included to ensure a range. Default is 3.
 
 		Returns:
-			list: A list of dictionaries, each representing a selected protein with its properties (including 'MW' for molecular weight).
+			list: A list of dictionaries, each representing a selected protein with its properties (including
+				'MW' for molecular weight).
 
 		The selection process includes:
 		- Picking one of the smallest proteins.
@@ -181,14 +184,17 @@ class GelMigration(object):
 		#mw_range = (high_unknown_mw - low_unknown_mw)/4.0
 
 		if self.debug is True:
-			print("Unknown: MW = {0:.1f} +/- {1:.1f}; Dist = {2:.2f} +/- {3:.2f}".format(unknown_mw, mw_range, unknown_dist, dist_range))
+			print("Unknown: MW = {0:.1f} +/- {1:.1f}; Dist = {2:.2f} +/- {3:.2f}".format(
+				unknown_mw, mw_range, unknown_dist, dist_range
+			))
 		return unknown_mw, unknown_dist, mw_range, gap
 
 
 	#==================================================
 	def write_question(self, N: int, num_choices: int=4, question_type: str='mc'):
 		"""
-		49. <p>The standard and unknown proteins listed in the table were run using SDS-PAGE.</p> <p><b>Estimate the molecular weight of the unknown protein.</b></p>
+		49. <p>The standard and unknown proteins listed in the table were run using SDS-PAGE.</p>
+		<p><b>Estimate the molecular weight of the unknown protein.</b></p>
 		A. 190 kDa	B. 320 kDa	C. 430 kDa	D. 520 kDa
 		"""
 
@@ -225,7 +231,8 @@ class GelMigration(object):
 			question_text += f'<td align="center">{protein_dict["MW"]:.1f}</td>'
 			question_text += f'<td align="center">{dist:.2f}</td></tr>'
 
-		# Add a distinctive style for the unknown protein row. Here, we add a thick border line above and a light yellow background color.
+		# Add a distinctive style for the unknown protein row. Here, we add a thick border line above and
+		# a light yellow background color.
 		question_text += '<tr style="border-top: 3px double gray; background-color: #fffacd;">'
 		question_text += '  <td>Unknown</td>'
 		question_text += '  <td align="center"><strong>?</strong></td>'

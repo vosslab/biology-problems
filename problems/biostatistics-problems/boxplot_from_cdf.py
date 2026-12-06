@@ -84,7 +84,13 @@ def generate_cdf_problem() -> (list, dict):
 	step3 = random.randint(2, 4)
 	step4 = random.randint(2, 4)
 
-	breaks = [min_v, min_v + step1, min_v + step1 + step2, min_v + step1 + step2 + step3, min_v + step1 + step2 + step3 + step4]
+	breaks = [
+		min_v,
+		min_v + step1,
+		min_v + step1 + step2,
+		min_v + step1 + step2 + step3,
+		min_v + step1 + step2 + step3 + step4,
+	]
 
 	# Five bins that sum to 40, keep them chunky so quartiles fall cleanly on steps
 	c1 = random.randint(6, 12)

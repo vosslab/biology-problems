@@ -494,7 +494,10 @@ def _classify_subject_stage2(
 	topic_name = _get_topic_name(topics, stage2["topic"])
 	conf2 = stage2["confidence"]
 	conf2_color = "green" if conf2 >= 4 else ("yellow" if conf2 >= 3 else "red")
-	console.print(f"  Topic: [bold cyan]{stage2['topic']}[/bold cyan] {topic_name} ([{conf2_color}]{conf2}/5[/{conf2_color}])")
+	console.print(
+		f"  Topic: [bold cyan]{stage2['topic']}[/bold cyan] {topic_name} "
+		f"([{conf2_color}]{conf2}/5[/{conf2_color}])"
+	)
 	if verbose:
 		console.print(f"    LLM response length: {len(stage2['raw_response'])} chars", style="dim")
 		if stage2.get("reasoning"):
@@ -715,7 +718,10 @@ def main():
 		else:
 			timing_info = ""
 		flags_label = f" [yellow]{flags}[/yellow]" if flags else ""
-		console.print(f"\n[bold][{i+1}/{len(work_items)}][/bold] Classifying [cyan]{script_path}[/cyan]{flags_label}{timing_info}")
+		console.print(
+			f"\n[bold][{i+1}/{len(work_items)}][/bold] Classifying "
+			f"[cyan]{script_path}[/cyan]{flags_label}{timing_info}"
+		)
 		script_start = time.monotonic()
 		for run_num in range(num_repeats):
 			if num_repeats > 1:

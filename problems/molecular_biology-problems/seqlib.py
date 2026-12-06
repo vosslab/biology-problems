@@ -6,8 +6,14 @@ import random
 TABLE_STYLE = "border-collapse: collapse; border: 1px solid #999;"
 INLINE_TABLE_STYLE = "border-collapse: collapse; border: 1px solid #999; display:inline-table;"
 CELL_STYLE = "border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; font-size: 12pt;"
-PRIME_CELL_STYLE = "border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; font-size: 12pt;"
-COMMA_CELL_STYLE = "border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; font-size: 12pt;"
+PRIME_CELL_STYLE = (
+	"border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; "
+	"font-size: 12pt;"
+)
+COMMA_CELL_STYLE = (
+	"border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; "
+	"font-size: 12pt;"
+)
 
 arbitrary_codes = {
 	'A': ('A'),

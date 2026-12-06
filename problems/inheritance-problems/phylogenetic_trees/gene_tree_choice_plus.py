@@ -409,7 +409,9 @@ def get_multiple_choices(ordered_taxa, num_choices):
 		if debug: print("loading unique_treecode_cls_list")
 		unique_treecode_cls_list = copy.copy(cache_all_treecode_cls_list)
 
-	sorted_treecode_cls_list = tl_lookup.sort_treecodes_by_taxa_distances(unique_treecode_cls_list, pre_answer_treecode_cls)
+	sorted_treecode_cls_list = tl_lookup.sort_treecodes_by_taxa_distances(
+		unique_treecode_cls_list, pre_answer_treecode_cls
+	)
 	if debug: print(f"sorted {len(sorted_treecode_cls_list)} treecodes, down from unique {len(unique_treecode_cls_list)}")
 
 	replaced_treecode_cls_list = []

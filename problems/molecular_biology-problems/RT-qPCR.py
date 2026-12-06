@@ -3,55 +3,57 @@
 import random
 import bptools
 
-raw_table = """
+LABEL_CELL_STYLE = "text-align: center; background-color: #ecf0f1; vertical-align: middle;"
+
+raw_table = f"""
 <table border="1" style="border-collapse: collapse;">
 <tbody>
 <tr>
 <td rowspan="2" style="width: 20%; text-align: center; vertical-align: middle;">&nbsp;</td>
-<td colspan="2" style="width: 40%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Untreated Cells</strong></td>
-<td colspan="2" style="width: 40%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Cells Treated with Experimental Drug</strong></td>
+<td colspan="2" style="width: 40%; {LABEL_CELL_STYLE}"><strong>Untreated Cells</strong></td>
+<td colspan="2" style="width: 40%; {LABEL_CELL_STYLE}"><strong>Cells Treated with Experimental Drug</strong></td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>House Keeping Gene</strong></td>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Gene of Interest</strong></td>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>House Keeping Gene</strong></td>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Gene of Interest</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>House Keeping Gene</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>Gene of Interest</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>House Keeping Gene</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>Gene of Interest</strong></td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Well 1</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>Well 1</strong></td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">w1</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">x1</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">y1</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">z1</td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Well 2</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>Well 2</strong></td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">w2</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">x2</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">y2</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">z2</td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>Well 3</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>Well 3</strong></td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">w3</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">x3</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">y3</td>
 <td style="width: 20%; text-align: right; vertical-align: middle;">z3</td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>mean Ct</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>mean Ct</strong></td>
 <td style="width: 20%; text-align: right; background-color: #ced4d9; vertical-align: middle;">mean1</td>
 <td style="width: 20%; text-align: right; background-color: #ced4d9; vertical-align: middle;">mean2</td>
 <td style="width: 20%; text-align: right; background-color: #ced4d9; vertical-align: middle;">mean3</td>
 <td style="width: 20%; text-align: right; background-color: #ced4d9; vertical-align: middle;">mean4</td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>&Delta;Ct</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>&Delta;Ct</strong></td>
 <td colspan="2" style="width: 40%; text-align: center; vertical-align: middle;">&nbsp;</td>
 <td colspan="2" style="width: 40%; text-align: center; vertical-align: middle;">&nbsp;</td>
 </tr>
 <tr>
-<td style="width: 20%; text-align: center; background-color: #ecf0f1; vertical-align: middle;"><strong>&Delta;&Delta;Ct</strong></td>
+<td style="width: 20%; {LABEL_CELL_STYLE}"><strong>&Delta;&Delta;Ct</strong></td>
 <td colspan="4" style="width: 80%; text-align: center; vertical-align: middle;">&nbsp;</td>
 </tr>
 </tbody>

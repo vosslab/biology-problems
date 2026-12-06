@@ -151,14 +151,16 @@ for my $idx (0 .. $#shuffled) {{
 	my $opt = $shuffled[$idx];
 	my $numeral = $numerals[$idx];
 	my $canvas_id = "canvas_alpha_" . ($idx + 1);
-	my $canvas_html = '<canvas id="' . $canvas_id . '" width="260" height="200" data-smiles="' . $opt->{{smiles}} . '"></canvas>';
+	my $canvas_html = '<canvas id="' . $canvas_id
+		. '" width="260" height="200" data-smiles="' . $opt->{{smiles}} . '"></canvas>';
 	my $card_html = '<div style="border: 1px solid #ddd; border-radius: 8px; padding: 0.9em; margin-bottom: 1em;">'
 		. '<div style="display: flex; align-items: center; gap: 1em;">'
 		. '<div style="font-weight: 700; font-size: 1.1em; width: 2.2em;">' . $numeral . '</div>'
 		. '<div style="flex-shrink: 0;">' . $canvas_html . '</div>'
 		. '<div style="flex-grow: 1;">'
 		. '<label style="display: flex; align-items: center; gap: 0.5em; font-size: 1.05em; cursor: pointer;">'
-		. '<input type="radio" name="alpha_choice" value="' . $numeral . '" style="width: 20px; height: 20px; cursor: pointer;">'
+		. '<input type="radio" name="alpha_choice" value="' . $numeral
+		. '" style="width: 20px; height: 20px; cursor: pointer;">'
 		. '<span><strong>Select this structure</strong></span></label>'
 		. '</div></div></div>';
 	push @cards, $card_html;

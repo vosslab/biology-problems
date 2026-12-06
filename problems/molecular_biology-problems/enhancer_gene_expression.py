@@ -179,7 +179,10 @@ def pre_text():
 #========================================
 def post_text():
 	html_text = "<p>Below are five different genes, each with its own set of enhancers.</p>"
-	html_text += "<p>Determine which of the genes are likely to be expressed based on the given set of activator proteins.</p>"
+	html_text += (
+		"<p>Determine which of the genes are likely to be expressed based on the given set of activator "
+		"proteins.</p>"
+	)
 	html_text += "<p><i>Note that more than one answer may be correct.</i></p>"
 	return html_text
 

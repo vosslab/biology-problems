@@ -42,7 +42,9 @@ def write_haworth_question(N, sugar_name, anomeric, sugar_codes_cls, num_choices
 	question_text = ''
 	question_text += '<p>Above is a Haworth projection of the monosaccharide &{0};-{1}. '.format(anomeric, sugar_name)
 	L_sugar_name = sugar_name.replace('D-', 'L-')
-	question_text += 'Which one of the following Haworth projections is of the monosaccharide &{0};-{1}?</p> '.format(anomeric, L_sugar_name)
+	question_text += 'Which one of the following Haworth projections is of the monosaccharide &{0};-{1}?</p> '.format(
+		anomeric, L_sugar_name
+	)
 	enantiomer_code = sugar_codes_cls.get_enantiomer_code_from_code(sugar_code)
 	answer_code = enantiomer_code
 

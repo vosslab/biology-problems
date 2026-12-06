@@ -104,7 +104,11 @@ def uses_bptools_framework(text: str) -> bool:
 	"""
 	has_make_arg_parser = "make_arg_parser" in text
 	has_single = "collect_and_write_questions" in text
-	has_batch = ("collect_question_batches" in text) or ("write_questions_to_file" in text) or (WRITE_QUESTION_BATCH_RE.search(text) is not None)
+	has_batch = (
+		"collect_question_batches" in text
+		or "write_questions_to_file" in text
+		or WRITE_QUESTION_BATCH_RE.search(text) is not None
+	)
 	return has_make_arg_parser and (has_single or has_batch)
 
 

@@ -425,10 +425,14 @@ def construct_progeny_counts(gene_letters_str, gene_order_str, distances, progen
 	if debug is True: print("------------")
 
 	if debug is True: print("determine parental type")
-	possible_genotypes = ['++'+gene_letters_str[2], '+'+gene_letters_str[1]+'+', '+'+gene_letters_str[1]+gene_letters_str[2]]
+	possible_genotypes = [
+		'++'+gene_letters_str[2], '+'+gene_letters_str[1]+'+', '+'+gene_letters_str[1]+gene_letters_str[2]
+	]
 	parental_genotype_str = random.choice(possible_genotypes)
 
-	progeny_tetrads_count_dict = generate_progeny_counts(parental_genotype_str, gene_order_str, distances, progeny_size, gene_letters_str)
+	progeny_tetrads_count_dict = generate_progeny_counts(
+		parental_genotype_str, gene_order_str, distances, progeny_size, gene_letters_str
+	)
 	return progeny_tetrads_count_dict
 
 #===========================================================
@@ -717,7 +721,8 @@ def check_if_progeny_counts_are_valid(progeny_tetrads_count_dict):
 	3. Checks that the number of distinct tetrad counts matches the expected number for the given number of genes.
 	   - For two genes, we expect 3 unique tetrad types: PD, NPD, TT.
 	   - For three genes, we expect 6 unique tetrad types.
-	4. Verifies that each tetrad count has a minimum threshold (at least 2), ensuring that there are enough tetrads for each type.
+	4. Verifies that each tetrad count has a minimum threshold (at least 2), ensuring that there are
+	  enough tetrads for each type.
 
 	Args:
 		progeny_tetrads_count_dict (dict): Dictionary where each key represents a tetrad genotype

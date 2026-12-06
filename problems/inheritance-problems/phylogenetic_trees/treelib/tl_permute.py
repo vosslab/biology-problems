@@ -184,7 +184,10 @@ def get_all_permuted_tree_codes_from_tree_code_list(base_tree_code_str_list: lis
 		all_inner_node_permutated_tree_codes = get_all_inner_node_permutations_from_tree_code(base_tree_code_str)
 		if time.time() - start_time > 10:
 			print(f".. {i+1:,d} of {len(base_tree_code_str_list):,d} base codes, {time.time() - start_time :.1f} seconds.")
-		#print(f"__ processing inner node {len(all_inner_node_permutated_tree_codes)} tree codes and {len(all_taxa_permutations)} taxa orders")
+		# print(
+		#     f"__ processing inner node {len(all_inner_node_permutated_tree_codes)} tree codes "
+		#     f"and {len(all_taxa_permutations)} taxa orders"
+		# )
 		#loop_time = time.time()
 		for permuted_code in all_inner_node_permutated_tree_codes:
 			for permuted_taxa in all_taxa_permutations:

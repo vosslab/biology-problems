@@ -79,7 +79,10 @@ class BoxPlot:
 
 		# Allow ties in the five-number summary (nondecreasing order)
 		if not self.axis_start <= self.whisker_start:
-			errors.append(f"whisker_start ({self.whisker_start}) must be greater than or equal to axis_start ({self.axis_start})")
+			errors.append(
+				f"whisker_start ({self.whisker_start}) must be greater than "
+				f"or equal to axis_start ({self.axis_start})"
+			)
 		if not self.whisker_start <= self.box_start:
 			errors.append(f"box_start ({self.box_start}) must be greater than or equal to whisker_start ({self.whisker_start})")
 		if not self.box_start <= self.median:

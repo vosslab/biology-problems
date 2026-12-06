@@ -306,8 +306,10 @@ class RFLPClass:
 
 	#====================================
 	def is_killer(self, suspect):
-		#1. All bands in the crime scene sample must come from the victim or the criminal; Account for each band in the blood sample
-		#2. All bands from both the criminal and victim are present in the crime scene sample; Suspect is innocent if their band is absent in the sample
+		# 1. All bands in the crime scene sample must come from the victim or the criminal; Account for
+		# each band in the blood sample
+		# 2. All bands from both the criminal and victim are present in the crime scene sample; Suspect is
+		# innocent if their band is absent in the sample
 		#3. If a band from the crime scene isn't present in the victim, the criminal must have that band
 		#killer must have all bands
 		victim = self.people.get('victim')

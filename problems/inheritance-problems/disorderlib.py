@@ -16,8 +16,10 @@ import bptools
 # step 2: pick a X-linked disease; mother is a carrier
 
 #easy, ask the genotype of one of the individuals
-#hard, ask a compounded question: What fraction of their sons (&male;) will suffer from Huntington's disease AND hemophilia?
-#hard, ask a compounded question: What fraction of their daughters (&female;) will suffer from Huntington's disease AND hemophilia?
+# hard, ask a compounded question: What fraction of their sons (&male;) will suffer from
+# Huntington's disease AND hemophilia?
+# hard, ask a compounded question: What fraction of their daughters (&female;) will suffer from
+# Huntington's disease AND hemophilia?
 
 #A. None, 0%
 #B. 1/4, 25%

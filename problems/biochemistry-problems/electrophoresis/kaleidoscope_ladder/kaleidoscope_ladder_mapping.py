@@ -79,7 +79,9 @@ def _mw_to_distance_mm(mw_kda: float, intercept_mm: float=120.0, slope_mm: float
 
 
 #====================================================================
-def _interp_mw_from_two_markers(mw_high: float, dist_high: float, mw_low: float, dist_low: float, dist_unknown: float) -> float:
+def _interp_mw_from_two_markers(
+	mw_high: float, dist_high: float, mw_low: float, dist_low: float, dist_unknown: float
+) -> float:
 	"""
 	Estimate MW assuming ln(MW) is linear with migration distance.
 

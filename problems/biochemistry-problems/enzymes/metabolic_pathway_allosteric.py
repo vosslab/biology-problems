@@ -33,7 +33,10 @@ def write_question(N: int, args) -> str:
 		'<p>In a typical metabolic pathway, an allosteric enzyme is sensitive to changes in '
 		'concentration of specific molecules and can regulate the rate of reactions.</p>'
 	)
-	question_text += '<p>Which one of the enzymes in the metabolic pathway above is most likely to be an allosteric enzyme?</p>'
+	question_text += (
+		'<p>Which one of the enzymes in the metabolic pathway above is most likely to be an allosteric '
+		'enzyme?</p>'
+	)
 
 	# Build choices using colored text from the same metabolite data
 	choices_list = []

@@ -5,7 +5,15 @@ import itertools
 
 import bptools
 
-colors = ('violet (410 nm)', 'indigo (430 nm)', 'blue (460 nm)', 'green (530 nm)', 'yellow (580 nm)', 'orange (600 nm)', 'red (700 nm)')
+colors = (
+	'violet (410 nm)',
+	'indigo (430 nm)',
+	'blue (460 nm)',
+	'green (530 nm)',
+	'yellow (580 nm)',
+	'orange (600 nm)',
+	'red (700 nm)',
+)
 html_colors = ('#9d159d', '#4a0080', '#000080', '#006600', '#b3b300', '#e63900', '#990000')
 options = ('donor_absorb', 'fret_color', 'acceptor_emit')
 

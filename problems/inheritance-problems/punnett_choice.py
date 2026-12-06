@@ -20,9 +20,15 @@ PUNNETT_CONTEXTS = [
 		"a backcross between a true-breeding purple flower plant from the P generation "
 		"and a purple F<sub>1</sub> hybrid plant?"
 	)),
-	("AA x Aa", "a cross between a true-breeding purple-flowered plant and a purple hybrid from the F<sub>1</sub> generation?"),
+	(
+		"AA x Aa",
+		"a cross between a true-breeding purple-flowered plant and a purple hybrid from the F<sub>1</sub> generation?",
+	),
 
-	("AA x aa", "the first cross between the parental generation to produce the F<sub>1</sub> hybrids in a monohybrid cross?"),
+	(
+		"AA x aa",
+		"the first cross between the parental generation to produce the F<sub>1</sub> hybrids in a monohybrid cross?",
+	),
 	("AA x aa", "a cross between a true-breeding purple flower plant and a true-breeding white flower plant?"),
 	("AA x aa", (
 		"a monohybrid cross between two true-breeding parents, "

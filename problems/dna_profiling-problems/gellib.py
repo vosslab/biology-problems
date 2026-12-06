@@ -40,7 +40,8 @@ class GelClassImage(GelClass):
 		self.fontfile = None
 		possible_font_paths = [
 			os.path.expandvars('$HOME/Library/Fonts/LiberationSansNarrow-Regular.ttf'),  # User font
-			'/Applications/LibreOffice.app/Contents/Resources/fonts/truetype/LiberationSansNarrow-Regular.ttf',  # LibreOffice install
+			# LibreOffice install
+			'/Applications/LibreOffice.app/Contents/Resources/fonts/truetype/LiberationSansNarrow-Regular.ttf',
 			'/System/Library/Fonts/Supplemental/PTSans.ttc',  # PT Sans Narrow in TTC
 		]
 		for fontpath in possible_font_paths:

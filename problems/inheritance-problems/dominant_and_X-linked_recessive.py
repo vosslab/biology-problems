@@ -24,8 +24,10 @@ import disorderlib
 # step 2: pick a X-linked disease; mother is a carrier
 
 #easy, ask the genotype of one of the individuals
-#hard, ask a compounded question: What fraction of their sons (&male;) will suffer from Huntington's disease AND hemophilia?
-#hard, ask a compounded question: What fraction of their daughters (&female;) will suffer from Huntington's disease AND hemophilia?
+# hard, ask a compounded question: What fraction of their sons (&male;) will suffer from
+# Huntington's disease AND hemophilia?
+# hard, ask a compounded question: What fraction of their daughters (&female;) will suffer from
+# Huntington's disease AND hemophilia?
 
 #A. None, 0%
 #B. 1/4, 25%
@@ -71,7 +73,10 @@ def write_question(N, args):
 	question_text += 'but mother (&female;) of the woman does not. '
 	# Randomly pick which parent of the man is wild-type for the autosomal dominant disorder
 	parent = random.choice(('father (&male;)', 'mother (&female;)'))
-	question_text += f'The {parent} of the man is wild-type phenotype and does not have the {AD_short_name} genetic disorder.</p> '
+	question_text += (
+		f'The {parent} of the man is wild-type phenotype and does not have the {AD_short_name} genetic '
+		'disorder.</p> '
+	)
 
 	# Add a reminder about which disorder is which type
 	question_text += (

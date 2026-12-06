@@ -8,7 +8,9 @@ debug = False
 
 #====================================
 #====================================
-def get_gene_distance(gene_pair: tuple, parental_types: tuple, genotype_counts: dict, gene_letters: str, progeny_size: int) -> float:
+def get_gene_distance(
+	gene_pair: tuple, parental_types: tuple, genotype_counts: dict, gene_letters: str, progeny_size: int
+) -> float:
 	# Identify which genes are NOT in the pair (i.e., unused genes)
 	gene_index1 = gene_letters.find(gene_pair[0])
 	gene_index2 = gene_letters.find(gene_pair[1])

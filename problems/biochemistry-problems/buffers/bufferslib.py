@@ -32,14 +32,20 @@ monoprotic = {
 	'ammonia':
 	{	'acid_name':	'ammonium',
 		'base_name':	'ammonia',
-		'description':	'is primarily used as fertilizer for corn and wheat and is a precursor to nitrogen-containing compounds',
+		'description':	(
+			'is primarily used as fertilizer for corn and wheat and is a precursor to nitrogen-containing '
+			'compounds'
+		),
 		'pKa_list':		[9.24, ],
 		'state_list':	['NH4+1', 'NH3'],
 	},
 	'butyrate':
 	{	'acid_name':	'butyric acid',
 		'base_name':	'butyrate',
-		'description':	'is a short-chain fatty acid, produced by microbes in animal colons, and can be metabolized by mitochondria',
+		'description':	(
+			'is a short-chain fatty acid, produced by microbes in animal colons, '
+			'and can be metabolized by mitochondria'
+		),
 		'pKa_list':		[4.82,],
 		'state_list':	['CH3CH2CH2COOH', 'CH3CH2CH2COO-1'],
 	},
@@ -63,7 +69,10 @@ monoprotic = {
 	'sulfate':
 	{	'acid_name':	'sulfuric acid',
 		'base_name':	'sulfate',
-		'description':	'is also known as battery acid and is produced from fossil fuel and biomass combustion forming acid rain',
+		'description':	(
+			'is also known as battery acid and is produced from fossil fuel '
+			'and biomass combustion forming acid rain'
+		),
 		'pKa_list':		[1.99,],
 		'state_list':	['HSO4-1', 'SO4-2',],
 	},
@@ -116,7 +125,10 @@ diprotic = {
 	'sulfite':
 	{	'acid_name':	'sulfurous acid',
 		'base_name':	'sulfite',
-		'description':	'occurs naturally in wine, but larger amounts are added to wine to stop fermentation and prevent spoilage',
+		'description':	(
+			'occurs naturally in wine, but larger amounts are added to wine to stop fermentation '
+			'and prevent spoilage'
+		),
 		'pKa_list':		[1.81, 6.97],
 		'state_list':	['H2SO3', 'HSO3-1', 'SO3-2',],
 	},

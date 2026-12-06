@@ -87,6 +87,11 @@ def generate_pg_file(smiles_by_type, output_path):
 	carbohydrates_array = format_smiles_array(smiles_by_type['carbohydrates'])
 	nucleic_acids_array = format_smiles_array(smiles_by_type['nucleic acids'])
 
+	phosphate_hint = (
+		"**Note:** Phosphate groups (-PO&acirc;&#x82;&#x84;&Acirc;&sup2;&acirc;&#x81;&raquo;) "
+		"can be found in all macromolecule types, so they may be confusing markers."
+	)
+
 	# Generate the PG file
 	pg_content = f'''## DESCRIPTION
 ## Identify the macromolecule type from a rendered chemical structure.
@@ -317,7 +322,7 @@ BEGIN_PGML_HINT
 * Must have a nucleobase: rings containing carbon and nitrogen
 * Larger nucleic acids have a sugar backbone and phosphate groups
 
-**Note:** Phosphate groups (-PO&acirc;&#x82;&#x84;&Acirc;&sup2;&acirc;&#x81;&raquo;) can be found in all macromolecule types, so they may be confusing markers.
+{phosphate_hint}
 
 END_PGML_HINT
 

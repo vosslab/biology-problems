@@ -1,5 +1,9 @@
-problems/biochemistry-problems/enzymes/enzyme_simulation.pgml
 bptools.py
+bptools_legacy.py
+webwork_lib.py
+topic_classifier/classify_scripts.py
 topic_classifier/compare_results.py
 problems/inheritance-problems/gene_mapping/genemaplib.py
 problems/inheritance-problems/gene_mapping/gene_map_class_lib.py
+problems/biochemistry-problems/buffers/bufferslib.py
+problems/biochemistry-problems/enzymes/enzyme_simulation.pgml

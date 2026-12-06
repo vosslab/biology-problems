@@ -47,7 +47,10 @@ def questionContent():
 		"(&chi;<sup>2</sup>)</span>.</p> "
 	)
 	question += "<p><i>Even though not part of the question, ask yourself whether you would "
-	question += "reject or fail to reject the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span></i></p> "
+	question += (
+		"reject or fail to reject the <span style='color: #0247fe;'>null hypothesis "
+		"(H<sub>0</sub>)</span></i></p> "
+	)
 
 	return question
 

@@ -207,7 +207,10 @@ def write_markdown(repo_root: str, entries: list[YamlBankFile], out_path: str):
 	lines.append("- Source: `tools/build_yaml_question_bank_index.py`")
 	lines.append(f"- Git HEAD: `{head_hash}` ({head_date})")
 	lines.append("- Updated date source: `git log --follow -1` (author date)")
-	lines.append("- Created date source: oldest `git log --follow --diff-filter=A` entry (fallback: oldest `git log --follow`)")
+	lines.append(
+		"- Created date source: oldest `git log --follow --diff-filter=A` entry (fallback: oldest `git "
+		"log --follow`)"
+	)
 	lines.append("- Uncommitted/untracked files use file mtime (commit `WORKTREE`).")
 	lines.append("")
 

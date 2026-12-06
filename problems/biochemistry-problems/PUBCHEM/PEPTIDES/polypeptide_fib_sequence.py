@@ -61,23 +61,38 @@ def generate_question_text(num_amino_acids):
 	cardinal_name = bptools.number_to_cardinal(num_amino_acids)
 	number_name = f'{cardinal_name} ({num_amino_acids})'
 	less_one_number_name = f'{bptools.number_to_cardinal(num_amino_acids-1)} ({num_amino_acids-1})'
+	guide_url = "https://drive.google.com/file/d/1Mgum_TmZ71-XIjb38sStEpzzZLqkQb-W/view?usp=sharing"
 	question_text = f"""
-	<p>A {peptide_name} is made up of {number_name} amino acids. The figure above shows one such {peptide_name} with an unknown sequence. Your task is to find out the {number_name} letter sequence of this {peptide_name}.</p>
+	<p>A {peptide_name} is made up of {number_name} amino acids.
+		The figure above shows one such {peptide_name} with an unknown sequence.
+		Your task is to find out the {number_name} letter sequence of this {peptide_name}.</p>
 
 	<p>Here is a step-by-step guide to help you:</p>
 	<ol>
 
-		<li style="margin-bottom: 20px;">Consult an amino acid guide for reference. You can find a PDF guide on Blackboard under "Exam and Quiz" in the "Old Exams" section, with the filename <a href="https://drive.google.com/file/d/1Mgum_TmZ71-XIjb38sStEpzzZLqkQb-W/view?usp=sharing">bchm_exam-help_sheet.pdf</a>, or search online for a visual guide that shows all 20 amino acids with their single-letter codes.</li>
+		<li style="margin-bottom: 20px;">Consult an amino acid guide for reference.
+			You can find a PDF guide on Blackboard under "Exam and Quiz" in the "Old Exams" section, with the filename
+			<a href="{guide_url}">bchm_exam-help_sheet.pdf</a>, or search online for a visual guide that shows all 20 amino
+			acids with their single-letter codes.</li>
 
-		<li style="margin-bottom: 20px;">Identify the amino-terminal end, represented as <span style="padding: 2px; color: #0000cc; background-color: #66ff66;">NH<sub>3</sub><sup>+</sup></span> and highlighted in bright green. Distinguish between the general nitrogens in amino acid backbones (denoted as <span style="color:#0000cc">NH</span>) and the nitrogen in amino acid side chains.</li>
+		<li style="margin-bottom: 20px;">Identify the amino-terminal end, represented as
+			<span style="padding: 2px; color: #0000cc; background-color: #66ff66;">NH<sub>3</sub><sup>+</sup></span> and
+			highlighted in bright green. Distinguish between the general nitrogens in amino acid backbones (denoted as
+			<span style="color:#0000cc">NH</span>) and the nitrogen in amino acid side chains.</li>
 
-		<li style="margin-bottom: 20px;">The {less_one_number_name} peptide bonds connecting the {number_name} amino acids is/are highlighted in <span style="background-color: #00FF00; padding: 2px;">bright green</span>, making it easier to distinguish the {number_name} amino acids.</li>
+		<li style="margin-bottom: 20px;">The {less_one_number_name} peptide bonds connecting the {number_name} amino
+			acids is/are highlighted in <span style="background-color: #00FF00; padding: 2px;">bright green</span>, making
+			it easier to distinguish the {number_name} amino acids.</li>
 
-		<li style="margin-bottom: 20px;">Examine the side chain for each of the {number_name} amino acids to determine their single-letter amino acid code.</li>
+		<li style="margin-bottom: 20px;">Examine the side chain for each of the {number_name} amino acids to determine
+			their single-letter amino acid code.</li>
 
-		<li style="margin-bottom: 20px;">Once you have identified the single-letter codes for the {number_name} side chains, list them in the amino to carboxyl (N&rarr;C) direction. This is the standard method for writing peptide sequences.</li>
+		<li style="margin-bottom: 20px;">Once you have identified the single-letter codes for the {number_name} side
+			chains, list them in the amino to carboxyl (N&rarr;C) direction.
+			This is the standard method for writing peptide sequences.</li>
 
-		<li style="margin-bottom: 20px;">You answer will consist only {number_name} letters, no spaces and no other punctuation.</li>
+		<li style="margin-bottom: 20px;">You answer will consist only {number_name} letters, no spaces and no other
+			punctuation.</li>
 	</ol>
 	"""
 	# Remove any unnecessary newlines or tabs

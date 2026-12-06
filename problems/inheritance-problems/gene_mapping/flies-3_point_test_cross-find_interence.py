@@ -121,7 +121,9 @@ def describe_gene_map(GMC):
 	describe_gene_map_string += f'{up_genes[0]} and {up_genes[2]} is {distances_dict[(1,3)]} cM</li>'
 	describe_gene_map_string += '<li>The distance between genes '
 	describe_gene_map_string += f'{up_genes[1]} and {up_genes[2]} is {distances_dict[(2,3)]} cM</li>'
-	describe_gene_map_string += f'<li>The correct gene order determined from these distances is <strong>{up_genes}</strong></li>'
+	describe_gene_map_string += (
+		f'<li>The correct gene order determined from these distances is <strong>{up_genes}</strong></li>'
+	)
 	describe_gene_map_string += '</ul></p> '
 	return describe_gene_map_string
 

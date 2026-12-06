@@ -99,7 +99,9 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 
 	print('Generated {0} scenarios this run (attempts: {1})'.format(len(list_of_complete_questions), attempts))
 
-	#list_of_complete_questions = bptools.applyReplacementRulesToList(list_of_complete_questions, yaml_data.get('replacement_rules'))
+	# list_of_complete_questions = bptools.applyReplacementRulesToList(
+	#     list_of_complete_questions, yaml_data.get('replacement_rules'),
+	# )
 	return list_of_complete_questions
 
 #=======================

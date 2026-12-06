@@ -190,7 +190,9 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		Returns:
 			str: A formatted string displaying tetrad information with Unicode borders.
 		"""
-		html_table = tetradlib.get_progeny_ascii_table(self.num_genes_int, self.progeny_tetrads_count_dict, self.progeny_count_int)
+		html_table = tetradlib.get_progeny_ascii_table(
+			self.num_genes_int, self.progeny_tetrads_count_dict, self.progeny_count_int
+		)
 		return html_table
 
 	#====================================
@@ -289,8 +291,10 @@ class TetradMappingClass(gmc.GeneMappingClass):
 
 		1. Determine the `interference_tuple` for each gene pair.
 			- The `interference_tuple` is typically represented as a pair of numbers (a, b).
-			- Interference is the phenomenon where the occurrence of one crossover event reduces (or enhances) the probability of another crossover happening nearby.
-			- The `interference_tuple` modifies the expected crossover frequencies and must be applied to adjust DCO (double crossover) counts accordingly.
+			- Interference is the phenomenon where the occurrence of one crossover event reduces (or enhances)
+			  the probability of another crossover happening nearby.
+			- The `interference_tuple` modifies the expected crossover frequencies and must be applied to
+			  adjust DCO (double crossover) counts accordingly.
 
 		2. Calculate DCO (double crossovers) for relevant gene pairs.
 			- `DCO from A-B`: Calculate the double crossovers between genes A and B.
@@ -302,12 +306,16 @@ class TetradMappingClass(gmc.GeneMappingClass):
 			- After calculating DCO counts, round them and check to ensure they are integers.
 
 		4. Calculate SCO (single crossovers) for adjacent gene pairs and adjust for overlapping DCOs.
-			- `determine SCO(x) for A-B genotype pairs, subtract DCO`: Calculate the single crossover count for the distance `x` (between genes A and B).
+			- `determine SCO(x) for A-B genotype pairs, subtract DCO`: Calculate the single crossover count for
+			  the distance `x` (between genes A and B).
 				- Then subtract any overlapping DCO contributions to avoid double-counting.
-			- `determine SCO(y) for B-C genotype pairs, subtract DCO`: Similarly, calculate the single crossover count for the distance `y` (between genes B and C) and adjust by removing overlapping DCO contributions.
+			- `determine SCO(y) for B-C genotype pairs, subtract DCO`: Similarly, calculate the single
+			  crossover count for the distance `y` (between genes B and C) and adjust by removing overlapping
+			  DCO contributions.
 
 		5. Assign remaining progeny counts to the "parental" genotype group.
-			- After accounting for all crossover types (SCO, DCO, TCO), any remaining progeny counts are assigned to the parental genotype group, which represents progeny with no crossovers.
+			- After accounting for all crossover types (SCO, DCO, TCO), any remaining progeny counts are
+			  assigned to the parental genotype group, which represents progeny with no crossovers.
 
 		Formula Breakdown (specific to a three-gene scenario):
 
@@ -317,18 +325,23 @@ class TetradMappingClass(gmc.GeneMappingClass):
 			- `dco`: The expected number of double crossovers between A and C.
 			- `Xc` and `Yc`: These are crossover frequencies (proportional to distances x and y, respectively) for A-B and B-C.
 			- `N`: Total progeny count.
-			- `(b - a) / b`: Interference adjustment factor, where `a` and `b` come from the `interference_tuple`. This factor reduces the expected DCO count based on the level of interference.
+			- `(b - a) / b`: Interference adjustment factor, where `a` and `b` come from the
+			  `interference_tuple`. This factor reduces the expected DCO count based on the level of
+			  interference.
 
 		- `sx = N * Xc - dco`
 			- `sx`: The adjusted count for single crossovers between genes A and B.
-			- This is calculated as the expected count of crossovers based on distance `x` (i.e., `N * Xc`), minus any DCO contributions that overlap with this region.
+			- This is calculated as the expected count of crossovers based on distance `x` (i.e., `N * Xc`),
+			  minus any DCO contributions that overlap with this region.
 
 		- `sy = N * Yc - dco`
 			- `sy`: The adjusted count for single crossovers between genes B and C.
-			- Similarly, this is the expected count of crossovers based on distance `y` (i.e., `N * Yc`), minus overlapping DCO contributions.
+			- Similarly, this is the expected count of crossovers based on distance `y` (i.e., `N * Yc`), minus
+			  overlapping DCO contributions.
 
 		Terminology:
-		- `DCO`: Double Crossover - where two crossovers occur within a single progeny between non-adjacent genes (e.g., A and C).
+		- `DCO`: Double Crossover - where two crossovers occur within a single progeny between non-adjacent
+		  genes (e.g., A and C).
 		- `SCO`: Single Crossover - where a single crossover occurs between adjacent genes (e.g., A-B or B-C).
 		- `sx`: The SCO count for the gene pair separated by distance `x`.
 		"""
@@ -417,7 +430,9 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		self.progeny_tetrads_count_dict[self.parental_tetrad] = self.progeny_groups_count_dict['parental']
 
 		#question 1: which tetratypes are SCO from the parental???
-		list_of_sco_tetratypes = tetradlib.get_all_single_crossovers_for_ditype_tetrad(self.parental_tetrad, self.gene_letters_str)
+		list_of_sco_tetratypes = tetradlib.get_all_single_crossovers_for_ditype_tetrad(
+			self.parental_tetrad, self.gene_letters_str
+		)
 		print(list_of_sco_tetratypes)
 
 #===========================================================

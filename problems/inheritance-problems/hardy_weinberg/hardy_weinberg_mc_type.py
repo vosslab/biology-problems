@@ -175,7 +175,11 @@ def get_good_p():
 #====================================
 def generate_p_q_allele_calc_question(given_var, p):
 	""" sample question
-	A species of butterflies exhibits incomplete dominance in its wing color. Those with two copies of the R allele have red wings, and heterozygotes have orange wings and recessive individuals have yellow wings. In a field, a researcher counted 3,125 butterflies. There were 3,038 red butterflies, 49 orange butterflies, and 38 yellow butterflies. The researcher calculates a fraction of (49 + 38*2)/6250 = 0.02.
+	A species of butterflies exhibits incomplete dominance in its wing color. Those with two copies of
+	the R allele have red wings, and heterozygotes have orange wings and recessive individuals have
+	yellow wings. In a field, a researcher counted 3,125 butterflies. There were 3,038 red butterflies,
+	49 orange butterflies, and 38 yellow butterflies.
+	The researcher calculates a fraction of (49 + 38*2)/6250 = 0.02.
 	Which Hardy-Weinberg variable below is represented by the value 0.02?
 	"""
 	#organism_data
@@ -216,7 +220,10 @@ def generate_p_q_allele_calc_question(given_var, p):
 #====================================
 def generate_p_q_allele_x_linked_question(given_var, p):
 	""" sample question
-	In a study of an X-linked recessive disorder in a certain species of fruit flies, male phenotypes are directly indicative of the allele frequencies due to their single X chromosome. In a laboratory population of 1,000 male fruit flies, 800 do not show the disorder (implying they have the dominant allele).
+	In a study of an X-linked recessive disorder in a certain species of fruit flies, male phenotypes are
+	directly indicative of the allele frequencies due to their single X chromosome. In a laboratory
+	population of 1,000 male fruit flies, 800 do not show the disorder (implying they have the dominant
+	allele).
 	Which Hardy-Weinberg variable is represented by the fraction 800/1000 of male fruit flies without the disorder?
 	"""
 	organism_name = 'humans'
@@ -246,7 +253,9 @@ def generate_p_q_allele_x_linked_question(given_var, p):
 #====================================
 def generate_2pq_q2_calc_question(p):
 	""" sample question
-	In a garden, a certain flower shows incomplete dominance in flower color: red (R), pink (RW), and white (W). In practice, pink and white color flowers can be hard to distinguish, so they are counted together. Observations of 200 flowers reveal that 160 were either white or pink and not red.
+	In a garden, a certain flower shows incomplete dominance in flower color: red (R), pink (RW), and
+	white (W). In practice, pink and white color flowers can be hard to distinguish, so they are counted
+	together. Observations of 200 flowers reveal that 160 were either white or pink and not red.
 	Which Hardy-Weinberg variable is represented by the fraction 160/200 of flowers that are not red?
 	"""
 	organism_name, organism_dict = random.choice(list(organism_data['organisms'].items()))
@@ -330,7 +339,9 @@ def generate_complete_dom_question(given_var, p):
 #====================================
 def generate_incomplete_dom_question(given_var, p):
 	""" sample question
-	In a botanical garden, a certain species of flower exhibits incomplete dominance in its petal colors: red (homozygous dominant), pink (heterozygous), and white (homozygous recessive). Genetic studies have shown that out of 300 flowers, 60 are red, 180 are pink, and 60 are white.
+	In a botanical garden, a certain species of flower exhibits incomplete dominance in its petal colors:
+	red (homozygous dominant), pink (heterozygous), and white (homozygous recessive). Genetic studies
+	have shown that out of 300 flowers, 60 are red, 180 are pink, and 60 are white.
 	Which of the following values is represented by the fraction of pink flowers in the population (180/300)?
 	"""
 	organism_name, organism_dict = random.choice(list(organism_data['organisms'].items()))

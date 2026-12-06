@@ -155,8 +155,14 @@ class AminoAcidStructure(object):
 		if extra_columns is True:
 			top_connector += ' <td style="border: solid white 0px;"></td>'
 		top_connector += ' <td style="border: solid white 0px; border-top: solid black 1px;"></td>'
-		top_connector += ' <td style="border: solid white 0px; border-right: solid black 1px; border-top: solid black 1px;"></td>'
-		top_connector += ' <td style="border: solid white 0px; border-left: solid black 1px; border-top: solid black 1px;"></td>'
+		top_connector += (
+			' <td style="border: solid white 0px; border-right: solid black 1px; '
+			'border-top: solid black 1px;"></td>'
+		)
+		top_connector += (
+			' <td style="border: solid white 0px; border-left: solid black 1px; '
+			'border-top: solid black 1px;"></td>'
+		)
 		top_connector += ' <td style="border: solid white 0px; border-top: solid black 1px;"></td>'
 		if extra_columns is True:
 			top_connector += ' <td style="border: solid white 0px;"></td>'
@@ -173,8 +179,14 @@ class AminoAcidStructure(object):
 		bottom_content += '<tr>'
 		bottom_content += ' <td rowspan="2" style="border: solid white 0px; text-align: right;">{0}</td>'.format(content[0])
 		bottom_content += ' <td style="border: solid white 0px; border-bottom: solid black 1px;"></td>'
-		bottom_content += ' <td style="border: solid white 0px; border-right: solid black 1px; border-bottom: solid black 1px;"></td>'
-		bottom_content += ' <td style="border: solid white 0px; border-left: solid black 1px; border-bottom: solid black 1px;"></td>'
+		bottom_content += (
+			' <td style="border: solid white 0px; border-right: solid black 1px; '
+			'border-bottom: solid black 1px;"></td>'
+		)
+		bottom_content += (
+			' <td style="border: solid white 0px; border-left: solid black 1px; '
+			'border-bottom: solid black 1px;"></td>'
+		)
 		bottom_content += ' <td style="border: solid white 0px; border-bottom: solid black 1px;"></td>'
 		bottom_content += ' <td rowspan="2" style="border: solid white 0px; text-align: left;">{0}</td>'.format(content[1])
 		bottom_content += '</tr>'

@@ -93,7 +93,8 @@ def printChoice(nts, valuelist):
 		nt = nts[i][0]
 		# Fetch the corresponding color
 		color = colormap[nt]
-		# Append the formatted string, color-coded and with full nucleotide names, abbreviations, and perhaps an em dash as a separator
+		# Append the formatted string, color-coded and with full nucleotide names, abbreviations, and
+		# perhaps an em dash as a separator
 		mystr += f"<span style='color: {color};'>{nt2name[nts[i]]} ({nt}): {valuelist[i]:2d}%</span> &mdash; "
 	# Remove the trailing em dash and space
 	return mystr[:-9]

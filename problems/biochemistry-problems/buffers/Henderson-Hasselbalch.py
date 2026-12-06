@@ -530,8 +530,11 @@ def _write_ratio_question(N: int, args) -> str:
 
 		question_text = ""
 		question_text += "<p><b>Calculate the ratio of weak base to conjugate acid.</b></p>"
-		question_text += (f"<p>For <strong>{base_buffer['base_name']}</strong> / <strong>{base_buffer['conj_acid_name']}</strong>, "
-			f"pK<sub>b</sub> = {_format_pK(pKb)} and the desired pH is {_format_pH(pH_value, 2)}.</p>")
+		question_text += (
+			f"<p>For <strong>{base_buffer['base_name']}</strong> / "
+			f"<strong>{base_buffer['conj_acid_name']}</strong>, "
+			f"pK<sub>b</sub> = {_format_pK(pKb)} and the desired pH is {_format_pH(pH_value, 2)}.</p>"
+		)
 		question_text += "<p><b>What is the ratio</b> [base] / [conjugate acid] ?</p>"
 		question_text += "<p>Hint: pK<sub>a</sub> + pK<sub>b</sub> = 14.00 for a conjugate acid-base pair.</p>"
 

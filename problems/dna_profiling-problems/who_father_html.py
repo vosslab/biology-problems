@@ -296,7 +296,8 @@ class RFLPClass:
 	#====================================
 	def is_father(self, male):
 		#1. Everyone of the child's bands must come from a parent; Account for each band in the child
-		#2. Only some bands from each parent are present in the child; A parent's band presence doesn't guarantee it's in the child
+		# 2. Only some bands from each parent are present in the child; A parent's band presence doesn't
+		# guarantee it's in the child
 		#3. If the child has a band that the mother is missing, it must come from the father
 		# Check if the male is the father based on the set difference
 		if len(self.people.get('musthave') - male) == 0:
