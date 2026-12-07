@@ -126,7 +126,7 @@
   wrong_subject: [biostatistics, biochemistry]
 
 # Genetics -- Deletion mutants = Gene Mapping, not DNA Profiling
-- script: problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py
+- script: problems/inheritance-problems/chromosome_visuals/deletion_mutant_words.py
   subject: genetics
   expected: topic08  # Gene Mapping
   not: [topic03]  # not DNA Profiling

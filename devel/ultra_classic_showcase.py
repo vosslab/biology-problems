@@ -54,7 +54,7 @@ GENERATORS = [
 		# student compares with the complementation table to deduce gene order;
 		# Ultra strips the cell color and the map vanishes into empty cells.
 		'label': '01_color_data_deletion_map',
-		'script': 'problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py',
+		'script': 'problems/inheritance-problems/chromosome_visuals/deletion_mutant_random.py',
 		'extra_args': ['--num-genes', '6'],
 	},
 	{

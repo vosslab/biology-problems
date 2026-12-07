@@ -6,7 +6,7 @@ import pytest
 import lib_test_utils
 
 
-SCRIPT = 'problems/inheritance-problems/translocation/inversion_meiosis.py'
+SCRIPT = 'problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py'
 
 
 @pytest.mark.parametrize(('centromere_gap', 'expected', 'junctions'), [

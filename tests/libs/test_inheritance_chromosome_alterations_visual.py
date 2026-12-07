@@ -23,7 +23,7 @@ def displayed_sequences(markup: str) -> tuple[str, ...]:
 def test_alterations_change_the_intended_regions_and_preserve_source_colors() -> None:
 	"""Prevent incorrect gene loss, duplication, orientation, or exchange in answer diagrams."""
 	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/chromosome_alterations_visual.py')
+		'problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py')
 	first = visual.Chromosome('AB', 'coral', tuple((g, 'coral') for g in 'CDEFGH'))
 	second = visual.Chromosome('MN', 'skyblue', tuple((g, 'skyblue') for g in 'OPQRST'))
 	outcomes = visual.make_alterations((first, second), 1, 4, 4, 4)
@@ -56,7 +56,7 @@ def test_alterations_change_the_intended_regions_and_preserve_source_colors() ->
 def test_scenario_preserves_consecutive_letters_and_original_arm_lengths(monkeypatch: pytest.MonkeyPatch) -> None:
 	"""Avoid false source deletions and keep original arm sizes within the requested range."""
 	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/chromosome_alterations_visual.py')
+		'problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py')
 	monkeypatch.setattr(visual, 'random', random.Random(1))
 	originals, outcomes = visual.generate_scenario()
 	assert len(originals[0].q) >= 5
@@ -78,7 +78,7 @@ def test_scenario_preserves_consecutive_letters_and_original_arm_lengths(monkeyp
 def test_matching_and_both_mc_directions_keep_the_correct_mapping(monkeypatch: pytest.MonkeyPatch) -> None:
 	"""Format changes and choice shuffling must not disconnect the diagram from its key."""
 	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/chromosome_alterations_visual.py')
+		'problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py')
 	first = visual.Chromosome('AB', 'coral', tuple((g, 'coral') for g in 'CDEFGH'))
 	second = visual.Chromosome('MN', 'skyblue', tuple((g, 'skyblue') for g in 'OPQRST'))
 	originals = (first, second)

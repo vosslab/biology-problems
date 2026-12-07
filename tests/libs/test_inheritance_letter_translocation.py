@@ -8,7 +8,7 @@ import lib_test_utils
 
 def test_visual_products_have_one_impossible_orientation(monkeypatch: pytest.MonkeyPatch) -> None:
 	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/letter_translocation_problem_visual.py')
+		'problems/inheritance-problems/chromosome_visuals/letter_translocation_problem_visual.py')
 	model = visual.letter_model
 	monkeypatch.setattr(visual, 'random', random.Random(417))
 	chromosome1 = model.Chromosome(model.Fragment('ABC', 'A', 'C'),
@@ -33,7 +33,7 @@ def test_visual_products_have_one_impossible_orientation(monkeypatch: pytest.Mon
 
 def test_visual_rendering_preserves_reversed_fragment_color_and_telomere() -> None:
 	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/letter_translocation_problem_visual.py')
+		'problems/inheritance-problems/chromosome_visuals/letter_translocation_problem_visual.py')
 	model = visual.letter_model
 	chromosome = model.Chromosome(
 		model.Fragment('ABC', 'A', 'C', rgb_color='coral'),

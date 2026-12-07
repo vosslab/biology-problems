@@ -9,7 +9,7 @@ from lib_test_utils import import_from_repo_path
 
 
 def test_deletionlib_small_helpers():
-	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
+	deletionlib = import_from_repo_path("problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py")
 	assert deletionlib.ensure_most_alphabetical(["a", "b", "c"]) == ["a", "b", "c"]
 	assert deletionlib.ensure_most_alphabetical(["c", "b", "a"]) == ["a", "b", "c"]
 	assert deletionlib.insertCommas("ABCDEF", 2) == "AB,CD,EF"
@@ -17,14 +17,14 @@ def test_deletionlib_small_helpers():
 
 
 def test_deletionlib_fib_answer_variations_smoke():
-	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
+	deletionlib = import_from_repo_path("problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py")
 	variations = deletionlib.generate_fib_answer_variations(["a", "b", "c", "d"])
 	assert "abcd" in variations
 	assert "a,b,c,d" in variations
 
 
 def test_deletion_diagram_preserves_coverage_and_color_meaning() -> None:
-	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
+	deletionlib = import_from_repo_path("problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py")
 	gene_order = list("FADBEC")
 	deletions = [list("ADF"), list("BDE"), list("CE")]
 	colors = {"ADF": "843b62", "BDE": "006d77", "CE": "5a3e85"}
@@ -51,7 +51,7 @@ def test_deletion_diagram_preserves_coverage_and_color_meaning() -> None:
 
 
 def test_complementation_results_match_deletions_in_alphabetical_columns() -> None:
-	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
+	deletionlib = import_from_repo_path("problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py")
 	gene_order = list("FADBEC")
 	deletions = [list("ADF"), list("BDE"), list("CE")]
 	colors = {"ADF": "843b62", "BDE": "006d77", "CE": "5a3e85"}
@@ -69,7 +69,7 @@ def test_complementation_results_match_deletions_in_alphabetical_columns() -> No
 
 
 def test_complementation_prompt_asks_for_left_to_right_order_without_first_letter_hint() -> None:
-	deletionlib = import_from_repo_path("problems/inheritance-problems/deletion_mutants/deletionlib.py")
+	deletionlib = import_from_repo_path("problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py")
 	markup = deletionlib.make_deletion_evidence(list("FADBEC"), [list("ADF")],
 		{"ADF": "843b62"})
 	markup += deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
@@ -94,7 +94,7 @@ def test_complementation_prompt_asks_for_left_to_right_order_without_first_lette
 
 def test_medium_word_questions_mix_five_and_six_genes(monkeypatch: pytest.MonkeyPatch) -> None:
 	"""One Medium run must support both sizes with matching evidence and answer keys."""
-	words = import_from_repo_path('problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py')
+	words = import_from_repo_path('problems/inheritance-problems/chromosome_visuals/deletion_mutant_words.py')
 	monkeypatch.setattr(sys, 'argv', [words.__file__, '--medium', '--fib'])
 	args = words.parse_arguments()
 	monkeypatch.setattr(words, 'random', random.Random(0))

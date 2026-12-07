@@ -5,7 +5,7 @@ import lib_test_utils
 
 def test_translocation_diagrams_preserve_arm_order_and_proportions() -> None:
 	lib = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/translocation/translocationlib.py')
+		'problems/inheritance-problems/chromosome_visuals/chromosome_lib/translocationlib.py')
 	cases = (
 		(lib.draw_robertsonian_chromosome(
 			14, 21, 'coral', 'deepskyblue', scale=3, centromere_width=24),
@@ -13,8 +13,7 @@ def test_translocation_diagrams_preserve_arm_order_and_proportions() -> None:
 		(lib.draw_translocated_chromosome(
 			13, 21, 'red', 'blue', scale_main=2, scale_trans=1, centromere_width=20),
 			['', '13', '', ''], [26, 20, 92, 30],
-			[lib.COLOR_SCALES['red'][2], None,
-			lib.COLOR_SCALES['red'][2], lib.COLOR_SCALES['blue'][2]]),
+			['crimson', None, 'crimson', 'royalblue']),
 	)
 	for markup, labels, widths, arm_colors in cases:
 		table = lxml.html.fromstring(markup)
