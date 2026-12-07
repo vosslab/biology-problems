@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select the gametes or crossover products of an inversion heterozygote."""
+"""Select the two direct crossover products of an inversion heterozygote."""
 
 import argparse
 import dataclasses
@@ -31,11 +31,6 @@ HOMOLOG_COLORS = (
 	('#FF80D4', '#FFCCEE'),  # Magenta
 	('#FF80BF', '#FFCCE6'),  # Pink
 )
-LEAD_INS = {
-	'gametes': 'Ignore any products of chromosome breakage after the crossover. '
-		'Which chromatids can reach a gamete intact?',
-	'recombinants': 'Which chromatids are produced directly by the crossover?',
-}
 
 
 @dataclasses.dataclass(frozen=True)
@@ -49,7 +44,6 @@ class InversionCase:
 	standard: Chromatid
 	inverted: Chromatid
 	recombinants: tuple[Chromatid, Chromatid]
-	deletion: Chromatid
 	crossover_gaps: tuple[int, int]
 
 
@@ -80,18 +74,43 @@ def make_inversion(loci: str, cut_gap: int, centromere_gap: int,
 		Chromatid(reverse_segment(standard[cut:]) + inverted[inverted_cut:],
 			(right_length, right_length + stop - inverted_cut)),
 	)
-	# Error: excise the inversion interval and rejoin the flanks.
-	deletion = Chromatid(standard[:start] + standard[stop:], (start,))
 	return InversionCase(Chromatid(standard), Chromatid(inverted, (start, stop)),
-		recombinants, deletion, (cut, inverted_cut))
+		recombinants, (cut, inverted_cut))
 
 
-def draw_chromatid(chromatid: Chromatid, *, crossover_gap: int | None = None) -> str:
-	return visuallib.draw_inversion_chromatid(chromatid.markers, chromatid.junctions, crossover_gap=crossover_gap)
+def crossover_distractors(case: InversionCase, nearby: InversionCase) -> list[Chromatid]:
+	standard, inverted = case.standard.markers, case.inverted.markers
+	start, stop = case.inverted.junctions
+	cut, inverted_cut = case.crossover_gaps
+	# Error: swap the displayed right pieces without reorienting the inverted chromatid.
+	wrong_joins = (
+		Chromatid(standard[:cut] + inverted[inverted_cut:], (cut, cut + stop - inverted_cut)),
+		Chromatid(inverted[:inverted_cut] + standard[cut:], (start, inverted_cut)),
+	)
+	# Error: trace the lower chromatid as if its pale segment had never been inverted.
+	unreversed = inverted[:start] + reverse_segment(inverted[start:stop]) + inverted[stop:]
+	wrong_order = (
+		Chromatid(standard[:cut] + unreversed[cut:], (cut, stop)),
+		Chromatid(unreversed[:cut] + standard[cut:], (start, cut)),
+	)
+	# The nearby products model a correctly traced exchange at the wrong locus gap.
+	first_choices = []
+	extra_choices = []
+	for pair in (wrong_joins, wrong_order, nearby.recombinants):
+		first, extra = random.sample(pair, 2)
+		first_choices.append(first)
+		extra_choices.append(extra)
+	random.shuffle(first_choices)
+	random.shuffle(extra_choices)
+	return first_choices + extra_choices
+
+
+def draw_chromatid(chromatid: Chromatid) -> str:
+	return visuallib.draw_inversion_chromatid(chromatid.markers, chromatid.junctions)
 
 
 def write_question(number: int, args: argparse.Namespace) -> object:
-	inversion, target = args.initial_cases.pop() if args.initial_cases else random.choice(args.cases)
+	inversion = args.initial_cases.pop() if args.initial_cases else random.choice(args.inversions)
 	gene_count = 2 * FLANK_GENES + random.choice(INVERSION_SIZES)
 	loci = string.ascii_uppercase[:gene_count]
 	families = bptools.get_indices_for_color_wheel(2, len(HOMOLOG_COLORS))
@@ -99,36 +118,37 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 	standard_color = HOMOLOG_COLORS[families[0]][0]
 	inverted_colors = HOMOLOG_COLORS[families[1]]
 	inside_gaps = range(FLANK_GENES + 1, gene_count - FLANK_GENES)
-	cut_gap, peri_gap = random.sample(inside_gaps, 2)
-	para_gap = random.choice((FLANK_GENES // 2, gene_count - FLANK_GENES // 2))
-	para = make_inversion(loci, cut_gap, para_gap, standard_color, inverted_colors)
-	peri = make_inversion(loci, cut_gap, peri_gap, standard_color, inverted_colors)
-	case = para if inversion == 'para' else peri
-	parents = (case.standard, case.inverted)
-	stem = visuallib.merge_tables([draw_chromatid(parent, crossover_gap=gap)
-		for parent, gap in zip(parents, case.crossover_gaps)])
-	stem += '<p>The lower homolog has an inversion between the white zigzags. '
-	stem += f'The X marks show where the two chromatids cross over between {loci[cut_gap - 1]} and {loci[cut_gap]}.</p>'
+	if inversion == 'para':
+		centromere_gap = random.choice((FLANK_GENES // 2, gene_count - FLANK_GENES // 2))
+	else:
+		centromere_gap = random.choice(inside_gaps)
+	crossover_sites = [gap for gap in inside_gaps if gap != centromere_gap]
+	cut_gap, nearby_gap = random.sample(crossover_sites, 2)
+	case = make_inversion(loci, cut_gap, centromere_gap, standard_color, inverted_colors)
+	nearby = make_inversion(loci, nearby_gap, centromere_gap, standard_color, inverted_colors)
+	cut, inverted_cut = case.crossover_gaps
+	inverted_length = len(case.inverted.markers)
+	# Mirror the lower chromatid's gaps along with its markers in the setup diagram.
+	lower_junctions = tuple(inverted_length - gap for gap in reversed(case.inverted.junctions))
+	stem = visuallib.draw_inversion_pair(case.standard.markers, reverse_segment(case.inverted.markers),
+		lower_junctions, (cut, inverted_length - inverted_cut))
+	stem += '<p>The white zigzags mark the ends of the inversion. '
+	stem += 'The lower chromatid is shown end-for-end to align the genes in the inverted region. '
+	stem += f'The X marks the crossover between loci {loci[cut_gap - 1]} and {loci[cut_gap]}.</p>'
+	choice_count = bptools.number_to_cardinal(args.num_choices)
+	stem += f'<p>Among the {choice_count} choices below, which two (2) chromatids form directly from the crossover?</p>'
+	stem += '<p><strong>CHECK TWO BOXES below!</strong></p>'
 
-	# Use the other inversion's products and the other stage as distractors.
-	candidates = (case.standard, para.inverted, peri.inverted, *para.recombinants,
-		*peri.recombinants, case.deletion)
-	answers = case.recombinants if target == 'recombinants' else parents
-	if target == 'gametes' and inversion == 'peri':
-		answers += case.recombinants
-	box_count = 'FOUR' if len(answers) == 4 else 'TWO'
-	stem += f'<p>{LEAD_INS[target]} <strong>CHECK {box_count} BOXES below!</strong></p>'
-	distractors = [candidate for candidate in candidates if candidate not in answers]
-	selected = random.sample(distractors, args.num_choices - len(answers))
-	choices = [draw_chromatid(candidate) for candidate in (*answers, *selected)]
+	answers = [draw_chromatid(product) for product in case.recombinants]
+	distractors = crossover_distractors(case, nearby)
+	choices = answers + [draw_chromatid(candidate) for candidate in distractors[:args.num_choices - len(answers)]]
 	random.shuffle(choices)
-	return bptools.formatBB_MA_Question(number, stem, choices,
-		[draw_chromatid(answer) for answer in answers])
+	return bptools.formatBB_MA_Question(number, stem, choices, answers)
 
 
 def parse_arguments() -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description=__doc__)
-	bptools.add_choice_args(parser, default=6)
+	bptools.add_choice_args(parser, default=5)
 	mode = parser.add_mutually_exclusive_group()
 	mode.add_argument('-p', '--para-only', dest='inversion', action='store_const', const='para',
 		help='Use paracentric prompts only.')
@@ -136,14 +156,12 @@ def parse_arguments() -> argparse.Namespace:
 		help='Use pericentric prompts only.')
 	parser.set_defaults(duplicates=None)
 	args = parser.parse_args()
-	min_choices = 3 if args.inversion == 'para' else 5
-	if not min_choices <= args.num_choices <= MAX_CHOICES:
-		parser.error(f'--num-choices must be between {min_choices} and {MAX_CHOICES} for this mode.')
-	inversions = (args.inversion,) if args.inversion else ('para', 'peri')
-	args.cases = [(inversion, target) for inversion in inversions for target in LEAD_INS]
-	args.initial_cases = random.sample(args.cases, len(args.cases))
+	if not 3 <= args.num_choices <= MAX_CHOICES:
+		parser.error(f'--num-choices must be between 3 and {MAX_CHOICES}.')
+	args.inversions = (args.inversion,) if args.inversion else ('para', 'peri')
+	args.initial_cases = random.sample(args.inversions, len(args.inversions))
 	if args.duplicates is None:
-		args.duplicates = len(args.cases)
+		args.duplicates = len(args.inversions)
 	return args
 
 

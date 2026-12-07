@@ -25,23 +25,21 @@ def test_reciprocal_products_preserve_marker_order_and_junctions(
 	assert tuple(product.junctions for product in case.recombinants) == junctions
 
 
-def test_inversion_questions_key_products_for_the_requested_stage(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_inversion_questions_key_the_two_direct_products(monkeypatch: pytest.MonkeyPatch) -> None:
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
 	monkeypatch.setattr(module, 'random', random.Random(417))
-	for inversion, stage, centromeres, num_choices in (
-		('para', 'gametes', [1, 1], 3), ('peri', 'gametes', [1, 1, 1, 1], 5),
-		('para', 'recombinants', [0, 2], 8), ('peri', 'recombinants', [1, 1], 6),
+	for inversion, centromeres, num_choices in (
+		('para', [0, 2], 8), ('peri', [1, 1], 5),
 	):
-		args = argparse.Namespace(initial_cases=[(inversion, stage)], num_choices=num_choices)
+		args = argparse.Namespace(initial_cases=[inversion], num_choices=num_choices)
 		item = module.write_question(1, args)
 		stem = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
 		parent_labels = stem.xpath('.//table[@role="img"]/@aria-label')
-		parents = {label.replace(' crossover', '') for label in parent_labels}
-		standard, inverted = [label.split() for label in parent_labels]
+		standard, inverted = [label.replace(' breakpoint', '').split() for label in parent_labels]
 		standard_cut = standard.index('crossover')
 		inverted_cut = inverted.index('crossover')
 		assert (standard[standard_cut - 1], standard[standard_cut + 1]) == (
-			inverted[inverted_cut + 1], inverted[inverted_cut - 1])
+			inverted[inverted_cut - 1], inverted[inverted_cut + 1])
 		genes = [token for token in standard if len(token) == 1]
 		assert all(ord(right) == ord(left) + 1 for left, right in zip(genes, genes[1:]))
 		regions = parent_labels[1].split('breakpoint')
@@ -50,4 +48,9 @@ def test_inversion_questions_key_products_for_the_requested_stage(monkeypatch: p
 		keys = [lxml.html.fromstring(answer).get('aria-label') for answer in item.answers_list]
 		assert len(set(item.choices_list)) == num_choices
 		assert sorted(key.split().count('centromere') for key in keys) == centromeres
-		assert set(keys) & parents == (parents if stage == 'gametes' else set())
+		# Trace each reciprocal product through the X in the displayed orientation.
+		expected = {
+			' '.join(standard[:standard_cut] + inverted[inverted_cut + 1:]),
+			' '.join(reversed(inverted[:inverted_cut] + standard[standard_cut + 1:])),
+		}
+		assert {key.replace(' breakpoint', '') for key in keys} == expected

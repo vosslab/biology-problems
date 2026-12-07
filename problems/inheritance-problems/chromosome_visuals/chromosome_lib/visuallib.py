@@ -9,6 +9,8 @@ COLOR_SCALES = {
 }
 CHROMOSOME_HEIGHT = 30
 DEFAULT_CENTROMERE_WIDTH = 32
+INVERSION_LOCUS_WIDTH = 24
+INVERSION_TELOMERE_WIDTH = 8
 CENTROMERE_OVERHANG = 5
 CENTROMERE_HEIGHT = CHROMOSOME_HEIGHT + 2 * CENTROMERE_OVERHANG
 CENTROMERE_FILLS = {
@@ -69,11 +71,23 @@ def chromatin_texture_style(*, background_position: str = '0 0') -> str:
 CHROMOSOME_ARM_STYLE = chromatin_texture_style()
 
 
+def _draw_chevron(position: str, direction: int) -> str:
+	flip = ' transform: scaleX(-1);' if direction < 0 else ''
+	markup = '<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; '
+	markup += f'{position} width: 8px; pointer-events: none;{flip}">'
+	# Pair a shadow with a highlight to match the ridges on the Djot inversion loops.
+	markup += '<span style="position: absolute; inset: 0; background-color: #0004; '
+	markup += 'clip-path: polygon(0 0, 25% 0, 85% 50%, 25% 100%, 0 100%, 60% 50%);"><!-- --></span>'
+	markup += '<span style="position: absolute; inset: 0; background-color: #fff4; '
+	markup += 'clip-path: polygon(25% 0, 40% 0, 100% 50%, 40% 100%, 25% 100%, 85% 50%);"><!-- --></span>'
+	return markup + '</span>'
+
+
 def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = False,
-		textured: bool = True, chevron_direction: int = 0, mark_crossover: bool = False) -> str:
-	"""Render an arm cell with optional texture, a chevron, a junction, or a crossover X."""
+		textured: bool = True, chevron_direction: int = 0) -> str:
+	"""Render an arm cell with optional texture, directional chevrons, or a junction."""
 	cell = f'<td style="background-color: {color}; border: 2px solid black; padding: 0; '
-	if mark_junction or chevron_direction or mark_crossover:
+	if mark_junction or chevron_direction:
 		cell += 'position: relative; '
 	cell += ARM_EDGE_STYLES[edge]
 	if chevron_direction:
@@ -90,23 +104,23 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 	cell += 'text-shadow: -0.5px 0 0 #fff, 0.5px 0 0 #fff, 0 -0.5px 0 #fff, 0 0.5px 0 #fff; '
 	content = label if label else '<!-- -->'
 	cell += f'line-height: {CHROMOSOME_HEIGHT - 4}px;">{content}</span>'
-	if chevron_direction and not (mark_junction or mark_crossover):
-		flip = ' transform: scaleX(-1);' if chevron_direction < 0 else ''
-		cell += '<span aria-hidden="true" style="position: absolute; top: 6px; bottom: 6px; right: -1px; '
-		cell += 'width: 7px; background-color: #0009; pointer-events: none; '
-		cell += 'clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%, 60% 50%);'
-		cell += f'{flip}"><!-- --></span>'
+	if chevron_direction:
+		cell += _draw_chevron('left: 5px;', chevron_direction)
+		if not mark_junction:
+			cell += _draw_chevron('right: -1px;', chevron_direction)
 	if edge == 'junction' or mark_junction:
-		# Nonempty spans retain closing tags when exported markup is serialized as XML.
 		cell += '<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; '
-		cell += 'right: -3px; width: 6px; background-color: #fff; z-index: 1; pointer-events: none; '
-		cell += 'clip-path: polygon(50% 0, 100% 16.667%, 50% 33.333%, 100% 50%, '
-		cell += '50% 66.667%, 100% 83.333%, 50% 100%, 0 100%, 50% 83.333%, '
-		cell += '0 66.667%, 50% 50%, 0 33.333%, 50% 16.667%, 0 0);"><!-- --></span>'
-	if mark_crossover:
-		cell += '<span aria-hidden="true" style="position: absolute; top: -4px; right: -9px; width: 18px; '
-		cell += 'text-align: center; font: bold 26px/28px Arial, sans-serif; color: #111; '
-		cell += 'text-shadow: 0 0 2px #fff, 0 0 2px #fff; z-index: 2; pointer-events: none;">&times;</span>'
+		cell += 'right: -4px; width: 8px; z-index: 1; pointer-events: none;">'
+		# Both bands follow the same centerline, leaving 1 px of black on each side.
+		cell += '<span style="position: absolute; inset: 0; background-color: #131313; '
+		cell += 'clip-path: polygon(6.25% 0, 43.75% 16.667%, 6.25% 33.333%, 43.75% 50%, '
+		cell += '6.25% 66.667%, 43.75% 83.333%, 6.25% 100%, 56.25% 100%, 93.75% 83.333%, '
+		cell += '56.25% 66.667%, 93.75% 50%, 56.25% 33.333%, 93.75% 16.667%, 56.25% 0);"><!-- --></span>'
+		cell += '<span style="position: absolute; inset: 0; background-color: #fff; '
+		cell += 'clip-path: polygon(18.75% 0, 56.25% 16.667%, 18.75% 33.333%, 56.25% 50%, '
+		cell += '18.75% 66.667%, 56.25% 83.333%, 18.75% 100%, 43.75% 100%, 81.25% 83.333%, '
+		cell += '43.75% 66.667%, 81.25% 50%, 43.75% 33.333%, 81.25% 16.667%, 43.75% 0);"><!-- --></span>'
+		cell += '</span>'
 	cell += '</td>'
 	return cell
 
@@ -124,12 +138,13 @@ def draw_centromere(left_color: str, right_color: str, width: int, label: int | 
 
 
 def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], description: str = '',
-		*, has_centromere: bool = False) -> str:
+		*, has_centromere: bool = False, fixed_width: bool = False) -> str:
 	"""Assemble ordered chromosome cells using their arm and centromere widths."""
 	accessible_name = f' role="img" aria-label="{html.escape(description)}"' if description else ''
 	# Table snapshots crop to the table box, so keep the raised collar within that box.
 	padding = f' padding: {CENTROMERE_OVERHANG + 1}px 0;' if has_centromere else ''
-	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}{padding}">'
+	size = f' width: {sum(widths)}px; table-layout: fixed;' if fixed_width else ''
+	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}{padding}{size}">'
 	for width in widths:
 		table += f'<colgroup width="{width}"></colgroup>'
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
@@ -196,23 +211,23 @@ def draw_labeled_chromosome(p_sequence: str, p_color: str,
 
 def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 		breakpoints: tuple[int, ...] = (), *, crossover_gap: int | None = None) -> str:
-	"""Draw colored, directional loci and mark the crossover gap when supplied.
+	"""Draw colored, directional loci and describe the crossover gap when supplied.
 
 	A blank marker represents a centromere.
 	"""
-	widths = [8]
+	widths = [INVERSION_TELOMERE_WIDTH]
 	cells = [draw_arm('#888', 'left', textured=False)]
 	description: list[str] = []
 	for index, (marker, color, direction) in enumerate(markers, start=1):
 		if marker:
 			label = _sequence_label(marker)
-			widths.append(24)
+			widths.append(INVERSION_LOCUS_WIDTH)
 			if index in breakpoints:
 				label += _diagram_text(' breakpoint ')
 			if index == crossover_gap:
 				label += _diagram_text(' crossover ')
 			cells.append(draw_arm(color, 'middle', label, mark_junction=index in breakpoints,
-				chevron_direction=direction, mark_crossover=index == crossover_gap))
+				chevron_direction=direction))
 			description.append(marker)
 		else:
 			widths.append(DEFAULT_CENTROMERE_WIDTH)
@@ -223,10 +238,31 @@ def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 			description.append('breakpoint')
 		if index == crossover_gap:
 			description.append('crossover')
-	widths.append(8)
+	widths.append(INVERSION_TELOMERE_WIDTH)
 	cells.append(draw_arm('#888', 'right', textured=False))
 	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description),
-		has_centromere=any(not marker for marker, _, _ in markers))
+		has_centromere=any(not marker for marker, _, _ in markers), fixed_width=True)
+
+
+def draw_inversion_pair(standard: tuple[tuple[str, str, int], ...], inverted: tuple[tuple[str, str, int], ...],
+		inverted_breakpoints: tuple[int, ...], crossover_gaps: tuple[int, int]) -> str:
+	"""Align both crossover gaps on one vertical axis and place an X between the rods."""
+	standard_gap, inverted_gap = crossover_gaps
+	standard_x = INVERSION_TELOMERE_WIDTH + sum(
+		INVERSION_LOCUS_WIDTH if marker else DEFAULT_CENTROMERE_WIDTH for marker, _, _ in standard[:standard_gap])
+	inverted_x = INVERSION_TELOMERE_WIDTH + sum(
+		INVERSION_LOCUS_WIDTH if marker else DEFAULT_CENTROMERE_WIDTH for marker, _, _ in inverted[:inverted_gap])
+	axis = max(standard_x, inverted_x)
+	upper = draw_inversion_chromatid(standard, crossover_gap=standard_gap)
+	lower = draw_inversion_chromatid(inverted, inverted_breakpoints, crossover_gap=inverted_gap)
+	markup = '<div style="overflow-x: auto;"><table role="presentation" '
+	markup += 'style="border-collapse: separate; border-spacing: 0; border: 0; background-color: #fff;">'
+	markup += f'<tr><td style="padding: 0 0 0 {axis - standard_x}px;">{upper}</td></tr>'
+	markup += f'<tr><td style="padding: 0 0 0 {axis - 9}px;">'
+	markup += '<span aria-hidden="true" style="display: block; width: 18px; text-align: center; '
+	markup += 'font: bold 24px/18px Arial, sans-serif; color: #111;">&times;</span></td></tr>'
+	markup += f'<tr><td style="padding: 0 0 0 {axis - inverted_x}px;">{lower}</td></tr></table></div>'
+	return markup
 
 
 def draw_sequence_chromosome(left_sequence: str, right_sequence: str, left_color: str,

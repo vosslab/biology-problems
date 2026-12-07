@@ -33,7 +33,7 @@ inline HTML.
 
 | Generator | What students do |
 | --- | --- |
-| [inversion_meiosis.py](inversion_meiosis.py) | Select gamete chromosomes or direct crossover products. |
+| [inversion_meiosis.py](inversion_meiosis.py) | Select the two direct crossover products. |
 | [translocation_meiosis_gametes.py](translocation_meiosis_gametes.py) | Select the two gametes produced by the specified segregation pattern in a balanced reciprocal translocation. |
 | [robertsonian_gametes.py](robertsonian_gametes.py) | Identify the gamete formed by alternate segregation in a Robertsonian translocation. |
 | [letter_translocation_color.py](letter_translocation_color.py) and [letter_translocation_visual.py](letter_translocation_visual.py) | Identify an impossible reciprocal translocation product using colored letters or chromosome rods. |
@@ -43,9 +43,9 @@ inline HTML.
 ## Generator settings
 
 - **Inversion meiosis** covers paracentric and pericentric inversions by default. Use `--para-only`
-  or `--peri-only` to focus on one type. Both options include gamete and direct crossover prompts.
-  The X marks show the crossover site. Use `-c` / `--num-choices` to set the total number of
-  choices (default 6, range 5 to 8, or 3 to 8 with `--para-only`).
+  or `--peri-only` to focus on one type. Students select the two direct products at the crossover
+  site marked by an X between the aligned chromatids. Use `-c` / `--num-choices` to set the total
+  number of choices (default 5, range 3 to 8).
 - **Chromosome alterations** defaults to matching. Use `--mc` to name the alteration shown in
   a diagram, or `--mc --flip` to choose the diagram for a named alteration. Use `--mc --always-two`
   to keep both chromosomes visible in every question.

@@ -13,7 +13,7 @@ import chromosome_lib.deletionwordlib as deletionwordlib
 DIFFICULTY_PRESETS = {
 	'easy': {'genes': (4,), 'word_genes': (4,), 'choices': 3, 'gene_mode': 'random', 'input_mode': 'mc'},
 	'medium': {'genes': (6,), 'word_genes': (5, 6), 'choices': 5, 'gene_mode': 'words', 'input_mode': 'fib'},
-	'rigorous': {'genes': (9,), 'word_genes': (9,), 'choices': 6, 'gene_mode': 'random', 'input_mode': 'fib'},
+	'rigorous': {'genes': (9,), 'word_genes': (9,), 'choices': 6, 'gene_mode': 'random', 'input_mode': 'mc'},
 	'bonus': {'genes': (20,), 'word_genes': (12,), 'choices': 10, 'gene_mode': 'random', 'input_mode': 'fib'},
 }
 

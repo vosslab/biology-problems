@@ -4,6 +4,8 @@
 
 ### Behavior or Interface Changes
 
+- Limit inversion meiosis questions to the two direct crossover products, with five choices by
+  default and distractors based on common tracing errors.
 - Show the crossover site and clearer direction chevrons in inversion meiosis questions. Use
   consecutive loci with at least four in each region, state how many boxes to check, and support
   `--num-choices` to adjust the total.
@@ -13,6 +15,12 @@
 
 ### Fixes and Maintenance
 
+- Outline all shared chromosome breakpoint zigzags with even black hairlines.
+- Repeat the directional chevrons more closely and align the inversion chromatids around a single
+  crossover X.
+- Draw the lower chromatid end-for-end so students can trace the aligned inverted loci across the X.
+- Soften inversion diagram chevrons with paired shadows and highlights drawn from the Djot
+  inversion-loop illustrations.
 - Correct the inversion meiosis usage guide and keep regression tests focused on locus order,
   crossover placement, and graded answers.
 

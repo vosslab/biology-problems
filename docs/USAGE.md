@@ -179,11 +179,11 @@ All choices contain fragments from both originals, so color alone does not ident
 ## Inversion meiosis
 
 [inversion_meiosis.py](../problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py)
-shows the two homologs with an X on each chromatid marking the crossover site. Students
-select the chromosomes that can reach gametes intact or the two direct crossover products.
-The default bank covers both inversion types and both prompts. `--para-only` and `--peri-only`
-limit which inversion type appears in the prompt. Use `-c` / `--num-choices` to set the total
-number of choices (default 6, range 5 to 8, or 3 to 8 with `--para-only`). Use `-d` to generate
+draws the lower chromatid end-for-end to align the inverted loci, with an X between the two
+chromatids at the crossover site. Students select the two direct crossover products.
+The default bank covers both
+inversion types. `--para-only` and `--peri-only` limit the bank to one type. Use
+`-c` / `--num-choices` to set the total number of choices (default 5, range 3 to 8). Use `-d` to generate
 a larger bank with 12 or 13 consecutively labeled loci and variable centromere and crossover sites.
 
 ```bash
