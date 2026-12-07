@@ -37,6 +37,9 @@ def generate_random_gene_order(num_genes: int) -> list[str]:
 def generate_random_mc_distractors(gene_order: list[str], num_choices: int,
 		*, keep_first: bool = False) -> tuple[list[str], str]:
 	"""Generate neighboring swaps, preserving the first locus for legacy questions."""
+	max_choices = math.factorial(len(gene_order) - int(keep_first))
+	if num_choices > max_choices:
+		raise ValueError(f'At most {max_choices} choices are available with this gene order.')
 	orders = {tuple(gene_order)}
 	for attempt in range(1000):
 		if len(orders) >= num_choices:
@@ -48,7 +51,6 @@ def generate_random_mc_distractors(gene_order: list[str], num_choices: int,
 		order[index - 1], order[index] = order[index], order[index - 1]
 		orders.add(tuple(order))
 	if len(orders) < num_choices:
-		max_choices = math.factorial(len(gene_order) - int(keep_first))
 		raise ValueError(
 			f'Generated {len(orders)} of {num_choices} choices with {len(gene_order)} genes '
 			f'after 1000 attempts. Maximum possible is {max_choices}.'
@@ -500,20 +502,16 @@ def apply_difficulty_defaults(args: argparse.Namespace, *, words: bool) -> argpa
 	default_gene_counts = {'easy': 4, 'medium': None if words else 5, 'rigorous': 6}
 	if args.num_genes is None:
 		args.num_genes = default_gene_counts[args.difficulty]
-	if args.num_choices is None:
-		args.num_choices = 6 if args.difficulty == 'rigorous' else 5
-
-	min_num_genes = 5 if args.num_genes is None else args.num_genes
-	if min_num_genes < 4:
-		raise ValueError("Sorry, you must have at least 4 genes for this program")
-	if min_num_genes > 20:
-		raise ValueError("Sorry, you can have at most 20 genes for this program")
-	max_choices = math.factorial(min_num_genes - 1)
-	if args.num_choices > max_choices:
-		raise ValueError(
-			f"Cannot generate {args.num_choices} choices with {min_num_genes} genes. "
-			f"Maximum possible is {max_choices}."
-		)
+	if args.num_genes is not None and not 4 <= args.num_genes <= 20:
+		raise ValueError('--num-genes must be between 4 and 20.')
+	if args.question_type == 'fib':
+		if args.num_choices is not None:
+			raise ValueError('--num-choices requires multiple choice.')
+	else:
+		if args.num_choices is None:
+			args.num_choices = 6 if args.difficulty == 'rigorous' else 5
+		if not 2 <= args.num_choices <= len(bptools.letters):
+			raise ValueError(f'--num-choices must be between 2 and {len(bptools.letters)}.')
 	return args
 
 

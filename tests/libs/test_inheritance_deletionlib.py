@@ -81,10 +81,10 @@ def test_medium_word_questions_mix_five_and_six_genes(monkeypatch: pytest.Monkey
 	mapping = lib_test_utils.import_from_repo_path(
 		'problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py')
 	monkeypatch.setattr(sys, 'argv', [mapping.__file__, '--words', '--medium', '--fib'])
-	args = mapping.parse_arguments()
 	words_by_size = {5: 'STONE', 6: 'PALEST'}
 	monkeypatch.setattr(mapping.deletionwordlib, 'get_gene_word_bank',
 		lambda length: [words_by_size[length]])
+	args = mapping.parse_arguments()
 	for seed, count in ((1, 5), (0, 6)):
 		monkeypatch.setattr(mapping.deletionlib, 'random', random.Random(seed))
 		item = mapping.write_question(count, args)
@@ -92,3 +92,14 @@ def test_medium_word_questions_mix_five_and_six_genes(monkeypatch: pytest.Monkey
 		root = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
 		columns = root.xpath('.//table')[1].xpath('./tr')[0][1:]
 		assert len(columns) == count
+
+
+def test_word_mapping_fills_requested_choice_count(monkeypatch: pytest.MonkeyPatch) -> None:
+	mapping = lib_test_utils.import_from_repo_path(
+		'problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py')
+	anagrams = {'AEST': {'EAST', 'EATS', 'SEAT', 'TEAS'}, 'ABDE': {'BADE', 'BEAD'}}
+	monkeypatch.setattr(mapping.deletionwordlib, '_dictionary_anagrams', lambda _: anagrams)
+	monkeypatch.setattr(sys, 'argv', [mapping.__file__, '--words', '-g', '4', '-c', '4'])
+	args = mapping.parse_arguments()
+	item = mapping.write_question(1, args)
+	assert len(item.choices_list) == 4

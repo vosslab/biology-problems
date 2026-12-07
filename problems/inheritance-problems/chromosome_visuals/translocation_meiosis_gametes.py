@@ -132,7 +132,8 @@ def parse_arguments():
 		argparse.Namespace: Parsed arguments with attributes `duplicates`,
 		`num_choices`, and `question_type`.
 	"""
-	parser = bptools.make_arg_parser(description="Generate questions.")
+	parser = bptools.make_arg_parser(
+		description='Select gametes produced by segregation of a balanced reciprocal translocation.')
 
 	args = parser.parse_args()
 	return args

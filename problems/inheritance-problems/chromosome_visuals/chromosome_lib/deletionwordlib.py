@@ -1,5 +1,6 @@
 """Dictionary gene orders and anagram distractors for deletion mapping."""
 
+import functools
 import random
 
 import bptools
@@ -48,14 +49,36 @@ def generate_gene_order(num_genes: int) -> list[str]:
 	return list(random.choice(get_gene_word_bank(num_genes)))
 
 
+@functools.cache
+def _dictionary_anagrams(length: int) -> dict[str, set[str]]:
+	path = bptools.get_repo_data_path('enable2k.txt')
+	groups: dict[str, set[str]] = {}
+	for word in _word_list(path, length):
+		if len(set(word)) == length:
+			groups.setdefault(''.join(sorted(word)), set()).add(word)
+	return groups
+
+
+def get_mc_gene_word_bank(num_genes: int, num_choices: int) -> list[str]:
+	"""Select answers from groups that can fill every choice position."""
+	groups = _dictionary_anagrams(num_genes)
+	eligible = {word for group in groups.values() if len(group) >= num_choices for word in group}
+	if not eligible:
+		raise ValueError(
+			f'The dictionary has no {num_genes}-letter word with {num_choices - 1} anagram choices.'
+			' Use fewer choices or a different gene count.')
+	if len(eligible) < 10:
+		return sorted(eligible)
+	preferred = eligible.intersection(get_gene_word_bank(num_genes))
+	return sorted(preferred or eligible)
+
+
 def generate_mc_distractors(gene_order: list[str], num_choices: int,
 		*, keep_first: bool = False) -> tuple[list[str], str]:
 	"""Use other words to model putting the right genes in the wrong positions."""
 	answer_word = ''.join(gene_order)
-	key = sorted(answer_word)
-	path = bptools.get_repo_data_path('enable2k.txt')
-	anagram_set = {word for word in _word_list(path, len(answer_word)) if sorted(word) == key}
-	anagram_set.discard(answer_word)
+	key = ''.join(sorted(answer_word))
+	anagram_set = _dictionary_anagrams(len(answer_word)).get(key, set()) - {answer_word}
 	if keep_first:
 		anagram_set.discard(answer_word[::-1])
 		anagrams = sorted(anagram_set, key=lambda word: (word[0] != answer_word[0], word))

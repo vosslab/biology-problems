@@ -9,6 +9,8 @@ COLOR_SCALES = {
 }
 CHROMOSOME_HEIGHT = 30
 DEFAULT_CENTROMERE_WIDTH = 32
+CENTROMERE_OVERHANG = 5
+CENTROMERE_HEIGHT = CHROMOSOME_HEIGHT + 2 * CENTROMERE_OVERHANG
 CENTROMERE_FILLS = {
 	arm_color: shades[1]
 	for shades in COLOR_SCALES.values()
@@ -42,11 +44,13 @@ CHROMATIN_TEXTURE_STYLE = (
 	+ CHROMOSOME_DEPTH_STYLE
 )
 CENTROMERE_STYLE = (
-	'display: block; box-sizing: border-box; '
-	f'height: {CHROMOSOME_HEIGHT}px; line-height: {CHROMOSOME_HEIGHT - 4}px; margin: -2px 0; '
-	'border: 2px solid #40474E; border-radius: 4px; text-align: center; '
+	'display: block; position: relative; box-sizing: border-box; '
+	f'height: {CENTROMERE_HEIGHT}px; line-height: {CENTROMERE_HEIGHT - 4}px; '
+	f'margin: -{CENTROMERE_OVERHANG + 2}px 0; '
+	'border: 2px solid #40474E; border-radius: 6px; text-align: center; '
 	'color: #000; font-weight: bold; '
-	f'background-image: {CHROMOSOME_SHEEN}; '
+	'background-image: radial-gradient(ellipse at 34% 18%, #fff9, #fff0 70%), '
+	f'{CHROMOSOME_SHEEN}; '
 	+ CHROMOSOME_DEPTH_STYLE
 )
 ARM_EDGE_STYLES = {
@@ -101,7 +105,7 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 
 
 def draw_centromere(left_color: str, right_color: str, width: int, label: int | str = '') -> str:
-	"""Render a full-height collar over joined arm colors, with an optional number."""
+	"""Render a rounded collar that extends above and below the joined arms."""
 	fill_color = CENTROMERE_FILLS.get(left_color, '#e6eaf0')
 	# Continue the chromosome behind the rounded collar so its corners reveal no white gaps.
 	cell = '<td style="border: 0; border-top: 2px solid black; border-bottom: 2px solid black; padding: 0; '
@@ -112,10 +116,13 @@ def draw_centromere(left_color: str, right_color: str, width: int, label: int | 
 	return cell
 
 
-def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], description: str = '') -> str:
+def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], description: str = '',
+		*, has_centromere: bool = False) -> str:
 	"""Assemble ordered chromosome cells using their arm and centromere widths."""
 	accessible_name = f' role="img" aria-label="{html.escape(description)}"' if description else ''
-	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}">'
+	# Table snapshots crop to the table box, so keep the raised collar within that box.
+	padding = f' padding: {CENTROMERE_OVERHANG + 1}px 0;' if has_centromere else ''
+	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}{padding}">'
 	for width in widths:
 		table += f'<colgroup width="{width}"></colgroup>'
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
@@ -177,7 +184,7 @@ def draw_labeled_chromosome(p_sequence: str, p_color: str,
 		cells.append(draw_arm(color, 'middle', label, mark_junction=mark_junction))
 	widths.append(8)
 	cells.append(draw_arm('#888', 'right', textured=False))
-	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
+	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description), has_centromere=True)
 
 
 def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
@@ -204,7 +211,8 @@ def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 			description.append('breakpoint')
 	widths.append(8)
 	cells.append(draw_arm('#888', 'right', textured=False))
-	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
+	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description),
+		has_centromere=any(not marker for marker, _, _ in markers))
 
 
 def draw_sequence_chromosome(left_sequence: str, right_sequence: str, left_color: str,

@@ -95,14 +95,12 @@ def validate_dimensions(min_chromosome_size: int, min_fragment_size: int) -> Non
 	"""Validate the dimensions supported by the shared fragment model."""
 	if min_fragment_size < 3:
 		raise ValueError('Use at least 3 genes per fragment.')
+	if min_chromosome_size > 9:
+		raise ValueError('The chromosome minimum must be at most 9 genes.')
 	if min_chromosome_size < 2 * min_fragment_size:
 		raise ValueError(
 			f'Chromosome minimum {min_chromosome_size} must be at least twice the fragment '
 			f'minimum {min_fragment_size}.')
-	if min_fragment_size > 5:
-		raise ValueError('Use no more than 5 genes per fragment.')
-	if min_chromosome_size > 9:
-		raise ValueError('Use no more than 9 genes per chromosome.')
 
 
 def _allocate(balls: int, buckets: int) -> list[int]:
@@ -166,10 +164,14 @@ def make_choices(chromosome1: Chromosome,
 def parse_arguments() -> argparse.Namespace:
 	"""Parse the common letter-translocation size controls."""
 	parser = bptools.make_arg_parser(description='Generate letter translocation questions.')
-	parser.add_argument('-n', '--min-size', '--min-chromosome-size', type=int, default=7,
-		dest='min_chromosome_size', help='Minimum number of genes per chromosome.')
-	parser.add_argument('-f', '--min-fragment-size', type=int, default=3,
-		dest='min_fragment_size', help='Minimum number of genes per fragment.')
+	parser.add_argument('-n', '--min-size', '--min-chromosome-size', type=int, default=7, metavar='N',
+		dest='min_chromosome_size', help='Minimum genes per chromosome (default: 7, maximum: 9).')
+	parser.add_argument('-f', '--min-fragment-size', type=int, default=3, metavar='N',
+		dest='min_fragment_size', help='Minimum genes per fragment (default: 3). A chromosome '
+			'must fit two fragments at these minima.')
 	args = parser.parse_args()
-	validate_dimensions(args.min_chromosome_size, args.min_fragment_size)
+	try:
+		validate_dimensions(args.min_chromosome_size, args.min_fragment_size)
+	except ValueError as error:
+		parser.error(str(error))
 	return args

@@ -171,6 +171,8 @@ def parse_arguments() -> argparse.Namespace:
 	args = parser.parse_args()
 	if args.flip and args.question_type != 'mc':
 		parser.error('--flip requires --mc')
+	if args.always_two and args.question_type != 'mc':
+		parser.error('--always-two requires --mc')
 	return args
 
 

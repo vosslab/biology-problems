@@ -6,6 +6,7 @@ This module preserves the earlier prose/list questions as their own output path.
 
 import argparse
 import collections.abc
+import math
 
 import bptools
 import chromosome_lib.deletionlib as deletionlib
@@ -20,7 +21,15 @@ def parse_arguments(*, english_word: bool) -> argparse.Namespace:
 	parser.add_argument('-N', '--no-first-letter', dest='first_letter', action='store_false',
 		help='omit the first-letter hint')
 	parser.set_defaults(first_letter=None)
-	args = deletionlib.apply_difficulty_defaults(parser.parse_args(), words=english_word)
+	args = parser.parse_args()
+	try:
+		deletionlib.apply_difficulty_defaults(args, words=english_word)
+	except ValueError as error:
+		parser.error(str(error))
+	if args.num_choices is not None:
+		max_choices = math.factorial((args.num_genes or 5) - 1)
+		if args.num_choices > max_choices:
+			parser.error(f'Legacy questions with this gene count support at most {max_choices} choices.')
 	if args.first_letter is None:
 		args.first_letter = args.difficulty == 'easy'
 	return args

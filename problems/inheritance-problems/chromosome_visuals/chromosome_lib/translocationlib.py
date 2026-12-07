@@ -41,7 +41,7 @@ def draw_meiosis_chromosome(chromosome1: int, color: str = 'red', scale: float =
 		visuallib.draw_centromere(arm_color, arm_color, centromere_width, chromosome1),
 		visuallib.draw_arm(arm_color, 'right'),
 	)
-	return visuallib.chromosome_table(widths, cells)
+	return visuallib.chromosome_table(widths, cells, has_centromere=True)
 
 
 def draw_translocated_chromosome(chromosome1: int, chromosome2: int,
@@ -61,7 +61,7 @@ def draw_translocated_chromosome(chromosome1: int, chromosome2: int,
 		visuallib.draw_arm(arm_color1, 'junction'),
 		visuallib.draw_arm(arm_color2, 'right'),
 	)
-	return visuallib.chromosome_table(widths, cells)
+	return visuallib.chromosome_table(widths, cells, has_centromere=True)
 
 
 def draw_robertsonian_chromosome(chromosome1: int, chromosome2: int,
@@ -76,7 +76,7 @@ def draw_robertsonian_chromosome(chromosome1: int, chromosome2: int,
 		visuallib.draw_centromere(color1, color2, centromere_width),
 		visuallib.draw_arm(color2, 'right', f'{chromosome2}q'),
 	)
-	return visuallib.chromosome_table(widths, cells)
+	return visuallib.chromosome_table(widths, cells, has_centromere=True)
 
 
 def draw_robertsonian_single_chromosome(chromosome1: int, color: str = 'coral',
@@ -90,4 +90,4 @@ def draw_robertsonian_single_chromosome(chromosome1: int, color: str = 'coral',
 		visuallib.draw_centromere(color, color, centromere_width),
 		visuallib.draw_arm(color, 'right', f'{chromosome1}q'),
 	)
-	return visuallib.chromosome_table(widths, cells)
+	return visuallib.chromosome_table(widths, cells, has_centromere=True)

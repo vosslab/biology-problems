@@ -2,6 +2,7 @@
 """Generate deletion-map and complementation questions about gene order."""
 
 import argparse
+import random
 
 import bptools
 import chromosome_lib.deletionlib as deletionlib
@@ -11,7 +12,7 @@ import chromosome_lib.deletionwordlib as deletionwordlib
 def write_question(number: int, args: argparse.Namespace) -> object:
 	num_genes = deletionlib.pick_gene_count(args.num_genes)
 	if args.words:
-		gene_order = deletionwordlib.generate_gene_order(num_genes)
+		gene_order = list(random.choice(args.word_banks[num_genes]))
 		generate_choices = deletionwordlib.generate_mc_distractors
 	else:
 		gene_order = deletionlib.generate_random_gene_order(num_genes)
@@ -26,7 +27,19 @@ def parse_arguments() -> argparse.Namespace:
 	parser.add_argument('-W', '--words', action='store_true',
 		help='make gene orders spell words; Medium mixes five- and six-letter words')
 	args = parser.parse_args()
-	return deletionlib.apply_difficulty_defaults(args, words=args.words)
+	try:
+		deletionlib.apply_difficulty_defaults(args, words=args.words)
+		if args.words:
+			gene_counts = (5, 6) if args.num_genes is None else (args.num_genes,)
+			if args.question_type == 'mc':
+				args.word_banks = {count: deletionwordlib.get_mc_gene_word_bank(count, args.num_choices)
+					for count in gene_counts}
+			else:
+				args.word_banks = {count: deletionwordlib.get_gene_word_bank(count)
+					for count in gene_counts}
+	except ValueError as error:
+		parser.error(str(error))
+	return args
 
 
 def make_outfile(args: argparse.Namespace) -> str:

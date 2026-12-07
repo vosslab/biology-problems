@@ -27,6 +27,12 @@
 
 ### Fixes and Maintenance
 
+- Draw rounded centromere collars above and below the chromosome arms, with room for them in
+  Blackboard image exports.
+- Document the chromosome question generators, shared libraries, and export commands in
+  [chromosome_visuals/README.md](../problems/inheritance-problems/chromosome_visuals/README.md).
+- Document chromosome generator settings and reject options that do not apply to the selected format.
+  Select deletion-mapping words with enough anagrams to fill the requested multiple-choice count.
 - Move shared letter-labeled translocation fragments and product construction to
   `chromosome_lib/lettertranslib.py`. Both launchers now enforce the model's three-gene fragment
   minimum and use fragments from both original chromosomes in every choice.
