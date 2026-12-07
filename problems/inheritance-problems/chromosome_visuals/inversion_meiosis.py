@@ -14,23 +14,6 @@ Markers = tuple[tuple[str, str, int], ...]
 FLANK_GENES = 4
 INVERSION_SIZES = (4, 5)
 MAX_CHOICES = 8
-# Light and Extra light pairs in the hue order of docs/COLOR_PALETTE.md.
-HOMOLOG_COLORS = (
-	('#FF8080', '#FFCCCC'),  # Red
-	('#FFAE80', '#FFDFCC'),  # Dark orange
-	('#FFD080', '#FFECCC'),  # Light orange
-	('#FFFF80', '#FFFFCC'),  # Dark yellow
-	('#BFFF80', '#E6FFCC'),  # Lime green
-	('#80FF80', '#CCFFCC'),  # Green
-	('#80FFE5', '#CCFFF5'),  # Teal
-	('#80FEFF', '#CCFFFF'),  # Cyan
-	('#84CDFA', '#CEEBFD'),  # Sky blue
-	('#809FFF', '#CCD9FF'),  # Blue
-	('#80C0FF', '#CCE6FF'),  # Navy
-	('#D78DF2', '#EFD1FA'),  # Purple
-	('#FF80D4', '#FFCCEE'),  # Magenta
-	('#FF80BF', '#FFCCE6'),  # Pink
-)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -113,10 +96,10 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 	inversion = args.initial_cases.pop() if args.initial_cases else random.choice(args.inversions)
 	gene_count = 2 * FLANK_GENES + random.choice(INVERSION_SIZES)
 	loci = string.ascii_uppercase[:gene_count]
-	families = bptools.get_indices_for_color_wheel(2, len(HOMOLOG_COLORS))
+	families = bptools.get_indices_for_color_wheel(2, len(visuallib.HOMOLOG_COLORS))
 	random.shuffle(families)
-	standard_color = HOMOLOG_COLORS[families[0]][0]
-	inverted_colors = HOMOLOG_COLORS[families[1]]
+	standard_color = visuallib.HOMOLOG_COLORS[families[0]][0]
+	inverted_colors = visuallib.HOMOLOG_COLORS[families[1]]
 	inside_gaps = range(FLANK_GENES + 1, gene_count - FLANK_GENES)
 	if inversion == 'para':
 		centromere_gap = random.choice((FLANK_GENES // 2, gene_count - FLANK_GENES // 2))

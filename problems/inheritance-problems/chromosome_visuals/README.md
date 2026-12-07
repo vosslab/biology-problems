@@ -34,6 +34,7 @@ inline HTML.
 | Generator | What students do |
 | --- | --- |
 | [inversion_meiosis.py](inversion_meiosis.py) | Select the two direct crossover products. |
+| [unequal_crossover_duplication_meiosis.py](unequal_crossover_duplication_meiosis.py) | Predict both products and their copy counts after a crossover at misaligned tandem-repeat boundaries. |
 | [translocation_meiosis_gametes.py](translocation_meiosis_gametes.py) | Select the two gametes produced by the specified segregation pattern in a balanced reciprocal translocation. |
 | [robertsonian_gametes.py](robertsonian_gametes.py) | Identify the gamete formed by alternate segregation in a Robertsonian translocation. |
 | [letter_translocation_color.py](letter_translocation_color.py) and [letter_translocation_visual.py](letter_translocation_visual.py) | Identify an impossible reciprocal translocation product using colored letters or chromosome rods. |

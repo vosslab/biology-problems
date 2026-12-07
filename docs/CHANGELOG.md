@@ -2,6 +2,12 @@
 
 ## 2026-12-07
 
+### Additions and New Features
+
+- Add unequal crossing-over questions that ask students to predict both products of an exchange
+  at misaligned tandem-repeat boundaries. Caption each answer with its repeat copy count and
+  display the choices from fewest to most copies.
+
 ### Behavior or Interface Changes
 
 - Limit inversion meiosis questions to the two direct crossover products, with five choices by
@@ -15,6 +21,11 @@
 
 ### Fixes and Maintenance
 
+- Make the shared crossover X taller and slightly narrower while keeping its center on
+  the aligned crossover sites.
+- Mark tandem-repeat boundaries with zigzags and show single-copy flanking genes in unequal
+  crossing-over diagrams. Vary gene labels, flank lengths, repeat sizes, and copy counts. Use
+  randomized homolog colors and omit direction chevrons.
 - Preserve inversion telomere and centromere widths in Firefox with explicit table columns.
 - Outline all shared chromosome breakpoint zigzags with even black hairlines.
 - Repeat the directional chevrons more closely and align the inversion chromatids around a single

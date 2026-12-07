@@ -7,6 +7,23 @@ COLOR_SCALES = {
 	'red': ['coral', '#ffe7de', 'crimson'],
 	'blue': ['deepskyblue', '#e1f3fe', 'royalblue'],
 }
+# Light and Extra light pairs in the hue order of docs/COLOR_PALETTE.md.
+HOMOLOG_COLORS = (
+	('#FF8080', '#FFCCCC'),  # Red
+	('#FFAE80', '#FFDFCC'),  # Dark orange
+	('#FFD080', '#FFECCC'),  # Light orange
+	('#FFFF80', '#FFFFCC'),  # Dark yellow
+	('#BFFF80', '#E6FFCC'),  # Lime green
+	('#80FF80', '#CCFFCC'),  # Green
+	('#80FFE5', '#CCFFF5'),  # Teal
+	('#80FEFF', '#CCFFFF'),  # Cyan
+	('#84CDFA', '#CEEBFD'),  # Sky blue
+	('#809FFF', '#CCD9FF'),  # Blue
+	('#80C0FF', '#CCE6FF'),  # Navy
+	('#D78DF2', '#EFD1FA'),  # Purple
+	('#FF80D4', '#FFCCEE'),  # Magenta
+	('#FF80BF', '#FFCCE6'),  # Pink
+)
 CHROMOSOME_HEIGHT = 30
 DEFAULT_CENTROMERE_WIDTH = 32
 INVERSION_LOCUS_WIDTH = 24
@@ -249,7 +266,8 @@ def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 
 
 def draw_inversion_pair(standard: tuple[tuple[str, str, int], ...], inverted: tuple[tuple[str, str, int], ...],
-		inverted_breakpoints: tuple[int, ...], crossover_gaps: tuple[int, int]) -> str:
+		inverted_breakpoints: tuple[int, ...], crossover_gaps: tuple[int, int], *,
+		upper_breakpoints: tuple[int, ...] = ()) -> str:
 	"""Align both crossover gaps on one vertical axis and place an X between the rods."""
 	standard_gap, inverted_gap = crossover_gaps
 	standard_x = INVERSION_TELOMERE_WIDTH + sum(
@@ -257,14 +275,15 @@ def draw_inversion_pair(standard: tuple[tuple[str, str, int], ...], inverted: tu
 	inverted_x = INVERSION_TELOMERE_WIDTH + sum(
 		INVERSION_LOCUS_WIDTH if marker else DEFAULT_CENTROMERE_WIDTH for marker, _, _ in inverted[:inverted_gap])
 	axis = max(standard_x, inverted_x)
-	upper = draw_inversion_chromatid(standard, crossover_gap=standard_gap)
+	upper = draw_inversion_chromatid(standard, upper_breakpoints, crossover_gap=standard_gap)
 	lower = draw_inversion_chromatid(inverted, inverted_breakpoints, crossover_gap=inverted_gap)
 	markup = '<div style="overflow-x: auto;"><table role="presentation" '
 	markup += 'style="border-collapse: separate; border-spacing: 0; border: 0; background-color: #fff;">'
 	markup += f'<tr><td style="padding: 0 0 0 {axis - standard_x}px;">{upper}</td></tr>'
 	markup += f'<tr><td style="padding: 0 0 0 {axis - 9}px;">'
 	markup += '<span aria-hidden="true" style="display: block; width: 18px; text-align: center; '
-	markup += 'font: bold 24px/18px Arial, sans-serif; color: #111;">&times;</span></td></tr>'
+	markup += 'font: bold 24px/18px Arial, sans-serif; color: #111; '
+	markup += 'transform: scale(0.9, 2.2);">&times;</span></td></tr>'
 	markup += f'<tr><td style="padding: 0 0 0 {axis - inverted_x}px;">{lower}</td></tr></table></div>'
 	return markup
 
