@@ -15,6 +15,7 @@
 
 ### Fixes and Maintenance
 
+- Preserve inversion telomere and centromere widths in Firefox with explicit table columns.
 - Outline all shared chromosome breakpoint zigzags with even black hairlines.
 - Repeat the directional chevrons more closely and align the inversion chromatids around a single
   crossover X.

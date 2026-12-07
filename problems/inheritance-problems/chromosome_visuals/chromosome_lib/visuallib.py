@@ -145,8 +145,12 @@ def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], descript
 	padding = f' padding: {CENTROMERE_OVERHANG + 1}px 0;' if has_centromere else ''
 	size = f' width: {sum(widths)}px; table-layout: fixed;' if fixed_width else ''
 	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}{padding}{size}">'
-	for width in widths:
-		table += f'<colgroup width="{width}"></colgroup>'
+	if fixed_width:
+		# Firefox needs explicit column widths when laying out a fixed-width chromosome.
+		table += '<colgroup>' + ''.join(f'<col style="width: {width}px;" />' for width in widths) + '</colgroup>'
+	else:
+		for width in widths:
+			table += f'<colgroup width="{width}"></colgroup>'
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
 
 
