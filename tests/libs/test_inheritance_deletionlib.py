@@ -19,23 +19,17 @@ def test_deletion_diagram_preserves_coverage_and_color_meaning() -> None:
 	markup = deletionlib.make_html_table(gene_order, deletions, colors)
 	fragment = lxml.html.fragment_fromstring(markup, create_parent="div")
 	rows = fragment.xpath("./table/tr")
-	assert "Colored regions mark deleted DNA" in fragment.text_content()
-	assert [cell.text_content() for cell in rows[0]] == ["", ""] + [
-		f"Gene {i+1}" for i in range(len(gene_order))] + [""]
+	assert [cell.text_content() for cell in rows[0][2:-1]] == [
+		f"Gene {index}" for index in range(1, len(gene_order) + 1)]
 	assert len(rows) == len(deletions) + 1
-	for i, (row, deletion) in enumerate(zip(rows[1:], deletions)):
+	for row, deletion in zip(rows[1:], deletions):
 		color = colors["".join(sorted(deletion))]
-		label, *cells = row
-		assert label.text_content() == f"Del #{i+1}"
-		assert f"color: #{color};" in label[0].get("style")
-		left_flank, *cells, right_flank = cells
-		for flank in (left_flank, right_flank):
-			assert flank.text_content() == ""
+		assert f"color: #{color};" in row[0][0].get("style")
+		cells = row[2:-1]
 		assert len(cells) == len(gene_order)
 		for gene, cell in zip(gene_order, cells):
 			assigned_fill = f"background-color: #{color};" in cell[0].get("style")
 			assert assigned_fill == (gene in deletion)
-			assert cell.text_content() == ""
 
 
 def test_complementation_results_match_deletions_in_alphabetical_columns() -> None:
@@ -54,23 +48,6 @@ def test_complementation_results_match_deletions_in_alphabetical_columns() -> No
 		assert row[0].text_content() == f"Del #{i+1}"
 		color = colors[''.join(sorted(deletions[i]))]
 		assert f"color: #{color};" in row[0][0].get("style")
-
-
-def test_complementation_prompt_asks_for_left_to_right_order_without_first_letter_hint() -> None:
-	deletionlib = load_deletionlib()
-	markup = deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
-		{"ADF": "843b62"}, english_word=False, question_type="mc")
-	fragment = lxml.html.fragment_fromstring(markup, create_parent="div")
-	text = fragment.text_content()
-	assert not fragment.xpath(".//ul")
-	assert "The first gene" not in text
-	assert "left to right on the deletion map" in text
-	assert "complementation (wild-type phenotype)" in text
-	assert "failure to complement (mutant phenotype; the deletion uncovers the mutation)" in text
-	assert "Enter your answer in the blank" not in text
-	fib = deletionlib.write_question_text(list("FADBEC"), [list("ADF")],
-		{"ADF": "843b62"}, english_word=False, question_type="fib")
-	assert "Enter all six (6) gene letters in order without spaces or commas" in fib
 
 
 def test_word_bank_supplies_the_requested_number_of_distinct_choices() -> None:

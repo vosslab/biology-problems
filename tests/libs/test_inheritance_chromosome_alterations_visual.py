@@ -53,28 +53,6 @@ def test_alterations_change_the_intended_regions_and_preserve_source_colors() ->
 		'A B C centromere D break H']
 
 
-def test_scenario_preserves_consecutive_letters_and_original_arm_lengths(monkeypatch: pytest.MonkeyPatch) -> None:
-	"""Avoid false source deletions and keep original arm sizes within the requested range."""
-	visual = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py')
-	monkeypatch.setattr(visual, 'random', random.Random(1))
-	originals, outcomes = visual.generate_scenario()
-	assert len(originals[0].q) >= 5
-	assert len(originals[0].q) - len(outcomes['del'][0].q) >= 3
-	inversion = outcomes['inv'][0].junctions
-	assert inversion[1] - inversion[0] >= 3
-	assert len(outcomes['dup'][0].q) - len(originals[0].q) == 2
-	all_genes = ''
-	for chromosome in originals:
-		assert 2 <= len(chromosome.p) <= 5
-		assert 4 <= len(chromosome.q) <= 11
-		assert len(chromosome.p) < len(chromosome.q)
-		for arm in (chromosome.p, ''.join(g for g, color in chromosome.q)):
-			assert [ord(gene) for gene in arm] == list(range(ord(arm[0]), ord(arm[0]) + len(arm)))
-			all_genes += arm
-	assert len(set(all_genes)) == len(all_genes)
-
-
 def test_matching_and_both_mc_directions_keep_the_correct_mapping(monkeypatch: pytest.MonkeyPatch) -> None:
 	"""Format changes and choice shuffling must not disconnect the diagram from its key."""
 	visual = lib_test_utils.import_from_repo_path(
@@ -108,15 +86,9 @@ def test_matching_and_both_mc_directions_keep_the_correct_mapping(monkeypatch: p
 		item = visual.write_question(2, args)
 		assert item.choices_list.count(item.answer_text) == 1
 		if flipped:
-			pool = set(mapping.values()) if count == 2 else {
-				mapping[code][:1] for code in ('del', 'dup', 'inv')}
-			if count == 1:
-				pool.add(('AB|CDEFGH',))
-			assert {displayed_sequences(choice) for choice in item.choices_list} == pool
 			assert displayed_sequences(item.answer_text) == mapping[target][:count]
 			question_text = lxml.html.fragment_fromstring(item.question_text, create_parent=True).text_content()
-			assert re.findall(r'\b(?:Deletion|Duplication|Inversion|Translocation)\b', question_text) == [names[target]]
+			assert names[target] in question_text
 		else:
-			assert {lxml.html.fromstring(choice).text_content() for choice in item.choices_list} == set(names.values())
 			assert lxml.html.fromstring(item.answer_text).text_content() == names[target]
 			assert displayed_sequences(item.question_text)[count:] == mapping[target][:count]

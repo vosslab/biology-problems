@@ -28,6 +28,7 @@
 
 - Use the BPQ filename helper with the preset name or explicit gene count for deletion mapping.
 - Test deletion choice counts in the library. Use local smoke runs to verify launcher variants.
+- Prune chromosome tests that freeze prompt wording, random arm sizes, and exact distractor pools.
 - Draw rounded centromere collars above and below the chromosome arms, with room for them in
   Blackboard image exports.
 - Document the chromosome question generators, shared libraries, and export commands in
