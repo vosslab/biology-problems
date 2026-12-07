@@ -50,7 +50,18 @@ Domain-specific helper libraries live near the generators that use them.
 
 - [chisquarelib.py](../problems/chi_square/chisquarelib.py): chi-square probability helpers and shared tables for arbitrary
   categories, supplied work (including errors), and calculated worked examples.
-- [deletionlib.py](../problems/inheritance-problems/deletion_mutants/deletionlib.py): deletion mapping helpers.
+- [visuallib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/visuallib.py)
+  renders chromosome diagrams and supplies the surface styling used by deletion maps.
+- [translocationlib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/translocationlib.py)
+  draws numbered human chromosomes using their arm lengths.
+- [deletionlib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionlib.py)
+  builds deletion-mapping scenarios and complementation questions.
+- [deletionwordlib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/deletionwordlib.py)
+  selects dictionary-word gene orders and their anagram distractors.
+- [legacydeletionlib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/legacydeletionlib.py)
+  writes uncovered-gene-list questions and their answer variants.
+- [lettertranslib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/lettertranslib.py)
+  models letter-labeled chromosome fragments and reciprocal translocation products.
 - [genemaplib.py](../problems/inheritance-problems/gene_mapping/genemaplib.py): gene mapping utilities.
 - [tetradlib.py](../problems/inheritance-problems/gene_mapping/tetradlib.py): tetrad analysis utilities.
 - [genotypelib.py](../problems/inheritance-problems/genotypelib.py): genotype formatting helpers.

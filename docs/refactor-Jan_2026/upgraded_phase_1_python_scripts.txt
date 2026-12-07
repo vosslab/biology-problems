@@ -42,8 +42,8 @@ problems/inheritance-problems/chi_square/chi_square_hardy_weinberg.py
 problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-aneuploidy.py
 problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-rearrangements.py
 problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-sub-band_notation.py
-problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py
-problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py
+problems/inheritance-problems/chromosome_visuals/deletion_mutant_random.py
+problems/inheritance-problems/chromosome_visuals/deletion_mutant_words.py
 problems/inheritance-problems/epistasis/dihybrid_cross_epistatic_gene_interactions.py
 problems/inheritance-problems/epistasis/dihybrid_cross_epistatic_gene_metabolics.py
 problems/inheritance-problems/dominant_and_X-linked_recessive.py
@@ -51,7 +51,7 @@ problems/inheritance-problems/epistasis/epistasis_test_cross.py
 problems/inheritance-problems/hardy_weinberg_mc_type.py
 problems/inheritance-problems/hardy_weinberg_numeric.py
 problems/inheritance-problems/horses.py
-problems/inheritance-problems/letter_translocation_problem_color.py
+problems/inheritance-problems/chromosome_visuals/letter_translocation_color.py
 problems/inheritance-problems/monohybrid_degrees_of_dominance.py
 problems/inheritance-problems/monohybrid_genotype_statements.py
 problems/inheritance-problems/pedigrees/write_pedigree_choice.py
@@ -62,8 +62,8 @@ problems/inheritance-problems/polyploid/polyploid-monoploid_v_haploid.py
 problems/inheritance-problems/population_logistic_map_chaos.py
 problems/inheritance-problems/probabiliy_of_progeny.py
 problems/inheritance-problems/punnett_choice.py
-problems/inheritance-problems/translocation/robertsonian.py
-problems/inheritance-problems/translocation/translocation_meiosis_table.py
+problems/inheritance-problems/chromosome_visuals/robertsonian_gametes.py
+problems/inheritance-problems/chromosome_visuals/translocation_meiosis_gametes.py
 problems/inheritance-problems/large_crosses/unique_cross_genotypes.py
 problems/inheritance-problems/large_crosses/unique_cross_phenotypes.py
 problems/inheritance-problems/large_crosses/unique_gametes.py

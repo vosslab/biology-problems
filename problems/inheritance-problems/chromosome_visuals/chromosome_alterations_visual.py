@@ -14,7 +14,7 @@ import random
 import string
 
 import bptools
-import translocationlib
+import chromosome_lib.visuallib as visuallib
 
 
 @dataclasses.dataclass(frozen=True)
@@ -92,7 +92,7 @@ def generate_scenario() -> tuple[ChromosomePair, dict[str, ChromosomePair]]:
 
 def draw_chromosomes(chromosomes: tuple[Chromosome, ...], label: str = '') -> str:
 	"""Keep the displayed chromosomes inside the existing rounded answer frame."""
-	diagrams = [translocationlib.draw_labeled_chromosome(
+	diagrams = [visuallib.draw_labeled_chromosome(
 		chromosome.p, chromosome.color, chromosome.q, chromosome.junctions)
 		for chromosome in chromosomes]
 	# Separate chromosome tables export as images with their own text alternatives.

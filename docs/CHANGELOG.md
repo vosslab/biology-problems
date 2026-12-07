@@ -9,6 +9,12 @@
 
 ### Behavior or Interface Changes
 
+- Replace the two current deletion-mapping launchers with `deletion_gene_mapping.py`. Random
+  letter sequences are the default and `-W` / `--words` selects dictionary-word gene orders.
+  Keep the existing bank filenames so published download links continue to work.
+- Remove `-e/--evidence-format`. The current deletion generators show the map and complementation
+  table. The legacy launchers show uncovered-gene lists.
+- Reserve `-F` and `-N` for the uncovered-gene-list deletion launchers.
 - Teach how cytoband digits identify a region, band, sub-band, and finer subdivision.
 - Correct whole-chromosome and structural notation, describe each mosaic cell line,
   and exclude equivalent disorder answer choices.
@@ -21,6 +27,17 @@
 
 ### Fixes and Maintenance
 
+- Move shared letter-labeled translocation fragments and product construction to
+  `chromosome_lib/lettertranslib.py`. Both launchers now enforce the model's three-gene fragment
+  minimum and use fragments from both original chromosomes in every choice.
+- Consolidate chromosome-visualization generators in `chromosome_visuals` and share the drawing code
+  in `chromosome_lib/visuallib.py`. Restore direct execution of the legacy deletion generators.
+- Remove deletion import-time checks and an unused parser. Keep inversion tests focused on gene
+  order, junctions, and which products each question keys.
+- Share parsing and question assembly between the current deletion generators. Keep the list
+  questions, first-letter hint, and accepted answer variants in the legacy library.
+- Link the renamed colored-letter translocation generator and remove stale comments and unused
+  code from the translocation generators.
 - Show white zigzags on inverted homologs and at recombinant and deletion junctions in the choices.
 - Use standard BPQ gene labels on inversion diagrams so the pale centromere collars stand out.
 - Share cytogenetic notation rules across the five cytogenetics generators.

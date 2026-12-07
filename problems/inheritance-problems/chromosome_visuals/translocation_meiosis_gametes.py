@@ -3,9 +3,8 @@
 import random
 
 import bptools
-import translocationlib
-
-debug = False
+import chromosome_lib.translocationlib as translocationlib
+import chromosome_lib.visuallib as visuallib
 
 types = {
 	1: 'adjacent-1',
@@ -35,17 +34,14 @@ def get_question_statement(segregation_type_index: int, chromosome1: int, chromo
 	return question
 
 
-def get_choices(N: int, segregation_type_index: int, chromosome1: int,
+def get_choices(segregation_type_index: int, chromosome1: int,
 		chromosome2: int) -> tuple[str, list[str], list[str]]:
-
-	table1 = ''
 
 	table1  = translocationlib.draw_meiosis_chromosome(chromosome1, 'red')
 	table2  = translocationlib.draw_meiosis_chromosome(chromosome2, 'blue')
 	table12 = translocationlib.draw_translocated_chromosome(chromosome1, chromosome2, 'red', 'blue')
 	table21 = translocationlib.draw_translocated_chromosome(chromosome2, chromosome1, 'blue', 'red')
-	table_merge = translocationlib.merge_tables([table1, table2, table12, table21])
-	#print(table1+table2+table12+table21)
+	table_merge = visuallib.merge_tables([table1, table2, table12, table21])
 
 	segregation_type = types[segregation_type_index]
 	question_table = table_merge
@@ -61,28 +57,28 @@ def get_choices(N: int, segregation_type_index: int, chromosome1: int,
 
 	choices = []
 
-	alternate1 = translocationlib.format_gamete_choice(
+	alternate1 = visuallib.format_gamete_choice(
 		f't({chromosome1}; {chromosome2}), t({chromosome2}; {chromosome1})',
 		[table12, table21])
 	choices.append(alternate1)
 
-	alternate2 = translocationlib.format_gamete_choice(
+	alternate2 = visuallib.format_gamete_choice(
 		f'{chromosome1}, {chromosome2}', [table1, table2])
 	choices.append(alternate2)
 
-	adjacent1a = translocationlib.format_gamete_choice(
+	adjacent1a = visuallib.format_gamete_choice(
 		f't({chromosome1}; {chromosome2}), +{chromosome2}', [table12, table2])
 	choices.append(adjacent1a)
 
-	adjacent1b = translocationlib.format_gamete_choice(
+	adjacent1b = visuallib.format_gamete_choice(
 		f't({chromosome2}; {chromosome1}), +{chromosome1}', [table21, table1])
 	choices.append(adjacent1b)
 
-	adjacent2a = translocationlib.format_gamete_choice(
+	adjacent2a = visuallib.format_gamete_choice(
 		f't({chromosome1}; {chromosome2}), +{chromosome1}', [table12, table1])
 	choices.append(adjacent2a)
 
-	adjacent2b = translocationlib.format_gamete_choice(
+	adjacent2b = visuallib.format_gamete_choice(
 		f't({chromosome2}; {chromosome1}), +{chromosome2}', [table21, table2])
 	choices.append(adjacent2b)
 
@@ -116,7 +112,7 @@ def write_question(N, args):
 	print(f"selected chromosome pair: {chromosome1} and {chromosome2}")
 	N += 1
 	question_statement = get_question_statement(segregation_type, chromosome1, chromosome2)
-	question_table, choices_list, answers_list = get_choices(N, segregation_type, chromosome1, chromosome2)
+	question_table, choices_list, answers_list = get_choices(segregation_type, chromosome1, chromosome2)
 	question_statement = question_statement + question_table
 	complete_question = bptools.formatBB_MA_Question(N, question_statement, choices_list, answers_list)
 

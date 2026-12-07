@@ -232,7 +232,7 @@
   [blood_type_offspring.py](../problems/inheritance-problems/blood_type_offspring.py),
   [polyploid-gametes.py](../problems/inheritance-problems/polyploid/polyploid-gametes.py),
   [punnett_choice.py](../problems/inheritance-problems/punnett_choice.py),
-  [robertsonian.py](../problems/inheritance-problems/translocation/robertsonian.py).
+  [robertsonian_gametes.py](../problems/inheritance-problems/chromosome_visuals/robertsonian_gametes.py).
 - Added `tools/audit_problem_scripts_bptools_framework.sh` to bin `problems/` scripts into bptools-framework vs non-framework lists.
 - Extended the audit output to also list script-like files missing a python shebang and/or an `if __name__ == "__main__":` guard.
 - Extended the audit output to also list python-shebang files under `problems/` that are not marked executable (+x).
@@ -319,7 +319,7 @@
   directory moves, and updated Hardy-Weinberg data path resolution to use the
   repo data directory.
 - Added a shared translocation helper library in
-  [translocationlib.py](../problems/inheritance-problems/translocation/translocationlib.py)
+  [translocationlib.py](../problems/inheritance-problems/chromosome_visuals/chromosome_lib/translocationlib.py)
   and refactored the Robertsonian and meiosis translocation generators to use it.
 - Added new X-linked inheritance generators inspired by the 2020 practice set:
   [x_linked_reciprocal_cross.py](../problems/inheritance-problems/x_linked_reciprocal_cross.py)
@@ -807,21 +807,20 @@
   [chi2-test_hardy_weinberg.py](../problems/chi_square/chi2-test_hardy_weinberg.py),
   [cytogenetic_notation-rearrangements.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-rearrangements.py),
   [cytogenetic_notation-sub-band_notation.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-sub-band_notation.py),
-  [deletion_mutant_random.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py),
-  [deletion_mutant_words.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py),
+  [deletion gene mapping generators](../problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py),
   [dominant_and_X-linked_recessive.py](../problems/inheritance-problems/dominant_and_X-linked_recessive.py),
   [hardy_weinberg_mc_type.py](../problems/inheritance-problems/hardy_weinberg/hardy_weinberg_mc_type.py),
   [hardy_weinberg_numeric.py](../problems/inheritance-problems/hardy_weinberg/hardy_weinberg_numeric.py),
   `horses.py`,
-  [letter_translocation_problem_color.py](../problems/inheritance-problems/translocation/letter_translocation_problem_color.py),
+  [letter_translocation_color.py](../problems/inheritance-problems/chromosome_visuals/letter_translocation_color.py),
   [monohybrid_degrees_of_dominance.py](../problems/inheritance-problems/monohybrid_degrees_of_dominance.py),
   [monohybrid_genotype_statements.py](../problems/inheritance-problems/monohybrid_genotype_statements.py),
   `old_deletion_mutants.py`,
   [write_pedigree_choice.py](../problems/inheritance-problems/pedigrees/write_pedigree_to_pattern.py),
   [polyploid-gametes.py](../problems/inheritance-problems/polyploid/polyploid-gametes.py),
   [punnett_choice.py](../problems/inheritance-problems/punnett_choice.py),
-  [robertsonian.py](../problems/inheritance-problems/translocation/robertsonian.py),
-  [translocation_meiosis_table.py](../problems/inheritance-problems/translocation/translocation_meiosis_table.py).
+  [robertsonian_gametes.py](../problems/inheritance-problems/chromosome_visuals/robertsonian_gametes.py),
+  [translocation_meiosis_gametes.py](../problems/inheritance-problems/chromosome_visuals/translocation_meiosis_gametes.py).
 - Refactored laboratory scripts to use shared argparse defaults and helper-based
   question collection:
   [dilution_factor_aliquot_numeric.py](../problems/laboratory-problems/dilution_factor_aliquot_numeric.py),
@@ -859,8 +858,7 @@
   [linear_digest.py](../problems/molecular_biology-problems/restriction_enzymes/linear_digest.py).
 - Added difficulty presets for parameter-heavy generators:
   [nested_pcr_design.py](../problems/molecular_biology-problems/nested_pcr_design.py),
-  [deletion_mutant_words.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py),
-  [deletion_mutant_random.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py),
+  [deletion gene mapping generators](../problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py),
   [hla_genotype.py](../problems/dna_profiling-problems/hla_genotype.py),
   [polypeptide_mc_sequence.py](../problems/biochemistry-problems/PUBCHEM/PEPTIDES/polypeptide_mc_sequence.py).
 - Removed non-generator utilities from the phase-1 upgrade list and tracked them

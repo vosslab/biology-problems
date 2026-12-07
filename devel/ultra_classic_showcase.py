@@ -19,7 +19,7 @@ The twelve generators are ordered by sanitization-failure mode (worst first), to
 match the companion email's structure for an IT reviewer: content destroyed (color,
 script, or layout carries the data), then color-as-convenience, then a clean
 control, then the structural type-drop. Type and failure class for each:
-   1. deletion_mutant_random               MC    CRITICAL color=data: deletion-map bars vanish
+   1. deletion_gene_mapping                MC    CRITICAL color=data: deletion-map bars vanish
    2. hla_genotype (3 markers)             MC    CRITICAL color=data: marker color marks parental chromosome
    3. pipet_size_mc                         MC    CRITICAL color=data: red digits encode place value
    4. metabolic_pathway_inhibitor          MC    CRITICAL color=identity: nodes recolored figure<->text
@@ -54,7 +54,7 @@ GENERATORS = [
 		# student compares with the complementation table to deduce gene order;
 		# Ultra strips the cell color and the map vanishes into empty cells.
 		'label': '01_color_data_deletion_map',
-		'script': 'problems/inheritance-problems/chromosome_visuals/deletion_mutant_random.py',
+		'script': 'problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py',
 		'extra_args': ['--num-genes', '6'],
 	},
 	{

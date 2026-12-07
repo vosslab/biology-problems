@@ -6,7 +6,7 @@ import dataclasses
 import random
 
 import bptools
-import translocationlib
+import chromosome_lib.visuallib as visuallib
 
 
 Markers = tuple[tuple[str, str, int], ...]
@@ -65,7 +65,7 @@ def make_inversion(loci: str, cut_gap: int, centromere_gap: int) -> InversionCas
 
 
 def draw_chromatid(chromatid: Chromatid) -> str:
-	return translocationlib.draw_inversion_chromatid(chromatid.markers, chromatid.junctions)
+	return visuallib.draw_inversion_chromatid(chromatid.markers, chromatid.junctions)
 
 
 def write_question(number: int, args: argparse.Namespace) -> object:
@@ -78,7 +78,7 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 	peri = make_inversion(loci, cut_gap, peri_gap)
 	case = para if inversion == 'para' else peri
 	parents = (case.standard, case.inverted)
-	stem = translocationlib.merge_tables([draw_chromatid(parent) for parent in parents])
+	stem = visuallib.merge_tables([draw_chromatid(parent) for parent in parents])
 	stem += '<p>The lower homolog has an inversion between the white zigzags. '
 	stem += f'A single crossover occurs between loci {loci[cut_gap - 1]} and {loci[cut_gap]} '
 	stem += 'in two nonsister chromatids.</p>'

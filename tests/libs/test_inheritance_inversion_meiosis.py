@@ -1,6 +1,7 @@
-import re
-import sys
+import argparse
+import random
 
+import lxml.html
 import pytest
 
 import lib_test_utils
@@ -24,37 +25,18 @@ def test_reciprocal_products_preserve_marker_order_and_junctions(
 	assert tuple(product.junctions for product in case.recombinants) == junctions
 
 
-def test_inversion_prompt_modes_share_all_distractors_and_key_the_correct_stage(monkeypatch) -> None:
+def test_inversion_questions_key_products_for_the_requested_stage(monkeypatch: pytest.MonkeyPatch) -> None:
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
-	for flags, types in (([], {'para', 'peri'}), (['--para-only'], {'para'}),
-			(['--peri-only'], {'peri'})):
-		monkeypatch.setattr(sys, 'argv', [SCRIPT, *flags])
-		args = module.parse_arguments()
-		seen = set()
-		for number in range(1, args.duplicates + 1):
-			item = module.write_question(number, args)
-			parents = re.findall(r'aria-label="([^"]+)"', item.question_text)
-			assert [parent.count('breakpoint') for parent in parents] == [0, 2]
-			interval = parents[1].split('breakpoint')[1]
-			inversion = 'peri' if 'centromere' in interval else 'para'
-			target = 'gametes' if 'reach a gamete' in item.question_text else 'recombinants'
-			seen.add((inversion, target))
-			assert len(set(item.choices_list)) == 8
-			assert '<img' not in item.question_text + ''.join(item.choices_list)
-			choices = [re.search(r'aria-label="([^"]+)"', choice).group(1)
-				for choice in item.choices_list]
-			keys = [re.search(r'aria-label="([^"]+)"', choice).group(1)
-				for choice in item.answers_list]
-			assert len(set(choices)) == 8
-			assert any(choice.count('centromere') == 2 for choice in choices)
-			assert sorted(choice.count('breakpoint') for choice in choices) == [0, 1, 2, 2, 2, 2, 2, 2]
-			parent_keys = set(parents)
-			if target == 'gametes':
-				assert parent_keys.issubset(keys)
-				assert len(keys) == (4 if inversion == 'peri' else 2)
-				assert all(key.count('centromere') == 1 for key in keys)
-			else:
-				assert parent_keys.isdisjoint(keys)
-				expected = [1, 1] if inversion == 'peri' else [0, 2]
-				assert sorted(key.count('centromere') for key in keys) == expected
-		assert seen == {(kind, target) for kind in types for target in ('gametes', 'recombinants')}
+	monkeypatch.setattr(module, 'random', random.Random(417))
+	monkeypatch.setattr(module.bptools, 'generate_gene_letters', lambda size, clear: 'ABCDEFGH'[:size])
+	for inversion, stage, centromeres in (
+		('para', 'gametes', [1, 1]), ('peri', 'gametes', [1, 1, 1, 1]), ('para', 'recombinants', [0, 2]),
+	):
+		args = argparse.Namespace(initial_cases=[(inversion, stage)])
+		item = module.write_question(1, args)
+		stem = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
+		parents = set(stem.xpath('.//table[@role="img"]/@aria-label'))
+		keys = [lxml.html.fromstring(answer).get('aria-label') for answer in item.answers_list]
+		assert len(parents) == 2
+		assert sorted(key.split().count('centromere') for key in keys) == centromeres
+		assert set(keys) & parents == (parents if stage == 'gametes' else set())

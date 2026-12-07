@@ -1,0 +1,243 @@
+"""Shared HTML renderers for chromosome diagrams."""
+
+import html
+
+
+COLOR_SCALES = {
+	'red': ['coral', '#ffe7de', 'crimson'],
+	'blue': ['deepskyblue', '#e1f3fe', 'royalblue'],
+}
+CHROMOSOME_HEIGHT = 30
+DEFAULT_CENTROMERE_WIDTH = 32
+CENTROMERE_FILLS = {
+	arm_color: shades[1]
+	for shades in COLOR_SCALES.values()
+	for arm_color in (shades[0], shades[2])
+}
+
+CHROMOSOME_TABLE_STYLE = (
+	'border-collapse: separate; border-spacing: 0; border: 0; '
+	f'height: {CHROMOSOME_HEIGHT}px; color: #000; background-color: #fff;'
+)
+CHROMOSOME_SHEEN = (
+	'linear-gradient(to bottom, rgba(255, 255, 255, 0.25), '
+	'rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.16))'
+)
+CHROMOSOME_DEPTH_STYLE = (
+	'box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), '
+	'inset 0 -3px 0 rgba(0, 0, 0, 0.18);'
+)
+CHROMATIN_TEXTURE_STYLE = (
+	f'background-image: {CHROMOSOME_SHEEN}, '
+	'linear-gradient(95deg, transparent 0 5px, '
+	'rgba(0, 0, 0, 0.09) 5px 7px, rgba(255, 255, 255, 0.08) 7px 8px, '
+	'transparent 8px 18px, rgba(0, 0, 0, 0.09) 18px 21px, '
+	'rgba(255, 255, 255, 0.08) 21px 22px, transparent 22px 29px, '
+	'rgba(0, 0, 0, 0.09) 29px 30px, rgba(255, 255, 255, 0.08) 30px 31px, '
+	'transparent 31px 46px, rgba(0, 0, 0, 0.09) 46px 48px, '
+	'rgba(255, 255, 255, 0.08) 48px 49px, transparent 49px 59px, '
+	'rgba(0, 0, 0, 0.09) 59px 62px, rgba(255, 255, 255, 0.08) 62px 63px, '
+	'transparent 63px); background-size: 100% 100%, 79px 100%; '
+	'background-origin: border-box; '
+	+ CHROMOSOME_DEPTH_STYLE
+)
+CENTROMERE_STYLE = (
+	'display: block; box-sizing: border-box; '
+	f'height: {CHROMOSOME_HEIGHT}px; line-height: {CHROMOSOME_HEIGHT - 4}px; margin: -2px 0; '
+	'border: 2px solid #40474E; border-radius: 4px; text-align: center; '
+	'color: #000; font-weight: bold; '
+	f'background-image: {CHROMOSOME_SHEEN}; '
+	+ CHROMOSOME_DEPTH_STYLE
+)
+ARM_EDGE_STYLES = {
+	'left': 'border-right: 0; border-radius: 6px 0 0 6px;',
+	'right': 'border-left: 0; border-radius: 0 6px 6px 0;',
+	'middle': 'border-left: 0; border-right: 0;',
+	'junction': 'border-left: 0; border-right: 0; position: relative;',
+}
+
+
+def chromatin_texture_style(*, background_position: str = '0 0') -> str:
+	"""Return the shared sheen, striation, and inset depth for chromosome material."""
+	return CHROMATIN_TEXTURE_STYLE + f'background-position: {background_position}; '
+
+
+CHROMOSOME_ARM_STYLE = chromatin_texture_style()
+
+
+def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = False,
+		textured: bool = True, chevron_direction: int = 0) -> str:
+	"""Render a chromosome cell, with optional arm texture and exchange junction."""
+	cell = f'<td style="background-color: {color}; border: 2px solid black; padding: 0; '
+	if mark_junction:
+		cell += 'position: relative; '
+	cell += ARM_EDGE_STYLES[edge]
+	if chevron_direction:
+		slant = 45 * chevron_direction
+		ridge = 'transparent 0 9px, #0002 9px 11px, #fff3 11px 12px'
+		cell += f' background-image: {CHROMOSOME_SHEEN}, '
+		cell += f'repeating-linear-gradient({slant}deg, {ridge}), '
+		cell += f'repeating-linear-gradient({-slant}deg, {ridge}); '
+		cell += 'background-size: 100% 100%, 100% 50%, 100% 50%; '
+		cell += 'background-position: center, top, bottom; background-repeat: no-repeat; '
+		cell += CHROMOSOME_DEPTH_STYLE
+	elif textured:
+		cell += ' ' + CHROMOSOME_ARM_STYLE
+	cell += '" align="center">'
+	cell += '<span style="display: block; padding: 0 1px; font-size: small; '
+	cell += 'color: #000; font-weight: bold; '
+	cell += 'text-shadow: -0.5px 0 0 #fff, 0.5px 0 0 #fff, 0 -0.5px 0 #fff, 0 0.5px 0 #fff; '
+	content = label if label else '<!-- -->'
+	cell += f'line-height: {CHROMOSOME_HEIGHT - 4}px;">{content}</span>'
+	if edge == 'junction' or mark_junction:
+		# Nonempty spans retain closing tags when exported markup is serialized as XML.
+		cell += '<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; '
+		cell += 'right: -3px; width: 6px; background-color: #fff; z-index: 1; pointer-events: none; '
+		cell += 'clip-path: polygon(50% 0, 100% 16.667%, 50% 33.333%, 100% 50%, '
+		cell += '50% 66.667%, 100% 83.333%, 50% 100%, 0 100%, 50% 83.333%, '
+		cell += '0 66.667%, 50% 50%, 0 33.333%, 50% 16.667%, 0 0);"><!-- --></span>'
+	cell += '</td>'
+	return cell
+
+
+def draw_centromere(left_color: str, right_color: str, width: int, label: int | str = '') -> str:
+	"""Render a full-height collar over joined arm colors, with an optional number."""
+	fill_color = CENTROMERE_FILLS.get(left_color, '#e6eaf0')
+	# Continue the chromosome behind the rounded collar so its corners reveal no white gaps.
+	cell = '<td style="border: 0; border-top: 2px solid black; border-bottom: 2px solid black; padding: 0; '
+	cell += f'background-color: {left_color}; background-image: {CHROMOSOME_SHEEN}, '
+	cell += f'linear-gradient(to right, {left_color} 50%, {right_color} 50%);">'
+	cell += f'<span style="min-width: {width}px; background-color: {fill_color}; {CENTROMERE_STYLE}">'
+	cell += f'{label if label != "" else "<!-- -->"}</span></td>'
+	return cell
+
+
+def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], description: str = '') -> str:
+	"""Assemble ordered chromosome cells using their arm and centromere widths."""
+	accessible_name = f' role="img" aria-label="{html.escape(description)}"' if description else ''
+	table = f'<table{accessible_name} style="{CHROMOSOME_TABLE_STYLE}">'
+	for width in widths:
+		table += f'<colgroup width="{width}"></colgroup>'
+	return table + '<tr>' + ''.join(cells) + '</tr></table>'
+
+
+def merge_tables(table_list: list[str]) -> str:
+	table = '<table style="border-collapse: collapse; border: 0px solid white;">'
+	for chromo_table in table_list:
+		table += f'<tr><td align="left">{chromo_table}</td></tr>'
+	return table + '</table>'
+
+
+def format_gamete_choice(label: str, chromosomes: list[str]) -> str:
+	"""Group chromosomes inside one rounded frame, with a label when supplied."""
+	table = '<table style="border-collapse: separate; border-spacing: 0; border: 1px solid #adb5bd; '
+	table += 'border-radius: 8px; color: #000; background-color: #fff;">'
+	for content in ([label, *chromosomes] if label else chromosomes):
+		table += f'<tr><td style="border: 0; padding: 4px 8px;">{content}</td></tr>'
+	return table + '</table>'
+
+
+def _sequence_label(sequence: str, gene_width: int = 18) -> str:
+	label = '<span style="font-family: monospace; font-size: 15px; white-space: nowrap;">'
+	for gene in sequence:
+		label += f'<span style="display: inline-block; width: {gene_width}px;">{html.escape(gene)} </span>'
+	return label + '</span>'
+
+
+def _diagram_text(text: str) -> str:
+	"""Keep feature names available to readers and image alt extraction without painting them."""
+	markup = '<span style="position: absolute; width: 1px; height: 1px; padding: 0; '
+	markup += 'overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;">'
+	return markup + html.escape(text) + '</span>'
+
+
+def draw_labeled_chromosome(p_sequence: str, p_color: str,
+		q_genes: tuple[tuple[str, str], ...], junctions: tuple[int, ...] = ()) -> str:
+	"""Draw a blank centromere and joins at the given q-arm boundaries."""
+	gene_width = 12
+	segments: list[tuple[str, str]] = []
+	for index, (gene, color) in enumerate(q_genes):
+		if segments and segments[-1][1] == color and index not in junctions:
+			segments[-1] = (segments[-1][0] + gene, color)
+		else:
+			segments.append((gene, color))
+	widths = [8, len(p_sequence) * gene_width + 8, DEFAULT_CENTROMERE_WIDTH]
+	description = [*p_sequence, 'centromere']
+	cells = [draw_arm('#888', 'left', textured=False),
+		draw_arm(p_color, 'middle', _sequence_label(p_sequence, gene_width)),
+		draw_centromere(p_color, segments[0][1], DEFAULT_CENTROMERE_WIDTH, _diagram_text(' centromere '))]
+	for index, (sequence, color) in enumerate(segments):
+		widths.append(len(sequence) * gene_width + 8)
+		description.extend(sequence)
+		label = _sequence_label(sequence, gene_width)
+		mark_junction = index < len(segments) - 1
+		if mark_junction:
+			label += _diagram_text(' break ')
+			description.append('break')
+		cells.append(draw_arm(color, 'middle', label, mark_junction=mark_junction))
+	widths.append(8)
+	cells.append(draw_arm('#888', 'right', textured=False))
+	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
+
+
+def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
+		breakpoints: tuple[int, ...] = ()) -> str:
+	"""Draw loci with source color and direction. A blank marker is a centromere."""
+	widths = [8]
+	cells = [draw_arm('#888', 'left', textured=False)]
+	description: list[str] = []
+	for index, (marker, color, direction) in enumerate(markers, start=1):
+		if marker:
+			label = _sequence_label(marker)
+			widths.append(24)
+			if index in breakpoints:
+				label += _diagram_text(' breakpoint ')
+			cells.append(draw_arm(color, 'middle', label, mark_junction=index in breakpoints,
+				chevron_direction=direction))
+			description.append(marker)
+		else:
+			widths.append(DEFAULT_CENTROMERE_WIDTH)
+			cells.append(draw_centromere(color, color, DEFAULT_CENTROMERE_WIDTH,
+				_diagram_text(' centromere ')))
+			description.append('centromere')
+		if index in breakpoints:
+			description.append('breakpoint')
+	widths.append(8)
+	cells.append(draw_arm('#888', 'right', textured=False))
+	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
+
+
+def draw_sequence_chromosome(left_sequence: str, right_sequence: str, left_color: str,
+		right_color: str, *, source: bool = False, telomeres: tuple[str, str] = ('left', 'right')) -> str:
+	"""Draw gene sequences and gray telomeres, with an optional break arrow."""
+	widths: list[int] = []
+	cells: list[str] = []
+	break_offset = 0
+	for index, (sequence, color, telomere) in enumerate(zip(
+		(left_sequence, right_sequence), (left_color, right_color), telomeres)):
+		label = _sequence_label(sequence)
+		outer_edge = 'left' if index == 0 else 'right'
+		cap_is_outer = telomere == outer_edge
+		arm_edge = 'middle' if cap_is_outer else outer_edge
+		cap_edge = outer_edge if cap_is_outer else 'middle'
+		arm = draw_arm(color, arm_edge, label, mark_junction=index == 0 and telomere == 'left')
+		cap = draw_arm('#888', cap_edge, textured=False, mark_junction=index == 0 and telomere == 'right')
+		arm_width = len(sequence) * 18 + 2 + (0 if cap_is_outer else 2)
+		cap_width = 6 + (2 if cap_is_outer else 0)
+		if telomere == 'left':
+			widths.extend((cap_width, arm_width))
+			cells.extend((cap, arm))
+		else:
+			widths.extend((arm_width, cap_width))
+			cells.extend((arm, cap))
+		if index == 0:
+			break_offset = arm_width + cap_width
+	table = chromosome_table(tuple(widths), tuple(cells))
+	if source:
+		arrow = '<span aria-hidden="true" style="position: absolute; top: 0; '
+		arrow += f'left: {break_offset}px; transform: translateX(-50%); '
+		arrow += 'font-size: 18px; line-height: 18px; color: #555;">&darr;</span>'
+		wrapper = '<div style="display: inline-block; position: relative; padding-top: 18px; '
+		wrapper += 'color: #000; background-color: #fff;">'
+		table = wrapper + arrow + table + '</div>'
+	return table

@@ -49,7 +49,7 @@ Ordered by failure mode, worst first, to match the companion email.
 
 | # | Generator | Script | Type | Failure class |
 | --- | --- | --- | --- | --- |
-| 1 | deletion_mutant_random | problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py | MC | color = data (deletion map) |
+| 1 | deletion_mutant_random | problems/inheritance-problems/chromosome_visuals/deletion_mutant_random.py | MC | color = data (deletion map) |
 | 2 | hla_genotype (3 markers) | problems/dna_profiling-problems/hla_genotype.py | MC | color = data (inline text color = parental chromosome) |
 | 3 | pipet_size_mc | problems/laboratory-problems/pipet_size_mc.py | MC | color = data (red digits encode place value) + small stacked layout |
 | 4 | metabolic_pathway_inhibitor | problems/biochemistry-problems/enzymes/metabolic_pathway_inhibitor.py | MC | color = identity (figure to text) |
@@ -84,7 +84,7 @@ Item numbers below refer to the selected set (12) above.
 | metabolic_pathway_allosteric | problems/biochemistry-problems/enzymes/metabolic_pathway_allosteric.py | MC | color = identity | Alternate to item 4 |
 | feedback_splitting_pathway / feedback_merging_pathway | problems/biochemistry-problems/enzymes/feedback_splitting_pathway.py | MC | color = identity | Branched-pathway alternates to item 4 |
 | beadle_tatum-metabolic_pathway | problems/molecular_biology-problems/beadle_tatum-metabolic_pathway.py | MC | color = identity | Alternate to item 4 |
-| robertsonian | problems/inheritance-problems/translocation/robertsonian.py | MC | color = identity + width (chromosome bars) | Long; classes already covered by items 4 and 6/7 |
+| robertsonian_gametes | problems/inheritance-problems/chromosome_visuals/robertsonian_gametes.py | MC | color = identity + width (chromosome bars) | Long; classes already covered by items 4 and 6/7 |
 | gene_tree_choice_plus (same phylogenetic trees) | problems/inheritance-problems/phylogenetic_trees/gene_tree_choice_plus.py | MC | color = identity + table tree | Easy to read but long |
 | michaelis_menten_table-inhibition | problems/biochemistry-problems/enzymes/michaelis_menten_table-inhibition.py | MC | color convenience (zebra) | The -Km variant was chosen for the zebra class |
 

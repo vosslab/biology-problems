@@ -116,18 +116,18 @@ The filenames encode pedigree to pattern, pattern to pedigree, and matching in b
 Prebuilt-bank generation and source-selection flags are retired.
 See [PEDIGREE_PIPELINE.md](../problems/inheritance-problems/pedigrees/PEDIGREE_PIPELINE.md).
 
-## Deletion mapping evidence
+## Deletion gene mapping
 
-[deletion_mutant_random.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py)
-and [deletion_mutant_words.py](../problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py)
-show the numbered deletion chromosomes alongside a complementation table. Students use the two
+[deletion_gene_mapping.py](../problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py)
+shows the numbered deletion chromosomes alongside a complementation table. Students use the two
 panels to read the gene order from left to right. The table wraps below the map when space is limited.
+It uses random gene letters by default. Use `-W` or `--words` for dictionary-word gene orders.
 Easy uses four genes. All difficulty levels omit the first-letter hint.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_random.py -g 6 --mc -d 5 -B -I --selftest
-python3 problems/inheritance-problems/deletion_mutants/deletion_mutant_words.py --medium --fib -d 5 --selftest
+python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py -g 6 --mc -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py --words --medium --fib -d 5 --selftest
 ```
 
 Gene columns are alphabetical. `+` means complementation and a wild-type phenotype;
@@ -140,18 +140,18 @@ separate image, preserving the wrapping layout and independent scaling on narrow
 Complementation banks include `complementation` in their filenames.
 
 For the older uncovered-gene lists, run
-[legacy_deletion_random.py](../problems/inheritance-problems/deletion_mutants/legacy_deletion_random.py)
-or [legacy_deletion_words.py](../problems/inheritance-problems/deletion_mutants/legacy_deletion_words.py).
+[legacy_deletion_random.py](../problems/inheritance-problems/chromosome_visuals/legacy_scripts/legacy_deletion_random.py)
+or [legacy_deletion_words.py](../problems/inheritance-problems/chromosome_visuals/legacy_scripts/legacy_deletion_words.py).
 Both keep the original first-letter hint on Easy. Use `-F` to enable it or `-N` to omit it.
-The word generator's `--medium` samples five or six genes independently for each question in
-one bank, using the `05-06_genes` filename suffix. Its existing `--num-genes` option fixes the
-count when supplied. Both sizes keep the existing unique-letter/anagram filter.
-Existing `-F` / `-N` first-gene hints and word/random-sequence hints still apply. Uncovered
-gene lists are omitted from complementation questions so students must interpret the results.
+With `--words --medium`, each question in the bank samples five or six genes. The bank filename
+includes `05-06_genes`. Use `--num-genes` for a fixed count. Word choices use distinct letters
+and anagram distractors.
+Complementation questions describe whether the answer is a word or a random sequence.
+Students interpret the chromosome map and test results to determine the order.
 
 ## Visual letter translocation
 
-[letter_translocation_problem_visual.py](../problems/inheritance-problems/translocation/letter_translocation_problem_visual.py)
+[letter_translocation_visual.py](../problems/inheritance-problems/chromosome_visuals/letter_translocation_visual.py)
 is a parallel version of the original colored-letter translocation question. It places gene
 sequences inside shaded chromosome rods and asks which of five products cannot result from
 the marked breaks. Original chromosomes have solid gray telomere caps and break arrows.
@@ -164,18 +164,19 @@ gene letters, with rounded outer ends like the deletion-map chromosomes.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/translocation/letter_translocation_problem_visual.py -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/letter_translocation_visual.py -d 5 -B -I --selftest
 ```
 
-The original generator and its output bank remain available. The visual bank uses its own
-`letter_translocation_problem_visual` filename. Both share the fragment model and size controls:
+Run [letter_translocation_color.py](../problems/inheritance-problems/chromosome_visuals/letter_translocation_color.py)
+for the colored-letter bank. Both generators share fragment construction, choice construction, and
+size controls:
 `-n/--min-chromosome-size` (default 7) and `-f/--min-fragment-size` (default 3).
-The visual generator requires at least three genes per fragment, as required by that model.
+Both require at least three genes per fragment.
 All choices contain fragments from both originals, so color alone does not identify the answer.
 
 ## Inversion meiosis
 
-[inversion_meiosis.py](../problems/inheritance-problems/translocation/inversion_meiosis.py)
+[inversion_meiosis.py](../problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py)
 shows the two homologs and specifies one crossover within the inverted interval. Students
 select the chromosomes that can reach gametes intact or the two direct crossover products.
 The default bank covers both inversion types and both prompts. `--para-only` and `--peri-only`
@@ -184,8 +185,8 @@ Use `-d` to generate a larger bank with randomized loci, centromeres, and crosso
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/translocation/inversion_meiosis.py -d 300
-python3 problems/inheritance-problems/translocation/inversion_meiosis.py --peri-only -B -I
+python3 problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py -d 300
+python3 problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py --peri-only -B -I
 ```
 
 The generator writes a self-contained `bbq-*.txt` bank with HTML chromosome tables to the
@@ -207,7 +208,7 @@ covers the conventional notation used in these exercises.
 
 ## Visual chromosome alterations
 
-[chromosome_alterations_visual.py](../problems/inheritance-problems/translocation/chromosome_alterations_visual.py)
+[chromosome_alterations_visual.py](../problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py)
 uses one Python sequence model to connect deletion, duplication, inversion, and translocation
 with chromosome diagrams. The name colors identify the alteration, and the fills identify source
 material. See [REPO_COLOR_PALETTE.md](REPO_COLOR_PALETTE.md).
@@ -225,9 +226,9 @@ these questions do not require cytoband coordinates.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/translocation/chromosome_alterations_visual.py --matching -d 5 -B -I --selftest
-python3 problems/inheritance-problems/translocation/chromosome_alterations_visual.py --mc -d 5 -B -I --selftest
-python3 problems/inheritance-problems/translocation/chromosome_alterations_visual.py --mc --flip -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py --matching -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py --mc -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/chromosome_alterations_visual.py --mc --flip -d 5 -B -I --selftest
 ```
 
 The short flags are `-M` for `--matching`, `-m` for `--mc`, `-f` for `--flip`,

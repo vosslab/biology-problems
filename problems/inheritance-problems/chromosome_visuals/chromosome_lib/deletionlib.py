@@ -1,18 +1,14 @@
+"""Build deletion-mapping scenarios and complementation questions."""
 
-# Import built-in Python modules
-# Provides functions for interacting with the operating system
-import copy
+import argparse
+import collections.abc
 import math
 import random
 import textwrap
-import argparse
+import time
 
-# Import external modules (pip-installed)
-# No external modules are used here currently
-
-# Import local modules from the project
-# Provides custom functions, such as question formatting and other utilities
 import bptools
+import chromosome_lib.visuallib as visuallib
 
 DELETION_MAP_LEGEND = (
 	'<p style="color: #000; background-color: #fff; margin: 0 0 6px;">'
@@ -27,20 +23,38 @@ COMPLEMENTATION_LEGEND = (
 
 #==========================================================
 #==========================================================
-def ensure_most_alphabetical(itemlist: list[str]) -> list[str]:
-	"""
-	Reverses the itemlist if the first element is greater than the last,
-	to ensure the list is in its "most alphabetical" form.
+def generate_random_gene_order(num_genes: int) -> list[str]:
+	"""Sample distinct loci and orient the smaller end letter to the left."""
+	letters = list('ABCDEFGHJKMPQRSTWXYZ')
+	random.shuffle(letters)
+	gene_order = letters[:num_genes]
+	random.shuffle(gene_order)
+	if gene_order[0] > gene_order[-1]:
+		gene_order.reverse()
+	return gene_order
 
-	Args:
-		itemlist (list[str]): A list of gene identifiers.
 
-	Returns:
-		list[str]: The adjusted list.
-	"""
-	if itemlist[0] > itemlist[-1]:
-		itemlist.reverse()
-	return copy.copy(itemlist)
+def generate_random_mc_distractors(gene_order: list[str], num_choices: int,
+		*, keep_first: bool = False) -> tuple[list[str], str]:
+	"""Generate neighboring swaps, preserving the first locus for legacy questions."""
+	orders = {tuple(gene_order)}
+	for attempt in range(1000):
+		if len(orders) >= num_choices:
+			break
+		order = list(random.choice(list(orders)))
+		# An adjacent swap models misreading the positions of neighboring genes.
+		index = 1 if attempt == 0 and not keep_first else random.randint(
+			2 if keep_first else 1, len(order) - 1)
+		order[index - 1], order[index] = order[index], order[index - 1]
+		orders.add(tuple(order))
+	if len(orders) < num_choices:
+		max_choices = math.factorial(len(gene_order) - int(keep_first))
+		raise ValueError(
+			f'Generated {len(orders)} of {num_choices} choices with {len(gene_order)} genes '
+			f'after 1000 attempts. Maximum possible is {max_choices}.'
+		)
+	choices = sorted({format_choice(list(order)) for order in orders})
+	return choices, format_choice(gene_order)
 
 #==========================================================
 #==========================================================
@@ -179,96 +193,6 @@ def add_new_pairs(
 
 #==========================================================
 #==========================================================
-def generate_background_for_deletions(num_genes: int) -> str:
-	"""
-	Generates a background explanation about using deletion mutants to determine the order of genes.
-
-	Args:
-		num_genes (int): The number of genes involved in the problem.
-
-	Returns:
-		str: The background explanation as an HTML string.
-	"""
-	# Convert the number of genes to cardinal text
-	cardinal_text = bptools.number_to_cardinal(num_genes)
-
-	# Start with a header
-	background_text = '<h4>Using Deletion Mutants to Determine Gene Order</h4>'
-
-	# General introduction about deletion mutants
-	background_text += (
-		f'<p>Deletion mutants are an essential tool in genetics for uncovering the order of '
-		f'{cardinal_text} ({num_genes}) genes on a chromosome. Deletions remove specific regions of '
-		f'the chromosome, allowing researchers to observe the effects of the missing genes '
-		f'on the phenotype of the organism. This approach is particularly useful for identifying the '
-		f'locations of recessive genes, which are only revealed when the corresponding wildtype copies '
-		f'are absent.</p>'
-	)
-
-	# Context-specific explanation of the test cross with deletion mutants
-	background_text += (
-		f'<p>In a test cross involving deletion mutants, one parent carries a full-length wildtype chromosome and '
-		f'a second chromosome with a deletion, while the other parent is homozygous recessive for all '
-		f'{cardinal_text} genes. Offspring inheriting the full-length wildtype chromosome display the dominant phenotype '
-		f'for all {cardinal_text} genes in the test cross. '
-		f'However, offspring inheriting the chromosome with the deletion will display some recessive traits. '
-		'These recessive traits uncover the missing genes in the deleted region. '
-		f'By analyzing which genes are uncovered in a series of different '
-		f'deletion mutants, the linear order of the genes can be determined.</p>'
-	)
-
-	background_text += (
-		'<p>In organisms such as <i>Drosophila melanogaster</i>, polytene chromosomes from the salivary '
-		'glands provide a physical map for studying deletions. Polytene chromosomes are giant chromosomes '
-		'with distinct banding patterns, allowing researchers to directly visualize which regions of the '
-		'chromosome are deleted. This visual representation complements the genetic data obtained from test '
-		'crosses.</p>'
-	)
-
-	# Conclude with the problem's goal
-	background_text += (
-		f'<p>For this problem, deletion mutants have been generated for a chromosome containing '
-		f'{cardinal_text} genes. Your goal is to analyze the phenotypic data resulting from these deletions '
-		f'and determine the correct linear order of the genes.</p>'
-	)
-
-	return background_text
-
-#===========================================================
-#===========================================================
-def get_deletion_mutant_steps() -> str:
-	"""
-	Returns the HTML formatted step-by-step instructions for solving deletion mutant problems.
-
-	Returns:
-		str: HTML formatted string with step-by-step instructions.
-	"""
-	steps = '<h6>Step-by-Step Instructions for Solving Deletion Mutant Problems</h6>'
-	steps += '<ul>'
-	steps += ' <li>Step 1: Simplify the information.</li>'
-	steps += '   <ul><li>List the genes and deletions provided in the question.</li>'
-	steps += '   <li>Organize the deletions in a clear table or list format for easier analysis.</li></ul>'
-	steps += ' <li>Step 2: Create a template for the gene order.</li>'
-	steps += '   <ul><li>Start with placeholders for each gene (e.g., _ _ _ _).</li>'
-	steps += '   <li>Insert known genes based on hints (e.g., the first or last gene).</li></ul>'
-	steps += ' <li>Step 3: Identify deletions containing the first gene.</li>'
-	steps += '   <ul><li>Analyze deletions that include the first gene to determine its neighbors.</li>'
-	steps += '   <li>Use deletions that overlap to narrow down adjacent genes.</li></ul>'
-	steps += ' <li>Step 4: Analyze deletions containing the next genes.</li>'
-	steps += '   <ul><li>Look for deletions that include specific pairs of genes.</li>'
-	steps += '   <li>Identify deletions that exclude certain genes to resolve ambiguities.</li></ul>'
-	steps += ' <li>Step 5: Verify the answer using all of the listed deletions.</li>'
-	steps += ('   <ul><li>Deletion questions can be hard to solve, but once you have an answer, '
-		'it is easy to check if it is correct!</li>')
-	steps += ('   <li>Go through each deletion and confirm that the proposed gene order matches '
-		'the genes included in that deletion.</li>')
-	steps += '   <li>If any deletion is inconsistent with the proposed order, your answer is wrong.</li></ul>'
-	steps += '</ul>'
-
-	return steps
-
-#==========================================================
-#==========================================================
 def color_deletion_name(deletion_text: str, deletion_key_str: str, deletion_colors: dict) -> str:
 	"""
 	Applies a unique color to a deletion's text based on its key.
@@ -295,22 +219,6 @@ def make_html_table(gene_order: list[str], deletions_list: list[list[str]],
 	retained_style = (
 		f'box-sizing: border-box; height: {ROW_H}px; background-color: #b8c0c8; '
 		'border-top: 2px solid #161b20; border-bottom: 2px solid #161b20; '
-		'background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), '
-		'rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.16)), '
-		'linear-gradient(95deg, transparent 0 5px, '
-		'rgba(0, 0, 0, 0.09) 5px 7px, rgba(255, 255, 255, 0.08) 7px 8px, '
-		'transparent 8px 18px, '
-		'rgba(0, 0, 0, 0.09) 18px 21px, rgba(255, 255, 255, 0.08) 21px 22px, '
-		'transparent 22px 29px, '
-		'rgba(0, 0, 0, 0.09) 29px 30px, rgba(255, 255, 255, 0.08) 30px 31px, '
-		'transparent 31px 46px, '
-		'rgba(0, 0, 0, 0.09) 46px 48px, rgba(255, 255, 255, 0.08) 48px 49px, '
-		'transparent 49px 59px, '
-		'rgba(0, 0, 0, 0.09) 59px 62px, rgba(255, 255, 255, 0.08) 62px 63px, '
-		'transparent 63px); background-size: 100% 100%, 79px 100%; '
-		'background-origin: border-box; '
-		'box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), '
-		'inset 0 -3px 0 rgba(0, 0, 0, 0.18); '
 	)
 	deleted_style = 'box-sizing: border-box; height: 11px; '
 
@@ -346,7 +254,8 @@ def make_html_table(gene_order: list[str], deletions_list: list[list[str]],
 			else:
 				# Anchor texture to the gene column so retained material matches across rows.
 				offset = 0 if column == 0 else FLANK_W + (column - 1) * CELL_W
-				style = retained_style + f'background-position: 0 0, -{offset}px 0; '
+				style = retained_style + visuallib.chromatin_texture_style(
+					background_position=f'0 0, -{offset}px 0')
 				if column == 0 or columns[column - 1] in deletion:
 					style += 'border-left: 2px solid #161b20; '
 				if column == len(columns) - 1 or columns[column + 1] in deletion:
@@ -403,11 +312,9 @@ def make_complementation_table(gene_order: list[str], deletions_list: list[list[
 
 #==========================================================
 #==========================================================
-def make_deletion_evidence(gene_order: list[str], deletions_list: list[list[str]],
-		deletion_colors: dict[str, str], evidence_format: str = 'complementation') -> str:
-	"""Return the two evidence panels. The legacy list is rendered in the question text."""
-	if evidence_format == 'gene-list':
-		return ''
+def _make_complementation_panels(gene_order: list[str], deletions_list: list[list[str]],
+		deletion_colors: dict[str, str]) -> str:
+	"""Show the deletion map beside the complementation table."""
 	map_panel = '<p style="font-size: 15px; font-weight: bold; margin: 0 0 6px;">Deletion map</p>'
 	map_panel += make_html_table(gene_order, deletions_list, deletion_colors, include_legend=False)
 	panels = [map_panel, make_complementation_table(
@@ -451,16 +358,6 @@ def list2text(mylist: list[str]) -> str:
 	# For a single element, return the element itself
 	else:
 		return mylist[0]
-#====================
-# Assertions to verify correctness
-assert list2text(list('abcd')) == "a, b, c, and d", \
-	"Failed test case with more than 2 elements (Oxford comma required)"
-assert list2text(['x', 'y']) == "x and y", \
-	"Failed test case with exactly 2 elements"
-assert list2text(['z']) == "z", \
-	"Failed test case with a single element"
-assert list2text([]) == "", \
-	"Failed test case with an empty list"
 
 
 #==========================================================
@@ -486,102 +383,54 @@ def format_choice(gene_list: list[str]) -> str:
 
 #==========================================================
 #==========================================================
+def describe_deletions(gene_order: list[str], num_genes_word: str, num_deletions: int) -> str:
+	"""Describe the chromosome and the number of deletions before presenting the results."""
+	gene_names = list2text(sorted(gene_order))
+	deletion_count = f"{bptools.number_to_cardinal(num_deletions)} ({num_deletions})"
+	text = (
+		f"<p>There are {num_genes_word} genes, {gene_names}, closely linked in a single chromosome. "
+		"However, their order is unknown. "
+		f"In the region, {deletion_count} deletions have been identified. "
+	)
+	return text
+
+
+#==========================================================
+def describe_answer_kind(num_genes_word: str, *, english_word: bool) -> str:
+	"""Tell students whether their gene order spells a word."""
+	if english_word:
+		return (
+			"<p><strong>Hint</strong>: The correct answer is an "
+			f"<em>English dictionary word</em> of length {num_genes_word}.</p> "
+		)
+	return (
+		"<p><strong>Hint</strong>: The correct answer is a "
+		f"<em>random sequence of {num_genes_word} letters</em>.</p> "
+	)
+
+
+#==========================================================
 def write_question_text(gene_order: list[str], deletions_list: list[list[str]],
-		deletion_colors: dict[str, str], english_word: bool, first_letter: bool = False,
-		evidence_format: str = 'gene-list', question_type: str = 'fib') -> str:
-	"""
-	Writes the question about gene order based on the original list and deletions.
-	"""
-	### write question
-	#Genes a, b, c, d, e, and f are closely linked in a chromosome, but their order is unknown.
-	#Four deletions in the region are found to uncover recessive alleles of the genes as follows:
-	#Deletion 1 uncovers a, d, and f; Deletion?2 uncovers d, e, and f; Deletion?3 uncovers c, d, and e;
-	#Deletion 4 uncovers b and c. Which one of the following is the correct order for the genes?
-
-	# Create a sorted copy of the original gene list
-	sorted_gene_order = sorted(copy.copy(gene_order))
-	sorted_gene_order_str = list2text(sorted_gene_order)
-
-	# Number of genes and deletions (in words and digits)
-	num_genes_int = len(gene_order)
-	num_genes_word = f"{bptools.number_to_cardinal(num_genes_int)} ({num_genes_int})"
-	num_deletions_int = len(deletions_list)
-	num_deletions_word = f"{bptools.number_to_cardinal(num_deletions_int)} ({num_deletions_int})"
-
-	# Start building the question text
-	question = ""
-
-	# Main description
+		deletion_colors: dict[str, str], *, english_word: bool, question_type: str) -> str:
+	"""Ask for the left-to-right gene order using the chromosome map and complementation table."""
+	num_genes = len(gene_order)
+	num_genes_word = f"{bptools.number_to_cardinal(num_genes)} ({num_genes})"
+	question = _make_complementation_panels(gene_order, deletions_list, deletion_colors)
+	question += describe_deletions(gene_order, num_genes_word, len(deletions_list))
 	question += (
-		f"<p>There are {num_genes_word} genes, "
-		f"{sorted_gene_order_str}, closely linked in a single chromosome. However, "
-		"their order is unknown. "
+		"Each column of the complementation table tests a recessive mutation "
+		"in one gene against each deletion on the homologous chromosome.</p>"
 	)
-	question += (
-		f"In the region, {num_deletions_word} deletions have been identified. "
-	)
-
-	if evidence_format == 'complementation':
-		question += (
-			"Each column of the complementation table tests a recessive mutation "
-			"in one gene against each deletion on the homologous chromosome.</p>"
-		)
-	else:
-		question += "These deletions uncover recessive alleles of the genes as follows:</p><ul>"
-		for i, deletion in enumerate(deletions_list):
-			deletion_key_str = ''.join(sorted(deletion))
-			deletions_word_str = list2text(deletion)
-			colored_deletion = color_deletion_name(
-				f"Deletion #{i+1}: <strong>{deletions_word_str}</strong>",
-				deletion_key_str,
-				deletion_colors
-			)
-			question += f"<li>{colored_deletion}</li>"
-		question += "</ul><br/>"
-
-	# Add the standard requirement
-	if question_type == 'fib' and evidence_format == 'gene-list':
-		question += (
-			f"<p><strong>Requirement</strong>: Enter your answer in the blank using only "
-			f"{num_genes_word} letters, or one comma every three (3) letters. Do not include "
-			"extra commas or spaces in your answer.</p>"
-		)
-	elif question_type == 'fib':
+	if question_type == 'fib':
 		question += (
 			f"<p><strong>Requirement</strong>: Enter all {num_genes_word} gene letters "
 			"in order without spaces or commas. "
 			"For example, enter ABCD for the order A-B-C-D.</p>"
 		)
-
-	# Add the first-letter hint if enabled
-	if evidence_format == 'gene-list' and first_letter:
-		question += (
-			f"<p><strong>Hint</strong>: The first gene at the start of the chromosome is "
-			f"<strong>Gene {gene_order[0].upper()}</strong>.</p>"
-		)
-
-	# Add the word-type hint
-	if english_word:
-		question += (
-			"<p><strong>Hint</strong>: The correct answer is an "
-			f"<em>English dictionary word</em> of length {num_genes_word}.</p> "
-		)
-	else:
-		question += (
-			"<p><strong>Hint</strong>: The correct answer is a "
-			f"<em>random sequence of {num_genes_word} letters</em>.</p> "
-		)
-
-	# Add the final question prompt
-	if evidence_format == 'complementation':
-		question += "<p>What is the order of the genes from left to right on the deletion map?</p>"
-	else:
-		question += f"<p>What is the correct order of the {num_genes_word} genes?</p>"
-
-	# Check for invalid newlines in the question
+	question += describe_answer_kind(num_genes_word, english_word=english_word)
+	question += "<p>What is the order of the genes from left to right on the deletion map?</p>"
 	if '\n' in question:
 		raise ValueError("New lines are not allowed")
-
 	return question
 
 
@@ -602,138 +451,76 @@ def insertCommas(my_str: str, separate: int = 3) -> str:
 	chunks = textwrap.wrap(my_str, separate)
 	# Join the chunks with commas
 	return ','.join(chunks)
-assert insertCommas('ABCDEF', 2) == "AB,CD,EF"
-assert insertCommas('ABCDE', 3) == "ABC,DE"
-
 
 
 #==========================================================
 #==========================================================
-def generate_fib_answer_variations(gene_order: list[str],
-		evidence_format: str = 'gene-list') -> list[str]:
-	"""
-	Generates various answer formats based on the original list of genes.
-
-	Args:
-		gene_order (list[str]): The original list of genes.
-		evidence_format (str): Whether the diagram fixes the reading direction.
-
-	Returns:
-		list[str]: A sorted list of unique answer variations.
-	"""
-	# Generate the base answer by joining the original list of genes
-	base_answer = ''.join(gene_order)
-	if evidence_format == 'complementation':
-		return [base_answer]
-
-	# Generate various base versions
-	base_versions = [
-		base_answer,                        # Original gene order
-		','.join(gene_order),               # Comma-separated
-		insertCommas(base_answer, 3),       # Chunks of 3
-		insertCommas(base_answer[::-1], 3)  # Chunks of 3 in reverse order
-	]
-
-	# Add the reversed versions of each base version
-	all_variations = base_versions[:]
-	for version in base_versions:
-		all_variations.append(version[::-1])
-
-	# Deduplicate and sort the results
-	return sorted(set(all_variations))
+def shuffle_and_color_deletions(deletions: list[list[str]]) -> dict[str, str]:
+	"""Randomize the order and assign one color to each deletion."""
+	random.shuffle(deletions)
+	color_wheel = None
+	while color_wheel is None:
+		try:
+			color_wheel = bptools.default_color_wheel(len(deletions))
+		except ValueError:
+			print("COLOR WHEEL FAIL")
+			time.sleep(0.5)
+	return {''.join(deletion): color_wheel[index] for index, deletion in enumerate(deletions)}
 
 
-#=====================
-def add_evidence_args(parser: argparse.ArgumentParser, evidence_format: str) -> None:
-	parser.add_argument('-e', '--evidence-format', choices=(evidence_format,),
-		default=evidence_format, help=f'use {evidence_format} evidence')
-	if evidence_format == 'gene-list':
-		parser.add_argument('-F', '--first-letter', dest='first_letter', action='store_true',
-			help='give a hint about the first letter in the gene sequence')
-	parser.add_argument('-N', '--no-first-letter', dest='first_letter', action='store_false',
-		help='omit the first-letter hint')
-	parser.set_defaults(first_letter=None)
+#==========================================================
+def format_complementation_question(number: int, args: argparse.Namespace, gene_order: list[str],
+		deletions: list[list[str]],
+		generate_mc_distractors: collections.abc.Callable[[list[str], int], tuple[list[str], str]],
+		*, english_word: bool) -> object:
+	"""Grade the gene order in the displayed direction."""
+	colors = shuffle_and_color_deletions(deletions)
+	question = write_question_text(gene_order, deletions, colors,
+		english_word=english_word, question_type=args.question_type)
+	if args.question_type == 'fib':
+		return bptools.formatBB_FIB_Question(number, question, [''.join(gene_order)])
+	choices, answer = generate_mc_distractors(gene_order, args.num_choices)
+	return bptools.formatBB_MC_Question(number, question, choices, answer)
 
 
-#=====================
-def parse_arguments():
-	"""
-	Parses command-line arguments for the script.
-
-	Defines and handles all arguments for the script, including:
-	- `duplicates`: The number of questions to generate.
-	- `num_choices`: The number of answer choices for each question.
-	- `question_type`: Type of question (numeric or multiple choice).
-
-	Returns:
-		argparse.Namespace: Parsed arguments with attributes `duplicates`,
-		`num_choices`, and `question_type`.
-	"""
-	# Initialize argument parser for command-line options
-	parser = argparse.ArgumentParser(description="Generate questions.")
-
-	# Add an argument to specify the number of duplicate questions to generate
-	parser.add_argument(
-		'-d', '--duplicates', metavar='#', type=int, dest='duplicates',
-		help='Number of duplicate runs to do or number of questions to create',
-		default=1
-	)
-
-	parser.add_argument(
-		'-x', '--max-questions', type=int, dest='max_questions',
-		default=99, help='Max number of questions'
-	)
+#==========================================================
+def make_parser(description: str) -> argparse.ArgumentParser:
+	parser = bptools.make_arg_parser(description=description)
+	bptools.add_choice_args(parser, default=None)
+	bptools.add_difficulty_args(parser)
+	parser.add_argument('-g', '--num-genes', metavar='#', type=int, dest='num_genes',
+		help='fix the number of genes on the chromosome', default=None)
+	bptools.add_question_format_args(parser, types_list=['fib', 'mc'], required=False, default='mc')
+	return parser
 
 
-	# Add an argument to specify the number of answer choices for each question
-	parser.add_argument(
-		'-c', '--num_choices', type=int, default=5, dest='num_choices',
-		help="Number of choices to create."
-	)
+#==========================================================
+def apply_difficulty_defaults(args: argparse.Namespace, *, words: bool) -> argparse.Namespace:
+	"""Apply difficulty defaults and validate the gene and choice counts."""
+	default_gene_counts = {'easy': 4, 'medium': None if words else 5, 'rigorous': 6}
+	if args.num_genes is None:
+		args.num_genes = default_gene_counts[args.difficulty]
+	if args.num_choices is None:
+		args.num_choices = 6 if args.difficulty == 'rigorous' else 5
 
-	# Argument to specify the number of genes to delete on the chromosome
-	parser.add_argument(
-		'-g', '--num-genes', metavar='#', type=int, dest='num_genes',
-		help='number of deleted genes on the chromosome', default=5)
-
-	# Argument to control whether to give a hint about the first letter in the gene sequence
-	parser.add_argument(
-		'-F', '--first-letter', dest='first_letter', action='store_true',
-		help='give a hint about the first letter in the gene sequence')
-	parser.add_argument(
-		'-N', '--no-first-letter', dest='first_letter', action='store_false',
-		help='do not give a hint about the first letter in the gene sequence')
-	parser.set_defaults(first_letter=False)
-
-	# Create a mutually exclusive group for question type and make it required
-	# The group ensures only one of these options can be chosen at a time
-	question_group = parser.add_mutually_exclusive_group(required=True)
-	question_group.add_argument(
-		'-t', '--type', dest='question_type', type=str, choices=('fib', 'mc'),
-		help='Set the question type: fib (numeric) or mc (multiple choice)'
-	)
-	# Add a shortcut option to set the question format to multiple choice
-	question_group.add_argument(
-		'-m', '--mc', dest='question_type', action='store_const', const='mc',
-		help='Set question format to multiple choice'
-	)
-	question_group.add_argument(
-		'-f', '--fib', dest='question_type', action='store_const', const='fib',
-		help='Set question type to fill-in-the-blank (fib)'
-	)
-
-	args = parser.parse_args()
-
-	# Validate the number of genes, ensuring it's within the acceptable range
-	if args.num_genes < 4:
+	min_num_genes = 5 if args.num_genes is None else args.num_genes
+	if min_num_genes < 4:
 		raise ValueError("Sorry, you must have at least 4 genes for this program")
-	if args.num_genes > 20:
+	if min_num_genes > 20:
 		raise ValueError("Sorry, you can have at most 20 genes for this program")
-
-	max_choices = math.factorial(args.num_genes - 1)  # Fixing the first gene, permute the rest
+	max_choices = math.factorial(min_num_genes - 1)
 	if args.num_choices > max_choices:
 		raise ValueError(
-			f"Cannot generate {args.num_choices} choices with {args.num_genes} genes. Maximum possible is {max_choices}."
+			f"Cannot generate {args.num_choices} choices with {min_num_genes} genes. "
+			f"Maximum possible is {max_choices}."
 		)
-
 	return args
+
+
+#==========================================================
+def pick_gene_count(num_genes: int | None) -> int:
+	return random.choice((5, 6)) if num_genes is None else num_genes
+
+
+def gene_count_label(num_genes: int | None) -> str:
+	return '05-06_genes' if num_genes is None else f'{num_genes:02d}_genes'

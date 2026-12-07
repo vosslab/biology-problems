@@ -1,11 +1,14 @@
+import importlib
+
 import lxml.html
 
 import lib_test_utils
 
 
 def test_translocation_diagrams_preserve_arm_order_and_proportions() -> None:
-	lib = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/chromosome_visuals/chromosome_lib/translocationlib.py')
+	visuals_dir = lib_test_utils.repo_abs_path('problems/inheritance-problems/chromosome_visuals')
+	with lib_test_utils.temp_sys_path(visuals_dir):
+		lib = importlib.import_module('chromosome_lib.translocationlib')
 	cases = (
 		(lib.draw_robertsonian_chromosome(
 			14, 21, 'coral', 'deepskyblue', scale=3, centromere_width=24),

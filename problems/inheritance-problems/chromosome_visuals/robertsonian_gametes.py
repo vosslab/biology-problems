@@ -3,9 +3,8 @@
 import random
 
 import bptools
-import translocationlib
-
-debug = False
+import chromosome_lib.translocationlib as translocationlib
+import chromosome_lib.visuallib as visuallib
 
 def questionText(chromosome1, chromosome2):
 	question = ''
@@ -17,7 +16,6 @@ def questionText(chromosome1, chromosome2):
 
 def blackboardFormat(N: int, chromosome1: int, chromosome2: int) -> object:
 	question_string = questionText(chromosome1, chromosome2)
-	table1 = ''
 	#A. rob(14; 21)
 	#B. rob(14; 21), +14
 	#C. rob(14; 21), +21
@@ -34,29 +32,28 @@ def blackboardFormat(N: int, chromosome1: int, chromosome2: int) -> object:
 	table1  = translocationlib.draw_robertsonian_single_chromosome(chromosome1, color1)
 	table2  = translocationlib.draw_robertsonian_single_chromosome(chromosome2, color2)
 	table12 = translocationlib.draw_robertsonian_chromosome(chromosome1, chromosome2, color1, color2)
-	#print(table1+table2+table12)
-	table_merge = translocationlib.merge_tables([table1, table2, table12])
+	table_merge = visuallib.merge_tables([table1, table2, table12])
 	question_string += table_merge
 	question_string += '<p>all of three of the chromosomes in a somatic cell are shown above.</p><p></p>'
 
 	choices = []
 
-	answer = translocationlib.format_gamete_choice(
+	answer = visuallib.format_gamete_choice(
 		f'rob({chromosome1}; {chromosome2})', [table12])
 	choices.append(answer)
 
-	wrong = translocationlib.format_gamete_choice(
+	wrong = visuallib.format_gamete_choice(
 		f'rob({chromosome1}; {chromosome2}), +{chromosome1}', [table12, table1])
 	choices.append(wrong)
 
-	wrong = translocationlib.format_gamete_choice(
+	wrong = visuallib.format_gamete_choice(
 		f'rob({chromosome1}; {chromosome2}), +{chromosome2}', [table12, table2])
 	choices.append(wrong)
 
-	wrong = translocationlib.format_gamete_choice(f'&ndash;{chromosome1}', [table2])
+	wrong = visuallib.format_gamete_choice(f'&ndash;{chromosome1}', [table2])
 	choices.append(wrong)
 
-	wrong = translocationlib.format_gamete_choice(f'&ndash;{chromosome2}', [table1])
+	wrong = visuallib.format_gamete_choice(f'&ndash;{chromosome2}', [table1])
 	choices.append(wrong)
 
 	random.shuffle(choices)
