@@ -11,7 +11,6 @@
 
 - Replace the two current deletion-mapping launchers with `deletion_gene_mapping.py`. Random
   letter sequences are the default and `-W` / `--words` selects dictionary-word gene orders.
-  Keep the existing bank filenames so published download links continue to work.
 - Remove `-e/--evidence-format`. The current deletion generators show the map and complementation
   table. The legacy launchers show uncovered-gene lists.
 - Reserve `-F` and `-N` for the uncovered-gene-list deletion launchers.
@@ -27,6 +26,8 @@
 
 ### Fixes and Maintenance
 
+- Use the BPQ filename helper with the preset name or explicit gene count for deletion mapping.
+- Test deletion choice counts in the library. Use local smoke runs to verify launcher variants.
 - Draw rounded centromere collars above and below the chromosome arms, with room for them in
   Blackboard image exports.
 - Document the chromosome question generators, shared libraries, and export commands in

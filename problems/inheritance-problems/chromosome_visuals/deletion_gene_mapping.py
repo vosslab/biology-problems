@@ -22,11 +22,12 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 		generate_choices, english_word=args.words)
 
 
-def parse_arguments() -> argparse.Namespace:
+def parse_arguments() -> tuple[argparse.Namespace, str]:
 	parser = deletionlib.make_parser(__doc__)
 	parser.add_argument('-W', '--words', action='store_true',
 		help='make gene orders spell words; Medium mixes five- and six-letter words')
 	args = parser.parse_args()
+	size_label = args.difficulty.upper() if args.num_genes is None else deletionlib.gene_count_label(args.num_genes)
 	try:
 		deletionlib.apply_difficulty_defaults(args, words=args.words)
 		if args.words:
@@ -39,19 +40,14 @@ def parse_arguments() -> argparse.Namespace:
 					for count in gene_counts}
 	except ValueError as error:
 		parser.error(str(error))
-	return args
-
-
-def make_outfile(args: argparse.Namespace) -> str:
-	# The website already publishes banks under these names.
-	bank = 'deletion_mutant_words' if args.words else 'deletion_mutant_random'
-	gene_count = deletionlib.gene_count_label(args.num_genes)
-	return f'bbq-{bank}-{gene_count}-complementation-{args.question_type.upper()}-questions.txt'
+	return args, size_label
 
 
 def main() -> None:
-	args = parse_arguments()
-	bptools.collect_and_write_questions(write_question, args, make_outfile(args))
+	args, size_label = parse_arguments()
+	word_label = 'words' if args.words else None
+	outfile = bptools.make_outfile(size_label, word_label, args.question_type.upper())
+	bptools.collect_and_write_questions(write_question, args, outfile)
 
 
 if __name__ == '__main__':

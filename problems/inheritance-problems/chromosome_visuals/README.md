@@ -51,14 +51,11 @@ inline HTML.
   The defaults are 7 genes per chromosome and 3 per fragment. A four-gene fragment minimum needs
   a chromosome minimum of 8 or 9.
 - **Deletion mapping** defaults to multiple choice, random gene letters, and Medium difficulty.
-  Use `--fib` for fill-in-the-blank and `-W` / `--words` for dictionary words. The `--easy`,
-  `--medium`, and `--rigorous` presets use 4, 5, and 6 genes respectively. Medium word questions
+  Use `--fib` for fill-in-the-blank and `-W` / `--words` for dictionary words. The `-E`, `-M`,
+  and `-R` presets use 4, 5, and 6 genes respectively. Medium word questions
   mix five- and six-letter words. Use `-g` / `--num-genes` for a fixed count. Multiple choice uses
   five choices by default and six on Rigorous. Use `-c` / `--num-choices` to request a different
   count. Word questions require enough dictionary anagrams to fill that count.
-
-The deletion launcher keeps the published `deletion_mutant_random` and `deletion_mutant_words`
-bank filenames.
 
 The reciprocal and Robertsonian gamete generators use the common settings.
 

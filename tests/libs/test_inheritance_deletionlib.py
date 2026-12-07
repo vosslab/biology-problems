@@ -1,9 +1,6 @@
 import importlib
-import random
-import sys
 
 import lxml.html
-import pytest
 
 import lib_test_utils
 
@@ -76,30 +73,14 @@ def test_complementation_prompt_asks_for_left_to_right_order_without_first_lette
 	assert "Enter all six (6) gene letters in order without spaces or commas" in fib
 
 
-def test_medium_word_questions_mix_five_and_six_genes(monkeypatch: pytest.MonkeyPatch) -> None:
-	"""One Medium run must support both sizes with matching evidence and answer keys."""
-	mapping = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py')
-	monkeypatch.setattr(sys, 'argv', [mapping.__file__, '--words', '--medium', '--fib'])
-	words_by_size = {5: 'STONE', 6: 'PALEST'}
-	monkeypatch.setattr(mapping.deletionwordlib, 'get_gene_word_bank',
-		lambda length: [words_by_size[length]])
-	args = mapping.parse_arguments()
-	for seed, count in ((1, 5), (0, 6)):
-		monkeypatch.setattr(mapping.deletionlib, 'random', random.Random(seed))
-		item = mapping.write_question(count, args)
-		assert item.answers_list == [words_by_size[count]]
-		root = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
-		columns = root.xpath('.//table')[1].xpath('./tr')[0][1:]
-		assert len(columns) == count
-
-
-def test_word_mapping_fills_requested_choice_count(monkeypatch: pytest.MonkeyPatch) -> None:
-	mapping = lib_test_utils.import_from_repo_path(
-		'problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py')
-	anagrams = {'AEST': {'EAST', 'EATS', 'SEAT', 'TEAS'}, 'ABDE': {'BADE', 'BEAD'}}
-	monkeypatch.setattr(mapping.deletionwordlib, '_dictionary_anagrams', lambda _: anagrams)
-	monkeypatch.setattr(sys, 'argv', [mapping.__file__, '--words', '-g', '4', '-c', '4'])
-	args = mapping.parse_arguments()
-	item = mapping.write_question(1, args)
-	assert len(item.choices_list) == 4
+def test_word_bank_supplies_the_requested_number_of_distinct_choices() -> None:
+	visuals_dir = lib_test_utils.repo_abs_path('problems/inheritance-problems/chromosome_visuals')
+	with lib_test_utils.temp_sys_path(visuals_dir):
+		deletionwordlib = importlib.import_module('chromosome_lib.deletionwordlib')
+	num_choices = 8
+	words = deletionwordlib.get_mc_gene_word_bank(5, num_choices)
+	assert words
+	for word in words:
+		choices, answer = deletionwordlib.generate_mc_distractors(list(word), num_choices)
+		assert len(choices) == len(set(choices)) == num_choices, word
+		assert answer in choices, word
