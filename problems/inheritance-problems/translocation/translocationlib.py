@@ -89,14 +89,23 @@ ARM_EDGE_STYLES = {
 
 #======================================
 def _draw_arm(color: str, edge: str, label: str = '', *,
-		mark_junction: bool = False, textured: bool = True) -> str:
+		mark_junction: bool = False, textured: bool = True, chevron_direction: int = 0) -> str:
 	"""Render a chromosome cell, with optional arm texture and exchange junction."""
 	cell = f'<td style="background-color: {color}; border: 2px solid black; '
 	cell += 'padding: 0; '
 	if mark_junction:
 		cell += 'position: relative; '
 	cell += ARM_EDGE_STYLES[edge]
-	if textured:
+	if chevron_direction:
+		slant = 45 * chevron_direction
+		ridge = 'transparent 0 9px, #0002 9px 11px, #fff3 11px 12px'
+		cell += f' background-image: {CHROMOSOME_SHEEN}, '
+		cell += f'repeating-linear-gradient({slant}deg, {ridge}), '
+		cell += f'repeating-linear-gradient({-slant}deg, {ridge}); '
+		cell += 'background-size: 100% 100%, 100% 50%, 100% 50%; '
+		cell += 'background-position: center, top, bottom; background-repeat: no-repeat; '
+		cell += CHROMOSOME_DEPTH_STYLE
+	elif textured:
 		cell += ' ' + CHROMOSOME_ARM_STYLE
 	cell += '" align="center">'
 	cell += '<span style="display: block; padding: 0 1px; font-size: small; '
@@ -223,6 +232,34 @@ def draw_labeled_chromosome(p_sequence: str, p_color: str,
 	cells.append(_draw_arm('#888', 'right', textured=False))
 	table = _chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
 	return table
+
+
+#======================================
+def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
+		breakpoints: tuple[int, ...] = ()) -> str:
+	"""Draw loci with their source color and direction. A blank marker is a centromere."""
+	widths = [8]
+	cells = [_draw_arm('#888', 'left', textured=False)]
+	description = []
+	for index, (marker, color, direction) in enumerate(markers, start=1):
+		if marker:
+			label = _sequence_label(marker)
+			widths.append(24)
+			if index in breakpoints:
+				label += _diagram_text(' breakpoint ')
+			cells.append(_draw_arm(color, 'middle', label, mark_junction=index in breakpoints,
+				chevron_direction=direction))
+			description.append(marker)
+		else:
+			widths.append(DEFAULT_CENTROMERE_WIDTH)
+			cells.append(_draw_centromere(color, color, DEFAULT_CENTROMERE_WIDTH,
+				_diagram_text(' centromere ')))
+			description.append('centromere')
+		if index in breakpoints:
+			description.append('breakpoint')
+	widths.append(8)
+	cells.append(_draw_arm('#888', 'right', textured=False))
+	return _chromosome_table(tuple(widths), tuple(cells), ' '.join(description))
 
 
 #======================================

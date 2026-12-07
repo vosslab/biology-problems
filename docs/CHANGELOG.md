@@ -2,6 +2,11 @@
 
 ## 2026-12-06
 
+### Additions and New Features
+
+- Generate randomized paracentric and pericentric inversion meiosis questions with HTML chromosome
+  diagrams and separate prompts for intact gametes and direct crossover products.
+
 ### Behavior or Interface Changes
 
 - Teach how cytoband digits identify a region, band, sub-band, and finer subdivision.
@@ -16,6 +21,8 @@
 
 ### Fixes and Maintenance
 
+- Show white zigzags on inverted homologs and at recombinant and deletion junctions in the choices.
+- Use standard BPQ gene labels on inversion diagrams so the pale centromere collars stand out.
 - Share cytogenetic notation rules across the five cytogenetics generators.
 - Wrap long Python lines in the hybrid cross, epistasis, and chi-square code.
 - Wrap long Python lines in the gene-mapping illustrations and gallery builder.
@@ -23,6 +30,7 @@
 - Split oversized Python string literals while preserving question text and output.
 - Wrap long Python calls, expressions, and comments.
 - Reflow long generator templates, docstrings, and reference examples.
+- Use the published horse coat figure when the generator runs from a sibling checkout.
 - Synchronized shared style guides, tests, and repository support files from the starter template.
 ## 2026-12-04
 

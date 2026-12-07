@@ -173,6 +173,24 @@ The original generator and its output bank remain available. The visual bank use
 The visual generator requires at least three genes per fragment, as required by that model.
 All choices contain fragments from both originals, so color alone does not identify the answer.
 
+## Inversion meiosis
+
+[inversion_meiosis.py](../problems/inheritance-problems/translocation/inversion_meiosis.py)
+shows the two homologs and specifies one crossover within the inverted interval. Students
+select the chromosomes that can reach gametes intact or the two direct crossover products.
+The default bank covers both inversion types and both prompts. `--para-only` and `--peri-only`
+restrict the prompts and include the other inversion's products among the eight choices.
+Use `-d` to generate a larger bank with randomized loci, centromeres, and crossover sites.
+
+```bash
+source source_me.sh
+python3 problems/inheritance-problems/translocation/inversion_meiosis.py -d 300
+python3 problems/inheritance-problems/translocation/inversion_meiosis.py --peri-only -B -I
+```
+
+The generator writes a self-contained `bbq-*.txt` bank with HTML chromosome tables to the
+working directory. For an Ultra Question Bank ZIP with PNG diagrams, use `-B -I`.
+
 ## Cytogenetic notation questions
 
 The five cytogenetic notation scripts share the local

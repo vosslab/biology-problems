@@ -122,7 +122,15 @@ def make_question_text(scenario: tuple) -> str:
 	profile = offspring_profile(known_parent, unknown_parent)
 	known_parent_labels = label_parent_genotype(known_parent)
 	image_path = Path(__file__).resolve().with_name("horse_coat_patterns.png")
-	image_src = image_path.relative_to(Path.cwd().resolve()).as_posix()
+	try:
+		image_src = image_path.relative_to(Path.cwd().resolve()).as_posix()
+	except ValueError:
+		# Website builds run from a sibling checkout. Use the same published figure.
+		image_src = (
+			"https://raw.githubusercontent.com/vosslab/biology-problems/"
+			"0fe48e5ca209ac14d6e648ccf3c41057968aee98/"
+			"problems/inheritance-problems/horse_coat_patterns.png"
+		)
 
 	question_text = (
 		"<p>A Pintaloosa is a horse from a Pinto (or Paint) x Appaloosa cross. It may show "
