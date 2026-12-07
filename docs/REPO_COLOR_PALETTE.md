@@ -15,6 +15,12 @@ type and use the chromosome fills to identify the source material.
 | Inversion | Light orange Dark |
 | Translocation | Navy Dark |
 
+## Inversion meiosis questions
+
+Choose two distinct hue families per question. Use Light fills for the homologs and the
+inverted homolog's matching Extra light fill between the inversion breakpoints. Carry each
+fill with its source material into the crossover products and answer choices.
+
 ## Three-point testcross pairs
 
 Use each pair's recombinant color for its rows, labels, map lines, results, and final percentage.

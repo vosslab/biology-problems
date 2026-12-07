@@ -73,26 +73,29 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 		textured: bool = True, chevron_direction: int = 0) -> str:
 	"""Render a chromosome cell, with optional arm texture and exchange junction."""
 	cell = f'<td style="background-color: {color}; border: 2px solid black; padding: 0; '
-	if mark_junction:
+	if mark_junction or chevron_direction:
 		cell += 'position: relative; '
 	cell += ARM_EDGE_STYLES[edge]
 	if chevron_direction:
-		slant = 45 * chevron_direction
-		ridge = 'transparent 0 9px, #0002 9px 11px, #fff3 11px 12px'
-		cell += f' background-image: {CHROMOSOME_SHEEN}, '
-		cell += f'repeating-linear-gradient({slant}deg, {ridge}), '
-		cell += f'repeating-linear-gradient({-slant}deg, {ridge}); '
-		cell += 'background-size: 100% 100%, 100% 50%, 100% 50%; '
-		cell += 'background-position: center, top, bottom; background-repeat: no-repeat; '
+		cell += f' background-image: {CHROMOSOME_SHEEN}; '
 		cell += CHROMOSOME_DEPTH_STYLE
 	elif textured:
 		cell += ' ' + CHROMOSOME_ARM_STYLE
 	cell += '" align="center">'
-	cell += '<span style="display: block; padding: 0 1px; font-size: small; '
+	label_style = 'display: block; padding: 0 1px; font-size: small; '
+	if chevron_direction:
+		label_style += 'position: relative; z-index: 1; '
+	cell += '<span style="' + label_style
 	cell += 'color: #000; font-weight: bold; '
 	cell += 'text-shadow: -0.5px 0 0 #fff, 0.5px 0 0 #fff, 0 -0.5px 0 #fff, 0 0.5px 0 #fff; '
 	content = label if label else '<!-- -->'
 	cell += f'line-height: {CHROMOSOME_HEIGHT - 4}px;">{content}</span>'
+	if chevron_direction:
+		flip = ' transform: scaleX(-1);' if chevron_direction < 0 else ''
+		cell += '<span aria-hidden="true" style="position: absolute; inset: 5px 2px; '
+		cell += 'background-color: #0003; pointer-events: none; '
+		cell += 'clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%, 60% 50%);'
+		cell += f'{flip}"><!-- --></span>'
 	if edge == 'junction' or mark_junction:
 		# Nonempty spans retain closing tags when exported markup is serialized as XML.
 		cell += '<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; '

@@ -26,6 +26,8 @@
 
 ### Fixes and Maintenance
 
+- Give inversion-meiosis diagrams varied Light homolog colors, matching Extra light fills for
+  inverted material, and clearer direction chevrons.
 - Use the BPQ filename helper with the preset name or explicit gene count for deletion mapping.
 - Test deletion choice counts in the library. Use local smoke runs to verify launcher variants.
 - Prune chromosome tests that freeze prompt wording, random arm sizes, and exact distractor pools.
