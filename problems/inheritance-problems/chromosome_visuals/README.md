@@ -44,18 +44,20 @@ inline HTML.
 
 - **Inversion meiosis** covers paracentric and pericentric inversions by default. Use `--para-only`
   or `--peri-only` to focus on one type. Both options include gamete and direct crossover prompts.
+  The X marks show the crossover site. Use `-c` / `--num-choices` to set the total number of
+  choices (default 6, range 5 to 8, or 3 to 8 with `--para-only`).
 - **Chromosome alterations** defaults to matching. Use `--mc` to name the alteration shown in
   a diagram, or `--mc --flip` to choose the diagram for a named alteration. Use `--mc --always-two`
   to keep both chromosomes visible in every question.
 - **Letter translocations** share `-n` / `--min-chromosome-size` and `-f` / `--min-fragment-size`.
   The defaults are 7 genes per chromosome and 3 per fragment. A four-gene fragment minimum needs
   a chromosome minimum of 8 or 9.
-- **Deletion mapping** defaults to multiple choice, random gene letters, and Medium difficulty.
-  Use `--fib` for fill-in-the-blank and `-W` / `--words` for dictionary words. The `-E`, `-M`,
-  and `-R` presets use 4, 5, and 6 genes respectively. Medium word questions
-  mix five- and six-letter words. Use `-g` / `--num-genes` for a fixed count. Multiple choice uses
-  five choices by default and six on Rigorous. Use `-c` / `--num-choices` to request a different
-  count. Word questions require enough dictionary anagrams to fill that count.
+- **Deletion mapping** defaults to Medium difficulty with dictionary words and fill-in-the-blank.
+  Choose Easy (`-E`), Medium (`-M`), Rigorous (`-R`), or Bonus (`-b`). Edit `DIFFICULTY_PRESETS` in
+  [deletion_gene_mapping.py](deletion_gene_mapping.py) to tune the modes and counts by level.
+  Use `--words` or `--random` to override the gene mode and `--mc` or `--fib` to override the
+  answer format. Use `-g` for a fixed gene count or `-c` for the number of multiple-choice options.
+  Word-mode multiple choice requires enough dictionary anagrams to fill the requested count.
 
 The reciprocal and Robertsonian gamete generators use the common settings.
 

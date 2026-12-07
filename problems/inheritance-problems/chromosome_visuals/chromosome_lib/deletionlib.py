@@ -489,36 +489,19 @@ def format_complementation_question(number: int, args: argparse.Namespace, gene_
 def make_parser(description: str) -> argparse.ArgumentParser:
 	parser = bptools.make_arg_parser(description=description)
 	bptools.add_choice_args(parser, default=None)
-	bptools.add_difficulty_args(parser)
 	parser.add_argument('-g', '--num-genes', metavar='#', type=int, dest='num_genes',
 		help='fix the number of genes on the chromosome', default=None)
-	bptools.add_question_format_args(parser, types_list=['fib', 'mc'], required=False, default='mc')
+	bptools.add_question_format_args(parser, types_list=['fib', 'mc'], required=False)
 	return parser
 
 
 #==========================================================
-def apply_difficulty_defaults(args: argparse.Namespace, *, words: bool) -> argparse.Namespace:
-	"""Apply difficulty defaults and validate the gene and choice counts."""
-	default_gene_counts = {'easy': 4, 'medium': None if words else 5, 'rigorous': 6}
-	if args.num_genes is None:
-		args.num_genes = default_gene_counts[args.difficulty]
-	if args.num_genes is not None and not 4 <= args.num_genes <= 20:
+def validate_counts(args: argparse.Namespace, gene_counts: tuple[int, ...]) -> None:
+	"""Validate the resolved gene counts and the requested choice count."""
+	if any(not 4 <= count <= 20 for count in gene_counts):
 		raise ValueError('--num-genes must be between 4 and 20.')
 	if args.question_type == 'fib':
 		if args.num_choices is not None:
 			raise ValueError('--num-choices requires multiple choice.')
-	else:
-		if args.num_choices is None:
-			args.num_choices = 6 if args.difficulty == 'rigorous' else 5
-		if not 2 <= args.num_choices <= len(bptools.letters):
-			raise ValueError(f'--num-choices must be between 2 and {len(bptools.letters)}.')
-	return args
-
-
-#==========================================================
-def pick_gene_count(num_genes: int | None) -> int:
-	return random.choice((5, 6)) if num_genes is None else num_genes
-
-
-def gene_count_label(num_genes: int | None) -> str:
-	return '05-06_genes' if num_genes is None else f'{num_genes:02d}_genes'
+	elif not 2 <= args.num_choices <= len(bptools.letters):
+		raise ValueError(f'--num-choices must be between 2 and {len(bptools.letters)}.')

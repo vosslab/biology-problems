@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-07
+
+### Behavior or Interface Changes
+
+- Show the crossover site and clearer direction chevrons in inversion meiosis questions. Use
+  consecutive loci with at least four in each region, state how many boxes to check, and support
+  `--num-choices` to adjust the total.
+- Centralize deletion gene mapping counts and default modes in `deletion_gene_mapping.py`. Medium
+  defaults to word-based fill-in-the-blank questions. The shared difficulty parser provides the
+  fixed shortcuts, including the opt-in `-b` / `--bonus`.
+
+### Fixes and Maintenance
+
+- Correct the inversion meiosis usage guide and keep regression tests focused on locus order,
+  crossover placement, and graded answers.
+
 ## 2026-12-06
 
 ### Additions and New Features

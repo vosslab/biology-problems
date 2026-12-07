@@ -9,8 +9,24 @@ import chromosome_lib.deletionlib as deletionlib
 import chromosome_lib.deletionwordlib as deletionwordlib
 
 
+# Each gene-count tuple lists the sizes eligible for a random draw.
+DIFFICULTY_PRESETS = {
+	'easy': {'genes': (4,), 'word_genes': (4,), 'choices': 3, 'gene_mode': 'random', 'input_mode': 'mc'},
+	'medium': {'genes': (6,), 'word_genes': (5, 6), 'choices': 5, 'gene_mode': 'words', 'input_mode': 'fib'},
+	'rigorous': {'genes': (9,), 'word_genes': (9,), 'choices': 6, 'gene_mode': 'random', 'input_mode': 'fib'},
+	'bonus': {'genes': (20,), 'word_genes': (12,), 'choices': 10, 'gene_mode': 'random', 'input_mode': 'fib'},
+}
+
+
+def get_gene_counts(args: argparse.Namespace) -> tuple[int, ...]:
+	if args.num_genes is not None:
+		return (args.num_genes,)
+	preset = DIFFICULTY_PRESETS[args.difficulty]
+	return preset['word_genes' if args.words else 'genes']
+
+
 def write_question(number: int, args: argparse.Namespace) -> object:
-	num_genes = deletionlib.pick_gene_count(args.num_genes)
+	num_genes = random.choice(get_gene_counts(args))
 	if args.words:
 		gene_order = list(random.choice(args.word_banks[num_genes]))
 		generate_choices = deletionwordlib.generate_mc_distractors
@@ -24,14 +40,26 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 
 def parse_arguments() -> tuple[argparse.Namespace, str]:
 	parser = deletionlib.make_parser(__doc__)
-	parser.add_argument('-W', '--words', action='store_true',
-		help='make gene orders spell words; Medium mixes five- and six-letter words')
+	bptools.add_difficulty_args(parser, include_bonus=True)
+	gene_mode = parser.add_mutually_exclusive_group()
+	gene_mode.add_argument('-W', '--words', action='store_true',
+		help='make gene orders spell dictionary words')
+	gene_mode.add_argument('--random', dest='words', action='store_false',
+		help='make gene orders use random letters')
+	parser.set_defaults(words=None)
 	args = parser.parse_args()
-	size_label = args.difficulty.upper() if args.num_genes is None else deletionlib.gene_count_label(args.num_genes)
+	preset = DIFFICULTY_PRESETS[args.difficulty]
+	if args.words is None:
+		args.words = preset['gene_mode'] == 'words'
+	if args.question_type is None:
+		args.question_type = preset['input_mode']
+	size_label = args.difficulty.upper() if args.num_genes is None else f'{args.num_genes:02d}_genes'
+	gene_counts = get_gene_counts(args)
+	if args.question_type == 'mc' and args.num_choices is None:
+		args.num_choices = preset['choices']
 	try:
-		deletionlib.apply_difficulty_defaults(args, words=args.words)
+		deletionlib.validate_counts(args, gene_counts)
 		if args.words:
-			gene_counts = (5, 6) if args.num_genes is None else (args.num_genes,)
 			if args.question_type == 'mc':
 				args.word_banks = {count: deletionwordlib.get_mc_gene_word_bank(count, args.num_choices)
 					for count in gene_counts}

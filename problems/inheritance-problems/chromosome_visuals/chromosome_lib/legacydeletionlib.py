@@ -7,27 +7,38 @@ This module preserves the earlier prose/list questions as their own output path.
 import argparse
 import collections.abc
 import math
+import random
 
 import bptools
 import chromosome_lib.deletionlib as deletionlib
+
+
+MEDIUM_WORD_GENE_COUNTS = (5, 6)
 
 
 #==========================================================
 def parse_arguments(*, english_word: bool) -> argparse.Namespace:
 	"""Parse legacy-only options after the shared deletion options."""
 	parser = deletionlib.make_parser('Generate legacy deletion mapping questions.')
+	bptools.add_difficulty_args(parser)
 	parser.add_argument('-F', '--first-letter', dest='first_letter', action='store_true',
 		help='give a hint about the first letter in the gene sequence')
 	parser.add_argument('-N', '--no-first-letter', dest='first_letter', action='store_false',
 		help='omit the first-letter hint')
-	parser.set_defaults(first_letter=None)
+	parser.set_defaults(first_letter=None, question_type='mc')
 	args = parser.parse_args()
+	if args.num_genes is None:
+		default_gene_counts = {'easy': 4, 'medium': None if english_word else 5, 'rigorous': 6}
+		args.num_genes = default_gene_counts[args.difficulty]
+	if args.question_type == 'mc' and args.num_choices is None:
+		args.num_choices = 6 if args.difficulty == 'rigorous' else 5
+	gene_counts = MEDIUM_WORD_GENE_COUNTS if args.num_genes is None else (args.num_genes,)
 	try:
-		deletionlib.apply_difficulty_defaults(args, words=english_word)
+		deletionlib.validate_counts(args, gene_counts)
 	except ValueError as error:
 		parser.error(str(error))
 	if args.num_choices is not None:
-		max_choices = math.factorial((args.num_genes or 5) - 1)
+		max_choices = math.factorial(min(gene_counts) - 1)
 		if args.num_choices > max_choices:
 			parser.error(f'Legacy questions with this gene count support at most {max_choices} choices.')
 	if args.first_letter is None:
@@ -183,7 +194,9 @@ def write_bank(generate_gene_order: collections.abc.Callable[[int], list[str]],
 	args = parse_arguments(english_word=english_word)
 
 	def write_question(number: int, parsed_args: argparse.Namespace) -> object:
-		num_genes = deletionlib.pick_gene_count(parsed_args.num_genes)
+		num_genes = parsed_args.num_genes
+		if num_genes is None:
+			num_genes = random.choice(MEDIUM_WORD_GENE_COUNTS)
 		gene_order = generate_gene_order(num_genes)
 		deletions_list = deletionlib.generate_deletions(gene_order)
 		deletion_colors = deletionlib.shuffle_and_color_deletions(deletions_list)
@@ -196,5 +209,6 @@ def write_bank(generate_gene_order: collections.abc.Callable[[int], list[str]],
 			gene_order, parsed_args.num_choices, keep_first=True)
 		return bptools.formatBB_MC_Question(number, question, choices, answer)
 
-	outfile = bptools.make_outfile(deletionlib.gene_count_label(args.num_genes), args.question_type.upper())
+	size_label = '05-06_genes' if args.num_genes is None else f'{args.num_genes:02d}_genes'
+	outfile = bptools.make_outfile(size_label, args.question_type.upper())
 	bptools.collect_and_write_questions(write_question, args, outfile)

@@ -493,22 +493,26 @@ def add_question_format_args(parser, types_list=None, required=True, default=Non
 	return parser
 
 #==========================
-def add_difficulty_args(parser, dest='difficulty', default='medium'):
+def add_difficulty_args(parser, dest='difficulty', default='medium', *, include_bonus=False):
 	"""
-	Add standard difficulty arguments (easy/medium/rigorous).
+	Add standard difficulty arguments with an optional Bonus level.
 
 	Args:
 		parser (argparse.ArgumentParser): Argument parser to extend.
 		dest (str): Destination name for the parsed value.
 		default (str): Default difficulty.
+		include_bonus (bool): Enable -b / --bonus for generators that support it.
 
 	Returns:
 		argparse.ArgumentParser: The updated parser.
 	"""
+	difficulties = ('easy', 'medium', 'rigorous')
+	if include_bonus:
+		difficulties += ('bonus',)
 	difficulty_group = parser.add_mutually_exclusive_group(required=False)
 	difficulty_group.add_argument(
 		'--difficulty', dest=dest, type=str,
-		choices=('easy', 'medium', 'rigorous'),
+		choices=difficulties,
 		help='Set difficulty level'
 	)
 	difficulty_group.add_argument(
@@ -523,6 +527,11 @@ def add_difficulty_args(parser, dest='difficulty', default='medium'):
 		'-R', '--rigorous', dest=dest, action='store_const', const='rigorous',
 		help='Set difficulty to rigorous'
 	)
+	if include_bonus:
+		difficulty_group.add_argument(
+			'-b', '--bonus', dest=dest, action='store_const', const='bonus',
+			help='Set difficulty to bonus'
+		)
 	parser.set_defaults(**{dest: default})
 	return parser
 

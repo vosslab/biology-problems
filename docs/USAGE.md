@@ -121,13 +121,15 @@ See [PEDIGREE_PIPELINE.md](../problems/inheritance-problems/pedigrees/PEDIGREE_P
 [deletion_gene_mapping.py](../problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py)
 shows the numbered deletion chromosomes alongside a complementation table. Students use the two
 panels to read the gene order from left to right. The table wraps below the map when space is limited.
-It uses random gene letters by default. Use `-W` or `--words` for dictionary-word gene orders.
-Easy uses four genes. All difficulty levels omit the first-letter hint.
+Medium is the default and uses five- or six-letter dictionary words with fill-in-the-blank answers.
+Use `--words` (`-W`) or `--random` to override the gene mode and `--mc` or `--fib` to override
+the answer format. Use `--num-genes` for a fixed count. All difficulty levels omit the first-letter
+hint.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py -g 6 --mc -d 5 -B -I --selftest
-python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py --words --medium --fib -d 5 --selftest
+python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py --random -g 6 --mc -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py -d 5 --selftest
 ```
 
 Gene columns are alphabetical. `+` means complementation and a wild-type phenotype;
@@ -137,15 +139,15 @@ of that deletion's color; plus cells remain white, and both symbols stay black. 
 use the same wrapping flex layout as the four-gene testcross problem. Each table exports as a
 separate image, preserving the wrapping layout and independent scaling on narrow screens.
 
-Complementation banks include `complementation` in their filenames.
+Bank filenames include the preset or explicit gene count, `words` for word mode, and the answer
+format.
 
 For the older uncovered-gene lists, run
 [legacy_deletion_random.py](../problems/inheritance-problems/chromosome_visuals/legacy_scripts/legacy_deletion_random.py)
 or [legacy_deletion_words.py](../problems/inheritance-problems/chromosome_visuals/legacy_scripts/legacy_deletion_words.py).
 Both keep the original first-letter hint on Easy. Use `-F` to enable it or `-N` to omit it.
-With `--words --medium`, each question in the bank samples five or six genes. The bank filename
-includes `05-06_genes`. Use `--num-genes` for a fixed count. Word choices use distinct letters
-and anagram distractors.
+The legacy word generator samples five or six genes at Medium, and its bank filename includes
+`05-06_genes`. Word choices use distinct letters and anagram distractors.
 Complementation questions describe whether the answer is a word or a random sequence.
 Students interpret the chromosome map and test results to determine the order.
 
@@ -177,11 +179,12 @@ All choices contain fragments from both originals, so color alone does not ident
 ## Inversion meiosis
 
 [inversion_meiosis.py](../problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py)
-shows the two homologs and specifies one crossover within the inverted interval. Students
+shows the two homologs with an X on each chromatid marking the crossover site. Students
 select the chromosomes that can reach gametes intact or the two direct crossover products.
 The default bank covers both inversion types and both prompts. `--para-only` and `--peri-only`
-restrict the prompts and include the other inversion's products among the eight choices.
-Use `-d` to generate a larger bank with randomized loci, centromeres, and crossover sites.
+limit which inversion type appears in the prompt. Use `-c` / `--num-choices` to set the total
+number of choices (default 6, range 5 to 8, or 3 to 8 with `--para-only`). Use `-d` to generate
+a larger bank with 12 or 13 consecutively labeled loci and variable centromere and crossover sites.
 
 ```bash
 source source_me.sh

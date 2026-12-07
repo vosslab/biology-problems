@@ -345,6 +345,16 @@ def test_add_difficulty_args_parses_shortcuts():
 	assert parser.parse_args(["-E"]).difficulty == "easy"
 	assert parser.parse_args(["-M"]).difficulty == "medium"
 	assert parser.parse_args(["-R"]).difficulty == "rigorous"
+	with pytest.raises(SystemExit):
+		parser.parse_args(["--bonus"])
+
+
+def test_add_difficulty_args_allows_opt_in_bonus():
+	parser = bptools.add_difficulty_args(argparse.ArgumentParser(), include_bonus=True)
+
+	assert parser.parse_args(["-b"]).difficulty == "bonus"
+	assert parser.parse_args(["--bonus"]).difficulty == "bonus"
+	assert parser.parse_args(["--difficulty", "bonus"]).difficulty == "bonus"
 
 
 def test_collect_questions_skips_empty_and_internal_newlines(capsys):

@@ -11,14 +11,14 @@ SCRIPT = 'problems/inheritance-problems/chromosome_visuals/inversion_meiosis.py'
 
 
 @pytest.mark.parametrize(('centromere_gap', 'expected', 'junctions'), [
-	(1, ('A|BCDEB|A', 'GFEDCFG'), ((4, 6), (4, 5))),
-	(6, ('ABCDEBA', 'G|FEDCF|G'), ((3, 5), (5, 6))),
-	(4, ('ABCD|EBA', 'GFE|DCFG'), ((3, 6), (5, 6))),
+	(2, ('AB|CDEFGHDC|BA', 'LKJIHGFEIJKL'), ((7, 9), (6, 8))),
+	(10, ('ABCDEFGHDCBA', 'LK|JIHGFEIJ|KL'), ((6, 8), (7, 9))),
+	(5, ('ABCDE|FGHDCBA', 'LKJIHGF|EIJKL'), ((7, 9), (6, 9))),
 ])
 def test_reciprocal_products_preserve_marker_order_and_junctions(
 		centromere_gap, expected, junctions) -> None:
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
-	case = module.make_inversion('ABCDEFG', 3, centromere_gap)
+	case = module.make_inversion('ABCDEFGHIJKL', 6, centromere_gap)
 	products = tuple(''.join(marker or '|' for marker, _, _ in product.markers)
 		for product in case.recombinants)
 	assert products == expected
@@ -28,15 +28,26 @@ def test_reciprocal_products_preserve_marker_order_and_junctions(
 def test_inversion_questions_key_products_for_the_requested_stage(monkeypatch: pytest.MonkeyPatch) -> None:
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
 	monkeypatch.setattr(module, 'random', random.Random(417))
-	monkeypatch.setattr(module.bptools, 'generate_gene_letters', lambda size, clear: 'ABCDEFGH'[:size])
-	for inversion, stage, centromeres in (
-		('para', 'gametes', [1, 1]), ('peri', 'gametes', [1, 1, 1, 1]), ('para', 'recombinants', [0, 2]),
+	for inversion, stage, centromeres, num_choices in (
+		('para', 'gametes', [1, 1], 3), ('peri', 'gametes', [1, 1, 1, 1], 5),
+		('para', 'recombinants', [0, 2], 8), ('peri', 'recombinants', [1, 1], 6),
 	):
-		args = argparse.Namespace(initial_cases=[(inversion, stage)])
+		args = argparse.Namespace(initial_cases=[(inversion, stage)], num_choices=num_choices)
 		item = module.write_question(1, args)
 		stem = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
-		parents = set(stem.xpath('.//table[@role="img"]/@aria-label'))
+		parent_labels = stem.xpath('.//table[@role="img"]/@aria-label')
+		parents = {label.replace(' crossover', '') for label in parent_labels}
+		standard, inverted = [label.split() for label in parent_labels]
+		standard_cut = standard.index('crossover')
+		inverted_cut = inverted.index('crossover')
+		assert (standard[standard_cut - 1], standard[standard_cut + 1]) == (
+			inverted[inverted_cut + 1], inverted[inverted_cut - 1])
+		genes = [token for token in standard if len(token) == 1]
+		assert all(ord(right) == ord(left) + 1 for left, right in zip(genes, genes[1:]))
+		regions = parent_labels[1].split('breakpoint')
+		assert len(regions) == 3
+		assert all(sum(len(token) == 1 for token in region.split()) >= 4 for region in regions)
 		keys = [lxml.html.fromstring(answer).get('aria-label') for answer in item.answers_list]
-		assert len(parents) == 2
+		assert len(set(item.choices_list)) == num_choices
 		assert sorted(key.split().count('centromere') for key in keys) == centromeres
 		assert set(keys) & parents == (parents if stage == 'gametes' else set())

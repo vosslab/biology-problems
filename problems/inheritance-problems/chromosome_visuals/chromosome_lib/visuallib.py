@@ -70,10 +70,10 @@ CHROMOSOME_ARM_STYLE = chromatin_texture_style()
 
 
 def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = False,
-		textured: bool = True, chevron_direction: int = 0) -> str:
-	"""Render a chromosome cell, with optional arm texture and exchange junction."""
+		textured: bool = True, chevron_direction: int = 0, mark_crossover: bool = False) -> str:
+	"""Render an arm cell with optional texture, a chevron, a junction, or a crossover X."""
 	cell = f'<td style="background-color: {color}; border: 2px solid black; padding: 0; '
-	if mark_junction or chevron_direction:
+	if mark_junction or chevron_direction or mark_crossover:
 		cell += 'position: relative; '
 	cell += ARM_EDGE_STYLES[edge]
 	if chevron_direction:
@@ -90,10 +90,10 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 	cell += 'text-shadow: -0.5px 0 0 #fff, 0.5px 0 0 #fff, 0 -0.5px 0 #fff, 0 0.5px 0 #fff; '
 	content = label if label else '<!-- -->'
 	cell += f'line-height: {CHROMOSOME_HEIGHT - 4}px;">{content}</span>'
-	if chevron_direction:
+	if chevron_direction and not (mark_junction or mark_crossover):
 		flip = ' transform: scaleX(-1);' if chevron_direction < 0 else ''
-		cell += '<span aria-hidden="true" style="position: absolute; inset: 5px 2px; '
-		cell += 'background-color: #0003; pointer-events: none; '
+		cell += '<span aria-hidden="true" style="position: absolute; top: 6px; bottom: 6px; right: -1px; '
+		cell += 'width: 7px; background-color: #0009; pointer-events: none; '
 		cell += 'clip-path: polygon(0 0, 40% 0, 100% 50%, 40% 100%, 0 100%, 60% 50%);'
 		cell += f'{flip}"><!-- --></span>'
 	if edge == 'junction' or mark_junction:
@@ -103,6 +103,10 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 		cell += 'clip-path: polygon(50% 0, 100% 16.667%, 50% 33.333%, 100% 50%, '
 		cell += '50% 66.667%, 100% 83.333%, 50% 100%, 0 100%, 50% 83.333%, '
 		cell += '0 66.667%, 50% 50%, 0 33.333%, 50% 16.667%, 0 0);"><!-- --></span>'
+	if mark_crossover:
+		cell += '<span aria-hidden="true" style="position: absolute; top: -4px; right: -9px; width: 18px; '
+		cell += 'text-align: center; font: bold 26px/28px Arial, sans-serif; color: #111; '
+		cell += 'text-shadow: 0 0 2px #fff, 0 0 2px #fff; z-index: 2; pointer-events: none;">&times;</span>'
 	cell += '</td>'
 	return cell
 
@@ -191,8 +195,11 @@ def draw_labeled_chromosome(p_sequence: str, p_color: str,
 
 
 def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
-		breakpoints: tuple[int, ...] = ()) -> str:
-	"""Draw loci with source color and direction. A blank marker is a centromere."""
+		breakpoints: tuple[int, ...] = (), *, crossover_gap: int | None = None) -> str:
+	"""Draw colored, directional loci and mark the crossover gap when supplied.
+
+	A blank marker represents a centromere.
+	"""
 	widths = [8]
 	cells = [draw_arm('#888', 'left', textured=False)]
 	description: list[str] = []
@@ -202,8 +209,10 @@ def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 			widths.append(24)
 			if index in breakpoints:
 				label += _diagram_text(' breakpoint ')
+			if index == crossover_gap:
+				label += _diagram_text(' crossover ')
 			cells.append(draw_arm(color, 'middle', label, mark_junction=index in breakpoints,
-				chevron_direction=direction))
+				chevron_direction=direction, mark_crossover=index == crossover_gap))
 			description.append(marker)
 		else:
 			widths.append(DEFAULT_CENTROMERE_WIDTH)
@@ -212,6 +221,8 @@ def draw_inversion_chromatid(markers: tuple[tuple[str, str, int], ...],
 			description.append('centromere')
 		if index in breakpoints:
 			description.append('breakpoint')
+		if index == crossover_gap:
+			description.append('crossover')
 	widths.append(8)
 	cells.append(draw_arm('#888', 'right', textured=False))
 	return chromosome_table(tuple(widths), tuple(cells), ' '.join(description),
