@@ -1,5 +1,7 @@
 """Protect the notation and answer distinctions taught by the cytogenetics generators."""
 
+import re
+
 import pytest
 import yaml
 
@@ -13,6 +15,21 @@ cytogenetic_lib = import_from_repo_path(f"{FOLDER}/cytogenetic_lib.py")
 def test_autosomal_change_follows_sex_chromosomes() -> None:
 	assert cytogenetic_lib.karyotype_text(47, "XX", "+21") == "47,XX,+21"
 	assert cytogenetic_lib.karyotype_text(45, "XY", "-21") == "45,XY,-21"
+
+
+@pytest.mark.parametrize("first_division, gametes, failed_structure", [
+	(True, [5, 5, 7, 7], "homologous chromosomes"),
+	(False, [5, 6, 6, 7], "sister chromatids"),
+])
+def test_nondisjunction_key_follows_gamete_counts(monkeypatch: pytest.MonkeyPatch,
+		first_division: bool, gametes: list[int], failed_structure: str) -> None:
+	review = import_from_repo_path(f"{FOLDER}/cytogenetic_review.py")
+	monkeypatch.setattr(review.random, "randint", lambda *_: 6)
+	monkeypatch.setattr(review.random, "choice", lambda _: first_division)
+	stem, _, answer = review.nondisjunction_question()
+	assert list(map(int, re.findall(r"\d+", stem))) == [12, *gametes]
+	assert failed_structure in answer.lower()
+	assert answer.endswith("meiosis I" if first_division else "meiosis II")
 
 
 def test_count_distractor_is_separate_from_reversing_gain_and_loss() -> None:

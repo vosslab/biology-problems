@@ -4,6 +4,10 @@
 
 ### Additions and New Features
 
+- Generate chromosome review questions on Giemsa banding, ploidy, meiotic nondisjunction, and
+  the zygotes formed by fusion with a gamete carrying an extra or missing chromosome.
+- Add sex chromosome and common autosomal trisomy selections to the whole-chromosome
+  aneuploidy generator.
 - Add unequal crossing-over questions that ask students to predict both products of an exchange
   at misaligned tandem-repeat boundaries. Caption each answer with its repeat copy count and
   display the choices from fewest to most copies.

@@ -8,9 +8,31 @@ import bptools
 import cytogenetic_lib
 
 
-def write_question(N: int, args: argparse.Namespace) -> bptools.item_types.MC:
-	chromosome = random.choice(cytogenetic_lib.CHROMOSOMES)
-	sign = random.choice(("+", "-"))
+COMMON_AUTOSOMAL_TRISOMIES = ("13", "18", "21")
+
+
+def autosomal_trisomy_data() -> tuple[str, list[str], str]:
+	chromosome, other_chromosome = random.sample(COMMON_AUTOSOMAL_TRISOMIES, 2)
+	complement, other_complement = random.sample(cytogenetic_lib.SEX_COMPLEMENTS, 2)
+	gain = "+" + chromosome
+	description = cytogenetic_lib.describe_karyotype([(47, complement, (gain,), None)])
+	stem = f"<p>A karyotype shows {description}. Which notation represents this karyotype?</p>"
+	answer = cytogenetic_lib.karyotype_text(47, complement, gain)
+	distractors = [
+		# Read the right gain on a different chromosome.
+		cytogenetic_lib.karyotype_text(47, complement, "+" + other_chromosome),
+		# Misread the sex chromosome complement.
+		cytogenetic_lib.karyotype_text(47, other_complement, gain),
+		# Interpret an extra copy as a missing copy.
+		cytogenetic_lib.karyotype_text(45, complement, "-" + chromosome),
+		# Count the usual 46 chromosomes despite the extra copy.
+		cytogenetic_lib.karyotype_text(46, complement, gain),
+	]
+	notations = [cytogenetic_lib.notation_html(notation) for notation in distractors]
+	return stem, notations, cytogenetic_lib.notation_html(answer)
+
+
+def whole_chromosome_change_data(chromosome: str, sign: str) -> tuple[str, list[str], str]:
 	count = 47 if sign == "+" else 45
 
 	if chromosome in cytogenetic_lib.AUTOSOMES:
@@ -42,7 +64,18 @@ def write_question(N: int, args: argparse.Namespace) -> bptools.item_types.MC:
 		answer = cytogenetic_lib.sex_chromosome_description(key)
 		# Miscount the copies or mistake X for Y. XX and XY ignore the aneuploidy.
 		distractors = [cytogenetic_lib.sex_chromosome_description(token) for token in observed if token != key]
+	return stem, distractors, answer
 
+
+def write_question(N: int, args: argparse.Namespace) -> bptools.item_types.MC:
+	if args.scenario == "autosomal-trisomy":
+		stem, distractors, answer = autosomal_trisomy_data()
+	elif args.scenario == "sex-trisomy":
+		stem, distractors, answer = whole_chromosome_change_data("X", "+")
+	else:
+		chromosome = random.choice(cytogenetic_lib.CHROMOSOMES)
+		sign = random.choice(("+", "-"))
+		stem, distractors, answer = whole_chromosome_change_data(chromosome, sign)
 	random.shuffle(distractors)
 	choices = [answer, *distractors[:args.num_choices - 1]]
 	random.shuffle(choices)
@@ -52,12 +85,15 @@ def write_question(N: int, args: argparse.Namespace) -> bptools.item_types.MC:
 def parse_arguments() -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description="Generate cytogenetic notation questions.")
 	bptools.add_choice_args(parser, default=5)
+	parser.add_argument("-s", "--scenario", choices=("mixed", "sex-trisomy", "autosomal-trisomy"),
+		default="mixed", help="Draw from all gains and losses or from a selected type of trisomy.")
 	return parser.parse_args()
 
 
 def main() -> None:
 	args = parse_arguments()
-	outfile = bptools.make_outfile(f"{args.num_choices}_choices")
+	scenario_label = args.scenario if args.scenario != "mixed" else None
+	outfile = bptools.make_outfile(scenario_label, f"{args.num_choices}_choices")
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
 
