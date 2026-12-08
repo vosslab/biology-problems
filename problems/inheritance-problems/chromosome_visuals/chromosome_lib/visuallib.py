@@ -171,6 +171,24 @@ def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], descript
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
 
 
+def draw_banded_chromosome(left_arm: str, right_arm: str) -> str:
+	"""Draw dark and light staining segments in left-to-right order around a centromere."""
+	band_styles = {'D': ('#34383D', 'dark'), 'L': ('#DDE1E5', 'light')}
+	left = [band_styles[band] for band in left_arm]
+	right = [band_styles[band] for band in right_arm]
+	band_width = 12
+	widths = (band_width,) * len(left) + (DEFAULT_CENTROMERE_WIDTH,) + (band_width,) * len(right)
+	cells = [draw_arm(fill, 'left' if index == 0 else 'middle', textured=False)
+		for index, (fill, _) in enumerate(left)]
+	cells.append(draw_centromere(left[-1][0], right[0][0], DEFAULT_CENTROMERE_WIDTH))
+	cells.extend(draw_arm(fill, 'right' if index == len(right) - 1 else 'middle', textured=False)
+		for index, (fill, _) in enumerate(right))
+	left_description = ', '.join(tone for _, tone in left)
+	right_description = ', '.join(tone for _, tone in right)
+	description = f'From left to right: {left_description}; centromere; {right_description}.'
+	return chromosome_table(widths, tuple(cells), description, has_centromere=True, fixed_width=True)
+
+
 def merge_tables(table_list: list[str]) -> str:
 	table = '<table style="border-collapse: collapse; border: 0px solid white;">'
 	for chromo_table in table_list:

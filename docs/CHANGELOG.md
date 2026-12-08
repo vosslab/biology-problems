@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08
+
+### Additions and New Features
+
+- Add a visual Giemsa banding question that asks students to identify a homolog drawn in the
+  opposite orientation. Render the staining segments and standard-width centromere with the
+  shared HTML chromosome library. Use seven staining segments on the short arm and fifteen on
+  the long arm for a submetacentric shape. Define Giemsa staining before the reference diagram.
+
 ## 2026-12-07
 
 ### Additions and New Features
