@@ -171,9 +171,16 @@ def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], descript
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
 
 
-def draw_banded_chromosome(left_arm: str, right_arm: str) -> str:
-	"""Draw dark and light staining segments in left-to-right order around a centromere."""
-	band_styles = {'D': ('#34383D', 'dark'), 'L': ('#DDE1E5', 'light')}
+def draw_banded_chromosome(left_arm: str, right_arm: str,
+		band_styles: dict[str, tuple[str, str]] | None = None) -> str:
+	"""Draw ordered band segments with a fill and an accessible name for each symbol."""
+	if band_styles is None:
+		band_styles = {
+			'D': ('#333333', 'charcoal'),
+			'M': ('#666666', 'dark gray'),
+			'G': ('#999999', 'medium gray'),
+			'L': ('#EEEEEE', 'light gray'),
+		}
 	left = [band_styles[band] for band in left_arm]
 	right = [band_styles[band] for band in right_arm]
 	band_width = 12

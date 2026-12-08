@@ -21,6 +21,11 @@ Choose two distinct hue families per question. Use Light fills for the homologs 
 inverted homolog's matching Extra light fill between the inversion breakpoints. Carry each
 fill with its source material into the crossover products and answer choices.
 
+## Multicolor FISH banding
+
+Use Blue Medium, Magenta Light, Light orange Light, and Teal Light for band fills.
+Keep the same assignments in the reference chromosome and all answer choices.
+
 ## Three-point testcross pairs
 
 Use each pair's recombinant color for its rows, labels, map lines, results, and final percentage.

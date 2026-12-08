@@ -4,10 +4,13 @@
 
 ### Additions and New Features
 
+- Add a standalone multicolor FISH banding question with four contrasting band colors and the same
+  homolog-matching puzzle as the Giemsa version.
 - Add a visual Giemsa banding question that asks students to identify a homolog drawn in the
   opposite orientation. Render the staining segments and standard-width centromere with the
   shared HTML chromosome library. Use seven staining segments on the short arm and fifteen on
-  the long arm for a submetacentric shape. Define Giemsa staining before the reference diagram.
+  the long arm for a submetacentric shape. Show four grayscale staining intensities and define
+  Giemsa staining before the reference diagram.
 
 ## 2026-12-07
 
