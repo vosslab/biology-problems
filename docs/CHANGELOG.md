@@ -49,6 +49,8 @@
 
 ### Fixes and Maintenance
 
+- Document the cytogenetic notation and chromosome-count generators in their folder README.
+
 - Soften the boundaries between bands in visual Giemsa questions and retain the band intensities
   and centromere outlines.
 
