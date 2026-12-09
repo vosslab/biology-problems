@@ -44,6 +44,17 @@ saved bank. Use `--selftest` to save without opening; combine either option with
 to also export the Blackboard ZIP. No local web server is needed. If browser launch fails,
 open the printed URL manually.
 
+## Fun bonus questions
+
+The [bonus-problems/README.md](../problems/bonus-problems/README.md) covers original SVG
+mental-rotation puzzles, riddles, and matching-pair sock puzzles. They emit standard BPQ
+questions for standalone practice or a printed Fun Points page. Disney matching remains
+in the matching banks.
+
+```bash
+source source_me.sh && python3 problems/bonus-problems/mental_rotation.py -d 5 --selftest
+```
+
 ## Binomial notation
 
 The `binomial`, `coefficient`, and `explain` modes of

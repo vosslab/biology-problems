@@ -1,0 +1,23 @@
+# Curated exam riddles. The first answer is the preferred answer for the instructor key.
+# Questions are plain text. Use |- instead of >- when verse line breaks matter.
+# Source and notes are instructor metadata and do not appear in the student question.
+riddles:
+  - question: >-
+      What can run but never walks, has a mouth but never talks, has a bed but never sleeps,
+      and has a head but never weeps?
+    answers: [river, a river, the river]
+    source: Instructor Fun Points template; also appears in The Dark Tower
+    reference: https://darktower.fandom.com/wiki/Riddles
+
+  - question: >-
+      Walk on the living, they don't even mumble. Walk on the dead, they mutter and grumble.
+      What are they?
+    answers: [leaves, fallen leaves]
+    source: Instructor Fun Points template; also used in Blaine's riddling competition
+    reference: https://darktower.fandom.com/wiki/Blaine_the_Mono
+
+  - question: >-
+      The person who makes it sells it. The person who buys it never uses it.
+      The person who uses it never sees it. What is it?
+    answers: [coffin, a coffin, the coffin]
+    source: Instructor Fun Points template

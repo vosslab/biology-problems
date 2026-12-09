@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-09
+
+### Additions and New Features
+
+- Store the open-ended exam riddles in an editable YAML bank beside the FIB generator.
+  Preserve acceptable answers and verse line breaks, and keep source references and
+  grading notes out of student questions. Retain the three existing template riddles.
+- Add `problems/bonus-problems/` for nonmatching Fun Points generators, keeping Disney
+  and other matching content in the matching banks.
+- Generate original Shepard-Metzler-style mental rotation puzzles as editable SVG cube
+  chains with four MC objects. Vary geometry, handedness, views, and object order.
+  Reject reflected or altered objects equivalent to the key, and verify keys independently
+  with quarter-turn enumeration. Use equal cube counts and readable grayscale faces.
+- Move the instructor's three existing riddles and matching-pair sock puzzle into standard
+  BPQ FIB and NUM generators. Vary sock colors and counts, with answers from four to six.
+
 ## 2026-12-08
 
 ### Additions and New Features
