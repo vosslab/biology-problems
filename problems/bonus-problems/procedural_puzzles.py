@@ -21,6 +21,7 @@ def sock_pairs() -> tuple:
 	pairs = random.randint(3, 5)
 	listing = ', '.join(f'20 {color}' for color in colors)
 	text = f'<p>A dark drawer contains {listing} socks. Every sock fits either foot. '
+	text += 'You draw socks without looking and without replacement. '
 	text += f'What is the minimum number of socks needed to guarantee <strong>{pairs} matching pairs</strong>? '
 	text += 'The two socks in a pair must have the same color; different pairs may have different colors. '
 	text += 'No sock may be used in two pairs.</p>'
@@ -36,7 +37,8 @@ def matching_gloves() -> tuple:
 	counts = [(random.randint(4, 10), random.randint(4, 10)) for color in colors]
 	listing = '; '.join(f'{left} left and {right} right {color} gloves'
 		for color, (left, right) in zip(colors, counts))
-	text = f'<p>A drawer contains {listing}. You choose without seeing colors or checking handedness. '
+	text = f'<p>A drawer contains {listing}. You draw without replacement, '
+	text += 'without seeing colors or checking handedness. '
 	text += f'What is the minimum number of gloves needed to guarantee <strong>{pairs} wearable pairs</strong>? '
 	text += 'A pair needs a left and a right glove of the same color. '
 	text += 'Pairs may have different colors; no glove may be reused.</p>'
@@ -52,7 +54,7 @@ def sum_cards() -> tuple:
 	target = limit + 1
 	text = f'<p>A bag contains one card for each whole number from 1 through {limit}. '
 	text += 'You draw without replacement. What is the minimum number of cards needed to '
-	text += f'guarantee two drawn numbers that add to <strong>{target}</strong>?</p>'
+	text += f'guarantee two drawn numbers that add to {target}?</p>'
 	answer = half + 2
 	return text, answer
 
@@ -111,13 +113,13 @@ def river_crossing() -> tuple:
 		text += 'on a shore without the farmer. '
 		answer = 7
 	else:
-		chickens = random.randint(2, 5)
+		chickens = random.randint(3, 5)
 		text = f'<p>A farmer must ferry a fox and {chickens} chickens across a river. '
-		text += 'The boat holds the farmer and at most one animal; the farmer may row alone. '
+		text += 'The boat holds the farmer and at most two animals; the farmer may row alone. '
 		text += 'The fox cannot be left with any chicken on a shore without the farmer. '
 		text += 'The chickens may be left together. '
-		# Two extra trips shuttle the fox back after the first chicken crosses.
-		answer = 2 * chickens + 3
+		# Shuttle the fox back, leaving a chicken across; repeat until the last outward trip.
+		answer = 2 * chickens - 1
 	text += 'What is the minimum number of <strong>one-way boat crossings</strong> '
 	text += 'needed to move everyone and everything across? Count return trips too.</p>'
 	return text, answer

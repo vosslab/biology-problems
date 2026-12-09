@@ -7,6 +7,8 @@
 - Add generated short-answer procedural bonus puzzles: disjoint sock pairs, wearable
   gloves, sum and divisibility cards, nugget orders and river crossings. Favor
   pigeonhole-style insights, compute exact keys, and ask for numbers rather than proofs.
+- Use a two-animal boat for multi-chicken river variants, verified by safe-state search;
+  a one-animal boat cannot solve the larger flocks. State blind draws without replacement.
 - Store the open-ended exam riddles in an editable YAML bank beside the FIB generator.
   Preserve acceptable answers and verse line breaks, and keep source references and
   grading notes out of student questions. Retain the three existing template riddles.

@@ -13,7 +13,7 @@ source source_me.sh && python3 problems/bonus-problems/procedural_puzzles.py -d 
 ```
 
 The output is standard `bbq-*-questions.txt`. Mental rotation uses MC with four labeled
-objects in one self-contained SVG image. Riddles use FIB and socks use NUM, so a printed
+objects in one self-contained SVG image. Riddles use FIB; socks and procedural puzzles use NUM, so a printed
 Fun Points page can leave an answer blank. The shared `--selftest` flag provides a browser
 preview. Generated question files and previews stay out of Git.
 
@@ -31,7 +31,7 @@ All use NUM output with an exact whole-number key and the standard BPQ anti-chea
 | Sum cards | Distinct numbered cards and target sum; find complementary pairs and the singleton | One more than the maximum safe selection |
 | Divisible cards | Distinct cards numbered 1 through a random limit; recognize divisibility chains | `ceil(limit / 2) + 1` |
 | Nugget orders | Three pack sizes; combine whole packs to find the largest impossible order | Computed reachable totals, not a two-pack formula |
-| River crossings | Fox/chicken/grain or a fox with several chickens; plan returns and safe shores | 7 for the classic case; `2 * chickens + 3` for the flock |
+| River crossings | One-item boat for fox/chicken/grain, or a two-animal boat for a fox with several chickens | 7 for the classic case; `2 * chickens - 1` for the flock |
 
 The target is analysis and planning, imitating the data-first puzzle examples in
 [QUESTION_EXEMPLARS.md](../../docs/QUESTION_EXEMPLARS.md). There are no distractors or

@@ -58,7 +58,7 @@ def test_sum_guarantee_includes_the_middle_singleton(monkeypatch: object) -> Non
 		additional = {subset | {value} for subset in safe if 18 - value not in subset}
 		safe.update(additional)
 	assert answer == max(len(subset) for subset in safe) + 1
-	assert 'add to <strong>18</strong>' in text
+	assert 'add to 18?' in text
 
 
 #============================================
@@ -84,13 +84,14 @@ def test_nugget_orders_against_shortest_paths_over_residues() -> None:
 
 
 #============================================
-@pytest.mark.parametrize('chickens', (0, 2, 5))
+@pytest.mark.parametrize('chickens', (0, 3, 4, 5))
 def test_river_crossings_against_safe_state_search(chickens: int, monkeypatch: object) -> None:
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
 	monkeypatch.setattr(module.random, 'choice', lambda options: chickens == 0)
 	monkeypatch.setattr(module.random, 'randint', lambda low, high: chickens)
 	text, answer = module.river_crossing()
 	items = 3 if chickens == 0 else chickens + 1
+	capacity = 1 if chickens == 0 else 2
 	conflicts = [(1, 2), (2, 3)] if chickens == 0 else [(1, i + 2) for i in range(chickens)]
 	goal = (1 << (items + 1)) - 1
 	pending = collections.deque([(0, 0)])
@@ -101,11 +102,12 @@ def test_river_crossings_against_safe_state_search(chickens: int, monkeypatch: o
 			assert answer == crossings
 			break
 		farmer_side = state & 1
-		for passenger in (None, *range(1, items + 1)):
-			if passenger is not None and (state >> passenger) & 1 != farmer_side:
-				continue
+		available = [i for i in range(1, items + 1) if (state >> i) & 1 == farmer_side]
+		loads = itertools.chain.from_iterable(
+			itertools.combinations(available, count) for count in range(capacity + 1))
+		for passengers in loads:
 			next_state = state ^ 1
-			if passenger is not None:
+			for passenger in passengers:
 				next_state ^= 1 << passenger
 			if any(((next_state >> a) & 1) == ((next_state >> b) & 1) != (next_state & 1)
 					for a, b in conflicts):
