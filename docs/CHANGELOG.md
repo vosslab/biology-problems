@@ -4,6 +4,9 @@
 
 ### Additions and New Features
 
+- Give YAML riddles an original Blaine-inspired monorail and speech bubble, using
+  grayscale editable SVG artwork. Preserve verse, expand longer bubbles, supply
+  the complete riddle as accessible text, and keep answers outside the illustration.
 - Add generated short-answer procedural bonus puzzles: disjoint sock pairs, wearable
   gloves, sum and divisibility cards, nugget orders and river crossings. Favor
   pigeonhole-style insights, compute exact keys, and ask for numbers rather than proofs.

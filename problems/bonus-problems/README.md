@@ -59,6 +59,9 @@ alone do not guarantee a wearable pair.
 - Riddles recall or infer the answer to a randomly selected riddle from the instructor's
   [riddle_bank.yml](riddle_bank.yml). The starter entries come from the existing Fun Points
   template. This is a small reusable bank, so riddles can repeat.
+  An original grayscale monorail poses the riddle in an editable SVG speech bubble.
+  [riddle_train.svg](riddle_train.svg) owns the vehicle geometry; the generator fills its
+  bubble from YAML, preserves verse lines and expands the bubble for longer entries.
 - Socks applies the pigeonhole principle. The random colors and quantities supply the case.
   Every color has at least two socks, so the guaranteed draw is the number of colors plus one.
 - The exemplar is the data-first model in

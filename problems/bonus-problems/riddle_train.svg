@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780px" height="244px" viewBox="0 0 780 244"
+     role="img" aria-labelledby="train-title train-description">
+  <title id="train-title">A sinister monorail poses a riddle</title>
+  <desc id="train-description">An original grinning monorail with a speech bubble, inspired by Blaine the Mono.</desc>
+  <rect id="background" width="780" height="244" fill="#ffffff"/>
+
+  <g id="single-guideway" stroke="#202020" stroke-width="2" stroke-linejoin="round">
+    <path d="M18 168 L100 140 L301 186 L217 219 Z" fill="#dddddd"/>
+    <path d="M18 168 L217 213 L217 226 L18 181 Z" fill="#a4a4a4"/>
+    <path d="M217 213 L301 181 L301 194 L217 226 Z" fill="#777777"/>
+    <path d="M124 204 L151 210 L151 237 L124 231 Z" fill="#bcbcbc"/>
+    <path d="M151 210 L168 203 L168 230 L151 237 Z" fill="#858585"/>
+  </g>
+
+  <g id="monorail" stroke="#171717" stroke-linejoin="round" stroke-linecap="round">
+    <path id="roof" d="M25 48 L112 17 Q125 13 141 18 L275 49 L188 85 Z"
+          fill="#f1f1f1" stroke-width="2.8"/>
+    <path id="long-side" d="M25 48 L188 85 L198 205 L28 165 Q17 162 17 148 L17 66 Q17 53 25 48 Z"
+          fill="#bababa" stroke-width="2.8"/>
+    <path id="roof-highlight" d="M43 47 L119 23 L248 52" fill="none" stroke="#ffffff" stroke-width="3"/>
+
+    <g id="side-windows" fill="#303030" stroke-width="1.6">
+      <path d="M35 70 L69 78 L70 110 L36 102 Z"/>
+      <path d="M80 80 L114 88 L115 120 L81 112 Z"/>
+      <path d="M125 90 L159 98 L160 130 L126 122 Z"/>
+    </g>
+    <g id="window-reflections" fill="none" stroke="#bdbdbd" stroke-width="1.4">
+      <path d="M42 76 L61 81 M87 86 L106 91 M132 96 L151 101"/>
+    </g>
+    <path id="side-trim" d="M23 133 L190 172 L191 180 L24 141 Z"
+          fill="#555555" stroke-width="1.3"/>
+    <path id="cab-seam" d="M174 85 L183 199" fill="none" stroke-width="1.4"/>
+    <text id="side-lettering" x="40" y="124" transform="rotate(13 40 124)"
+          font-family="Arial, sans-serif" font-size="11" font-weight="bold"
+          fill="#171717" stroke="none" letter-spacing="2">MONO</text>
+
+    <g id="sinister-cab" transform="matrix(1,-0.34,0.06,1,184,85)">
+      <path id="nose-shell" d="M0 14 Q0 0 16 0 L79 0 Q95 0 97 17 L104 91 Q109 117 85 130
+            Q55 145 23 134 Q0 128 -1 109 Z" fill="#dedede" stroke-width="2.8"/>
+      <path id="windshield" d="M12 24 Q52 14 84 25 L88 61 Q53 71 13 62 Z"
+            fill="#222222" stroke-width="2"/>
+      <g id="angry-headlights" fill="#ffffff" stroke="none">
+        <path d="M17 35 L44 48 L18 54 Z"/>
+        <path d="M78 35 L53 48 L80 54 Z"/>
+      </g>
+      <path id="brow-ridge" d="M11 27 L45 43 M53 43 L85 27" fill="none" stroke-width="5"/>
+      <path id="grinning-grille" d="M15 79 Q52 101 90 77 L88 109 Q51 133 18 111 Z"
+            fill="#222222" stroke-width="2.2"/>
+      <g id="grille-teeth" fill="#ffffff" stroke="none">
+        <path d="M20 84 L30 89 L26 102 Z M35 91 L46 94 L40 108 Z
+                 M52 95 L63 92 L58 108 Z M69 90 L82 84 L76 101 Z"/>
+        <path d="M24 112 L32 101 L36 118 Z M44 121 L51 109 L57 121 Z
+                 M65 118 L70 105 L78 113 Z"/>
+      </g>
+      <path id="chin-highlight" d="M25 128 Q56 137 86 120" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path id="roof-vent" d="M32 8 L66 8 M35 13 L63 13" fill="none" stroke="#555555" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <path id="speech-bubble" d="M346 16 H744 Q766 16 766 38 V142 Q766 164 744 164 H346
+        Q324 164 324 142 V134 L294 148 L324 103 V38 Q324 16 346 16 Z"
+        fill="#ffffff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/>
+  <g id="riddle-text" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, monospace"
+     font-size="18" fill="#111111">
+    <text x="348" y="90">Your riddle goes here.</text>
+  </g>
+</svg>
