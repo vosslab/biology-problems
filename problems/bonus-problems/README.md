@@ -9,12 +9,46 @@ Run from the repository root. Each run draws fresh scenario data with the usual 
 source source_me.sh && python3 problems/bonus-problems/mental_rotation.py -d 5
 source source_me.sh && python3 problems/bonus-problems/riddles.py -d 1
 source source_me.sh && python3 problems/bonus-problems/matching_socks.py -d 5
+source source_me.sh && python3 problems/bonus-problems/procedural_puzzles.py -d 5
 ```
 
 The output is standard `bbq-*-questions.txt`. Mental rotation uses MC with four labeled
 objects in one self-contained SVG image. Riddles use FIB and socks use NUM, so a printed
 Fun Points page can leave an answer blank. The shared `--selftest` flag provides a browser
 preview. Generated question files and previews stay out of Git.
+
+## Procedural puzzles
+
+The fourth Fun Points category is procedural: a compact puzzle with a short answer,
+inspired by Putnam-style insights, rather than a mathematical proof. The generator
+randomly chooses one of six families; four use pigeonhole or worst-case counting.
+All use NUM output with an exact whole-number key and the standard BPQ anti-cheat defaults.
+
+| Family | Random data and reasoning target | Key |
+| --- | --- | --- |
+| Sock pairs | Colors and number of disjoint pairs; analyze the worst unpaired draw | `2 * pairs + colors - 1` |
+| Wearable gloves | Left/right counts by color and required pairs; distinguish handedness | Sum of larger handed counts, plus required pairs |
+| Sum cards | Distinct numbered cards and target sum; find complementary pairs and the singleton | One more than the maximum safe selection |
+| Divisible cards | Distinct cards numbered 1 through a random limit; recognize divisibility chains | `ceil(limit / 2) + 1` |
+| Nugget orders | Three pack sizes; combine whole packs to find the largest impossible order | Computed reachable totals, not a two-pack formula |
+| River crossings | Fox/chicken/grain or a fox with several chickens; plan returns and safe shores | 7 for the classic case; `2 * chickens + 3` for the flock |
+
+The target is analysis and planning, imitating the data-first puzzle examples in
+[QUESTION_EXEMPLARS.md](../../docs/QUESTION_EXEMPLARS.md). There are no distractors or
+proof prompts. Likely mistakes include treating a guarantee as a probability, reusing
+a sock in two pairs, ignoring glove handedness, overlooking the unpaired middle card,
+assuming two nugget pack sizes, and forgetting return crossings. Neither the method
+name nor a worked solution appears in the student prompt.
+
+For example, cards numbered 1-60 require 31 draws to guarantee that one number divides
+another; packs of 6, 9 and 20 have 43 as the largest impossible order. These examples
+guide the generator, rather than becoming fixed questions on every exam.
+
+Original wording and parameterized variants draw on the classic examples discussed in
+[Hani Pajela's pigeonhole article](https://mathramblings.substack.com/p/pigeonhole-principle)
+and [the pigeonhole overview](https://en.wikipedia.org/wiki/Pigeonhole_principle).
+The glove question explicitly checks left/right matching; several gloves of one hand
+alone do not guarantee a wearable pair.
 
 ## Authoring contract
 

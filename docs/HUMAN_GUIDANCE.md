@@ -33,6 +33,8 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 
 ## Question writing
 
+- I especially like Putnam-style pigeonhole puzzles for procedural bonus questions.
+  These should be fun, complex puzzles with short answers, rather than mathematical proofs.
 - Student-facing voice, style, and pedagogy need as much care as the Python, which is already
   fine.
 - My content is not perfect either; we are developing best practices, not copying my old
