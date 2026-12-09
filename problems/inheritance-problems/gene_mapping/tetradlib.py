@@ -145,7 +145,8 @@ def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
 #===========================================================
 #===========================================================
 def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
-		dark_colors: list | None = None) -> str:
+		dark_colors: list | None = None, *, show_asci: bool = True) -> str:
+	"""Render the spore worksheet, optionally preceded by the ascus diagrams."""
 	list_of_tetrads = sorted(progeny_tetrads_count_dict)
 	genotypes = [genotype for tetrad in list_of_tetrads for genotype in tetrad]
 	gene_letters = ''.join(next(allele for allele in locus if allele != '+')
@@ -155,8 +156,10 @@ def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
 	colors = tuple('#' + color for color in dark_colors)
 	rows = [(index + 1, tetrad, progeny_tetrads_count_dict[tetrad])
 		for index, tetrad in enumerate(list_of_tetrads)]
-	visuals = _make_visual_panel(rows, gene_letters, colors)
-	table = visuals + f'<p>Combined total tetrads: {progeny_size:,d}</p>'
+	table = ''
+	if show_asci:
+		table = _make_visual_panel(rows, gene_letters, colors)
+		table += f'<p>Combined total tetrads: {progeny_size:,d}</p>'
 	table += _make_calculation_table(rows, gene_letters, colors, progeny_size)
 	if gml.is_valid_html(table) is False:
 		print(table)

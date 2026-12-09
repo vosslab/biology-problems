@@ -145,6 +145,16 @@ def generate_choices(answer: int, num_genes: int, num_choices: int,
 
 
 #============================================
+def parent_labels(scenario: dict) -> list:
+	"""Format the parent names used in the table and questions."""
+	labels = []
+	for parent in scenario['parents']:
+		name = html.escape(parent['name']).encode('ascii', 'xmlcharrefreplace').decode('ascii')
+		labels.append(bptools.colorHTMLText(name, parent['name_color'][1:]))
+	return labels
+
+
+#============================================
 def write_question(N: int, args: argparse.Namespace, scenario: dict | None = None) -> object:
 	"""Render one target using fresh parents or an explicitly shared scenario."""
 	if scenario is None:
@@ -152,11 +162,7 @@ def write_question(N: int, args: argparse.Namespace, scenario: dict | None = Non
 	validate_scenario(scenario)
 	parents = scenario['parents']
 	first, second = [parent['genotype'] for parent in parents]
-	# ASVS 1.2.1: encode names as text before wrapping them in validated color markup.
-	names = []
-	for parent in parents:
-		name = html.escape(parent['name']).encode('ascii', 'xmlcharrefreplace').decode('ascii')
-		names.append(bptools.colorHTMLText(name, parent['name_color'][1:]))
+	names = parent_labels(scenario)
 	counts = count_outcomes(scenario)
 	kind = args.question_type
 	term = cross_table.color_count_term(kind)

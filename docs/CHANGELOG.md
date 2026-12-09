@@ -4,6 +4,11 @@
 
 ### Additions and New Features
 
+- Generate shared question sets for four-gene cross counts, dihybrid chi-square
+  inference, and three-gene tetrad classification and map distances.
+
+- Correct deoxyribose spelling and hydroxyl terminology in the DNA–RNA bank.
+
 - Generate ordered two- and three-point testcross question sets from shared progeny counts.
 
 - Rebuild the riddle locomotive in a single low front three-quarter perspective, with a

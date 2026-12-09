@@ -11,10 +11,10 @@ true_statements:
     (duplex)
   truth2a: uracil in RNA takes the place of thymine in DNA
   truth2b: thymine in DNA takes the place of uracil in RNA
-  truth3a: the DNA sugar is dexoyribose, RNA has a different sugar
+  truth3a: the DNA sugar is deoxyribose, and RNA has a different sugar
   truth3b: the RNA sugar is ribose, DNA has a different sugar
-  truth4a: RNA nucleotides have a 2&prime; hydroxide (-OH) group, DNA does not
-  truth4b: DNA nucleotides are missing the 2&prime; hydroxide (-OH) group
+  truth4a: RNA nucleotides have a 2&prime; hydroxyl (-OH) group, DNA does not
+  truth4b: DNA nucleotides are missing the 2&prime; hydroxyl (-OH) group
   truth4c: DNA contains one less hydroxyl (-OH) group than RNA
   truth5a: double-stranded RNA is mostly in the A-form helix, whereas double-stranded
     DNA is mostly in the B-form helix
@@ -43,12 +43,12 @@ false_statements:
   false2h: thymine in DNA takes the place of adenine in RNA
   false3a: the DNA sugar is ribose, RNA has a different sugar
   false3b: the RNA sugar is deoxyribose, DNA has a different sugar
-  false4a: DNA nucleotides have a 2&prime; hydroxide (-OH) group, RNA does not
-  false4b: RNA nucleotides are missing the 2&prime; hydroxide (-OH) group compared
+  false4a: DNA nucleotides have a 2&prime; hydroxyl (-OH) group, RNA does not
+  false4b: RNA nucleotides are missing the 2&prime; hydroxyl (-OH) group compared
     to DNA
-  false4c: RNA nucleotides have an extra 4&prime; hydroxide (-OH) group, DNA does
+  false4c: RNA nucleotides have an extra 4&prime; hydroxyl (-OH) group, DNA does
     not
-  false4d: DNA nucleotides are missing the 4&prime; hydroxide (-OH) group compared
+  false4d: DNA nucleotides are missing the 4&prime; hydroxyl (-OH) group compared
     to RNA
   false4e: RNA contains one less hydroxyl (-OH) group than DNA
   false5a: double-stranded DNA is mostly in the A-form helix, whereas double-stranded
