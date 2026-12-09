@@ -162,7 +162,7 @@ class GelClassHtml(GelClass):
 
 	# Generate colgroup element for HTML table with column widths
 	def tableWidths(self):
-		space_width = 5
+		space_width = 12
 		# Initialize table and first colgroup
 		colgroup = '<table cellspacing="0" border="0"> '
 		colgroup += '<colgroup width="{0}"></colgroup> '.format(space_width)
@@ -186,7 +186,7 @@ class GelClassHtml(GelClass):
 		else:
 			td_block += (
 				f'<div style="height:14px; background-color:{band_color}; '
-				f'border-radius:4px; box-shadow:0 0 6px 1px {band_color};"></div>'
+				f'border-radius:4px; box-shadow:0 0 3px 1px {band_color};"></div>'
 			)
 		td_block += '</td> '
 		return td_block

@@ -31,14 +31,14 @@ def choose_student_names(count):
 
 def make_work_table(gene_list1, names, gene_list2=None, last_step='gametes'):
 	"""Show parental alleles and blank counts through the assessed step."""
-	cell_style = 'border: 1px solid #aaa; padding: 7px 9px; text-align: center;'
+	cell_style = 'border: 2px solid #666; padding: 7px 9px; text-align: center;'
 	label_style = cell_style + ' text-align: left; font-weight: normal;'
 	blank = f'<td style="{cell_style}">&nbsp;</td>'
 	blocked = f'<td style="{cell_style} background-color: #222;">&nbsp;</td>'
 	total_blank = f'<td style="{cell_style} background-color: #fce6cf;">&nbsp;</td>'
 	gene_count = len(gene_list1)
 	table = '<table style="border-collapse: collapse; font-family: Arial, sans-serif; '
-	table += 'font-size: 15px; color: #111; background-color: #fff;">'
+	table += 'font-size: 18px; color: #111; background-color: #fff;">'
 	table += f'<thead><tr><th scope="col" style="{label_style}">Genes &rarr;</th>'
 	for gene_pair in gene_list1:
 		table += f'<th scope="col" style="{cell_style} background-color: #c9dcf5;">'

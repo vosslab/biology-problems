@@ -115,7 +115,10 @@ def make_punnett_square_html(female_geno: str, male_geno: str) -> str:
 	female_alleles = list(female_geno)
 	male_alleles = list(male_geno)
 
-	html = '<table border="1" cellpadding="4" cellspacing="0" style="margin: 2px; border-collapse: collapse;">'
+	html = (
+		'<table border="1" cellpadding="6" cellspacing="0" '
+		'style="margin: 2px; border: 2px solid #444; border-collapse: collapse; font-size: 18px;">'
+	)
 
 	# Header row: male alleles
 	html += '<tr><td></td>'

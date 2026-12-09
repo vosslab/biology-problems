@@ -27,14 +27,12 @@ def enzyme_color_map(enzyme_names: list[str] | tuple[str, ...]) -> dict[str, str
 
 
 #============================================
-def make_vertical_tick(color: str, length: int = TICK_LENGTH) -> str:
-	"""Return a 3 px wide vertical map tick."""
-	tick_html = (
-		'<span style="background-color: ' + color
-		+ '; display: inline-block; font-size: 0; height: ' + str(length)
-		+ 'px; line-height: 0; width: ' + str(TICK_THICKNESS) + 'px;">&nbsp;</span>'
+def make_vertical_tick(color: str, left: int, top: int, length: int) -> str:
+	"""Position the tick itself so the text baseline cannot shift it."""
+	return (
+		f'<span style="background-color: {color}; position: absolute; '
+		f'left: {left}px; top: {top}px; width: {TICK_THICKNESS}px; height: {length}px;"></span>'
 	)
-	return tick_html
 
 
 #============================================

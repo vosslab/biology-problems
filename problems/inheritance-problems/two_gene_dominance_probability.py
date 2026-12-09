@@ -71,11 +71,12 @@ def build_scenarios() -> list[tuple]:
 
 #=====================
 def phenotype_tables(model: tuple) -> str:
-	text = ""
+	text = '<div style="display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 16px;">'
 	for index, (gene, title, descriptions) in enumerate((
 		("A", "Petal color", PETALS[model[0]]),
 		("B", "Flower markings", MARKINGS[model[1]]),
 	)):
+		text += "<div>"
 		text += plantprobabilitylib.table_start(f"{title} (gene <i>{gene}</i>)")
 		style = plantprobabilitylib.CELL_STYLE
 		text += f"<tr><th scope='col' style='{style}'>Genotype</th>"
@@ -86,8 +87,8 @@ def phenotype_tables(model: tuple) -> str:
 			text += f"<span style='color: {plantprobabilitylib.GENE_COLORS[index]};'>"
 			text += plantprobabilitylib.locus_text(copies, gene) + "</span></th>"
 			text += f"<td style='{style}'>{descriptions[copies]}</td></tr>"
-		text += "</table>"
-	return text
+		text += "</table></div>"
+	return text + "</div>"
 
 
 #=====================

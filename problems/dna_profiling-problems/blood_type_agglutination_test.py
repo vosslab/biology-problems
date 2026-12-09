@@ -43,7 +43,7 @@ def coagulated_blood() -> str:
 	"""
 	table = ''
 	table += (
-		'<table style="border-collapse: collapse; border: 0px solid white;" '
+		'<table style="border-collapse: collapse; margin: auto; border: 0px solid white;" '
 		'cellpadding="0" cellspacing="150"><tbody>'
 	)
 
@@ -86,7 +86,8 @@ def createHtmlTable(code: str) -> str:
 		str: HTML string representing the blood test result table.
 	"""
 	table = ''
-	table += '<table style="border-collapse: collapse; border: 1px; border-color: black;">'
+	table += '<table style="border-collapse: collapse; table-layout: fixed; width: 320px;">'
+	table += '<colgroup>' + ('<col style="width: 76px;"/><col style="width: 4px;"/>' * 4) + '</colgroup>'
 	table += '<tbody>'
 	table += '<tr>'
 

@@ -41,8 +41,11 @@ def parse_arguments() -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description='Generate pedigree inheritance homework. '
 		'Difficulty combines family size, branching, and tracing depth; '
 		'all levels use the same inheritance-evidence checks.')
-	parser.add_argument('-A', '--autosomal', action='store_true',
+	patterns = parser.add_mutually_exclusive_group()
+	patterns.add_argument('-A', '--autosomal', action='store_true',
 		help='Use only autosomal dominant and autosomal recessive patterns (two choices).')
+	patterns.add_argument('--sex-linked', action='store_true',
+		help='Use only X-linked dominant, X-linked recessive, and Y-linked patterns.')
 	parser.add_argument('-s', '--seed', dest='seed', type=int, default=None,
 		help=argparse.SUPPRESS)
 	parser.add_argument('-r', '--review-dir', dest='review_dir', type=pathlib.Path, default=None,
@@ -157,7 +160,11 @@ def run(args: argparse.Namespace, question_format: str) -> None:
 	rng = random.Random(args.seed)
 	# bptools/QTI own final choice obfuscation; seed their legacy RNG for byte reproducibility.
 	random.seed(args.seed)
-	modes = inheritance.AUTOSOMAL_MODES if args.autosomal else inheritance.MODES
+	modes = inheritance.MODES
+	if args.autosomal:
+		modes = inheritance.AUTOSOMAL_MODES
+	elif args.sex_linked:
+		modes = tuple(mode for mode in modes if mode not in inheritance.AUTOSOMAL_MODES)
 	requested = args.duplicates
 	if args.max_questions is not None:
 		requested = min(requested, args.max_questions)
@@ -185,4 +192,6 @@ def run(args: argparse.Namespace, question_format: str) -> None:
 	outfile_parts = [args.difficulty]
 	if args.autosomal:
 		outfile_parts.append('autosomal')
+	elif args.sex_linked:
+		outfile_parts.append('sex_linked')
 	bptools.collect_and_write_questions(writer, args, bptools.make_outfile(*outfile_parts))

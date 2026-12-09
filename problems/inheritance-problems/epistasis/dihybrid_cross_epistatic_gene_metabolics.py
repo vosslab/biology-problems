@@ -454,7 +454,7 @@ def dominant_and_recessive_epistasis(color_set):
 def questionContent(gene_id):
 	question = '<br/>'
 	question += '<p>The diagram and description above explain the interaction of two genes. '
-	question += ' <b>Determine the dihybird cross phenotypic ratio.</b></p>'
+	question += ' <b>Determine the dihybrid cross phenotypic ratio.</b></p>'
 	#print(question)
 	return question
 
@@ -482,19 +482,16 @@ def gene_id_to_choice_html(gene_id: int, color_set: list, two_letters: list) -> 
 	Returns:
 		str: HTML block containing the label text and the dihybrid table.
 	"""
-	name = hybridcrosslib.gene_interaction_names_plus[gene_id]
+	phenotypes = bptools.number_to_cardinal(hybridcrosslib.gene_type_num_colors[gene_id])
 	ratio = hybridcrosslib.gene_type_ratios[gene_id]
 
 	assigned_colors = hybridcrosslib.dihybridAssignColorsModified(gene_id, color_set)
 
 	data_table = hybridcrosslib.createDiHybridTable(
-		two_letters[0], two_letters[1], assigned_colors, name
+		two_letters[0], two_letters[1], assigned_colors
 	)
 
-	choice_html = (
-		f"<p>These two genes would show {name} and a "
-		f"<b>{ratio} ratio</b>.</p> {data_table}"
-	)
+	choice_html = f"<p>{phenotypes.capitalize()} phenotypes in a <b>{ratio} ratio</b>.</p>{data_table}"
 	return choice_html
 
 #===================

@@ -49,6 +49,11 @@
 
 ### Fixes and Maintenance
 
+- Align linear digest ticks with the DNA and equalize blood-test wells. Separate gel
+  bands, enlarge Punnett and assortment tables, and strengthen assortment rules.
+  Pair related phenotype and cross tables and shorten epistasis choice captions.
+  Offer sex-linked-only pedigree draws.
+
 - Document the cytogenetic notation and chromosome-count generators in their folder README.
 
 - Soften the boundaries between bands in visual Giemsa questions and retain the band intensities

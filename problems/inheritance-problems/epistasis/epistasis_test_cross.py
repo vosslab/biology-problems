@@ -75,13 +75,10 @@ def get_cross_reference(letter1: str, letter2: str, color_set: list) -> str:
 		'<strong>9:3:3:1</strong>. A test cross normally produces '
 		'<strong>1:1:1:1</strong>.</p>'
 	)
-	for table in (f2_table, test_table):
-		text += (
-			'<div style="display: inline-block; vertical-align: top; '
-			'max-width: 100%; overflow-x: auto; margin: 0 12px 12px 0;">'
-			f'{table}</div> '
-		)
-	return text
+	return (
+		text + '<div style="display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: 16px;">'
+		f'<div>{f2_table}</div><div>{test_table}</div></div>'
+	)
 
 
 #===========================================================

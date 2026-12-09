@@ -79,10 +79,8 @@ def make_linear_map(length: int, label_dict: dict[int, str], dna_type: str) -> s
 			# Extra length points up toward the enzyme label.
 			tick_length += dna_render_lib.TICK_LABEL_EXTRA
 			tick_top -= dna_render_lib.TICK_LABEL_EXTRA
-		parts.append(dna_render_lib.make_positioned(
-			dna_render_lib.make_vertical_tick(tick_color, tick_length), tick_left, tick_top,
-			anchor='left'
-		))
+		parts.append(
+			dna_render_lib.make_vertical_tick(tick_color, tick_left, tick_top, tick_length))
 		parts.append(dna_render_lib.make_positioned(
 			dna_render_lib.make_coordinate_label(coordinate, include_unit=False), position, 90
 		))
