@@ -78,14 +78,15 @@ def get_question_text(data: dict, show_expected: bool = True) -> str:
 	headers = ["Face", "Observed"]
 	if show_expected:
 		headers.append("Expected")
-	labels = [die_face(index) for index in range(1, 7)]
 	rows = []
-	for label, value in zip(labels, data["observed"]):
-		row = [label, value]
-		if show_expected:
-			row.append(data["expected"])
+	for start in range(0, 6, 3):
+		row = []
+		for index in range(start, start + 3):
+			row.extend([die_face(index + 1), data["observed"][index]])
+			if show_expected:
+				row.append(data["expected"])
 		rows.append(row)
-	text = chisquarelib.render_table(headers, rows)
+	text = chisquarelib.render_table(headers * 3, rows)
 	text += f'<p>You roll a six-sided die {data["total"]} times. '
 	text += 'The <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> '
 	text += f'is that each face has probability {slanted_fraction("1", "6")} on every roll.</p>'

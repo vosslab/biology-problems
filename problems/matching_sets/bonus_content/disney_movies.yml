@@ -1,7 +1,7 @@
 # Bonus matching bank: identify Disney and Pixar movies from plot clues.
 # Author-supplied clues may exceed 100 characters; preserve their wording.
 topic: Disney and Pixar movies
-items to match per question: 4
+items to match per question: 12
 key description: Disney or Pixar movie
 keys description: Disney and Pixar movies
 value description: plot clue

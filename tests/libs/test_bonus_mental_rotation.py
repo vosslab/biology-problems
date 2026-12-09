@@ -69,6 +69,8 @@ def test_svg_contains_the_same_geometry_that_was_keyed(monkeypatch: object) -> N
 	module = lib_test_utils.import_from_repo_path(SCRIPT)
 	monkeypatch.setattr(module, 'random', random.Random(903))
 	item = module.write_question(1, argparse.Namespace())
+	assert len(item.choices_list) == 4
+	assert all('data:image/svg+xml;base64,' in choice for choice in item.choices_list)
 	encoded = re.search(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', item.question_text)[1]
 	root = xml.etree.ElementTree.fromstring(base64.b64decode(encoded))
 	namespace = {'svg': 'http://www.w3.org/2000/svg'}

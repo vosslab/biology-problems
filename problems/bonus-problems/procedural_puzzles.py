@@ -131,7 +131,6 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 	generator = random.choice((sock_pairs, matching_gloves, sum_cards,
 		divisor_cards, nugget_orders, river_crossing))
 	text, answer = generator()
-	text += '<p>Answer with a whole number, for example, "101".</p>'
 	item = bptools.formatBB_NUM_Question(N, text, answer, 0, tol_message=False)
 	return item
 

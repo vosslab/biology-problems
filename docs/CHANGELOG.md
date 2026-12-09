@@ -4,6 +4,19 @@
 
 ### Additions and New Features
 
+- Redraw MONO from a low frontal view with a broad nose, narrow receding side, recessed amber-rimmed headlights and a slatted intake; aim the bubble tail at its mouth.
+
+- Default the Disney bonus matching bank to twelve items.
+
+- Let the print formatter supply the procedural puzzle's single answer prompt;
+  remove the redundant whole-number example from its stem.
+- Emit separate reference and four MC image choices for mental rotation, preserving a common cube scale.
+
+- Arrange the six dice outcomes in three columns and two rows, keeping each face's
+  observed and optional expected counts together in the chi-square questions.
+- Introduce the fictional mosaic-plant traits before their genotype keys. Keep the
+  two-gene tables simple and place their labels in prose, avoiding caption clipping
+  in printed exports; remove the side-by-side layout wrappers.
 - Give YAML riddles an original Blaine-inspired monorail and speech bubble, using
   grayscale editable SVG artwork. Preserve verse, expand longer bubbles, supply
   the complete riddle as accessible text, and keep answers outside the illustration.
@@ -23,6 +36,10 @@
   with quarter-turn enumeration. Use equal cube counts and readable grayscale faces.
 - Move the instructor's three existing riddles and matching-pair sock puzzle into standard
   BPQ FIB and NUM generators. Vary sock colors and counts, with answers from four to six.
+
+### Fixes and Maintenance
+
+- Label the multicolor chromosome diagrams as false color in the generator and its documentation.
 
 ## 2026-12-08
 

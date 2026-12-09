@@ -71,13 +71,11 @@ def build_scenarios() -> list[tuple]:
 
 #=====================
 def phenotype_tables(model: tuple) -> str:
-	text = "<div>"
+	text = ""
 	for index, (gene, title, descriptions) in enumerate((
 		("A", "Petal color", PETALS[model[0]]),
 		("B", "Flower markings", MARKINGS[model[1]]),
 	)):
-		# Keep each key intact when tables become images in Blackboard exports.
-		text += "<div style='display: inline-block; vertical-align: top; margin-right: 16px;'>"
 		text += plantprobabilitylib.table_start(f"{title} (gene <i>{gene}</i>)")
 		style = plantprobabilitylib.CELL_STYLE
 		text += f"<tr><th scope='col' style='{style}'>Genotype</th>"
@@ -88,8 +86,7 @@ def phenotype_tables(model: tuple) -> str:
 			text += f"<span style='color: {plantprobabilitylib.GENE_COLORS[index]};'>"
 			text += plantprobabilitylib.locus_text(copies, gene) + "</span></th>"
 			text += f"<td style='{style}'>{descriptions[copies]}</td></tr>"
-		text += "</table></div> "
-	text += "</div>"
+		text += "</table>"
 	return text
 
 
@@ -206,9 +203,11 @@ def write_question(N: int, args: argparse.Namespace) -> object | None:
 	if N > len(SCENARIOS):
 		return None
 	model, first, second, kind, targets = SCENARIOS[N - 1]
-	text = phenotype_tables(model)
-	text += "<p>In mosaic plants, genes <i>A</i> and <i>B</i> assort "
-	text += "independently. The parents below are crossed.</p>"
+	text = "<p>In a fictional species of mosaic plant, gene <i>A</i> controls petal "
+	text += "color and gene <i>B</i> controls flower markings. The genes assort "
+	text += "independently. The tables show the appearance of each genotype.</p>"
+	text += phenotype_tables(model)
+	text += "<p>The parents below are crossed.</p>"
 	text += parent_table(model, first, second)
 	text += request_text(model, kind, targets)
 	choices, answer = plantprobabilitylib.make_choices(answer_terms(first, second, targets),

@@ -174,39 +174,35 @@ def render_object(cubes: tuple, prefix: str, center: tuple, scale: float) -> str
 
 
 #============================================
-def render_svg(reference: tuple, objects: list) -> str:
-	"""Compose one reference and a two-by-two choice panel for screen and print."""
+def render_svgs(reference: tuple, objects: list) -> list:
+	"""Draw separate reference and choice panels at one shared cube scale."""
 	all_objects = [reference] + objects
 	bounds = [projected_bounds(cubes) for cubes in all_objects]
 	scale = min(28, *(min(194 / (x1-x0), 140 / (y1-y0)) for x0, y0, x1, y1 in bounds))
-	result = '<svg xmlns="http://www.w3.org/2000/svg" width="660px" height="370px" '
-	result += 'viewBox="0 0 660 370" role="img" aria-labelledby="puzzle-title puzzle-description">'
-	result += '<title id="puzzle-title">Mental rotation puzzle</title>'
-	result += '<desc id="puzzle-description">Reference at left; objects A and B above C and D '
-	result += 'at right. Equal cubes, orthographic isometric projection, grayscale faces.</desc>'
-	# Geometry records the figure parameters without exposing answer roles or transformations.
-	result += '<metadata>' + json.dumps({'cubes': all_objects}) + '</metadata>'
-	result += '<rect width="660" height="370" fill="#fff"/>'
-	result += '<g font-family="Atkinson Hyperlegible Next, sans-serif" font-size="18" '
-	result += 'font-weight="bold" text-anchor="middle" fill="#111">'
-	result += '<text x="110" y="92">Reference</text>'
-	for index, letter in enumerate('ABCD'):
-		x, y = 330 + (index % 2) * 220, 24 + (index // 2) * 185
-		result += f'<text x="{x}" y="{y}">{letter}</text>'
-	result += '</g>'
-	result += render_object(reference, 'reference-object', (110, 205), scale)
-	for index, cubes in enumerate(objects):
-		center = (330 + (index % 2) * 220, 104 + (index // 2) * 185)
-		result += render_object(cubes, f'object-{index}', center, scale)
-	result += '</svg>'
-	return result
+	panels = []
+	for index, cubes in enumerate(all_objects):
+		label = 'Reference' if index == 0 else 'Candidate'
+		panel = '<svg xmlns="http://www.w3.org/2000/svg" width="220px" height="180px" '
+		panel += 'viewBox="0 0 220 180" role="img" aria-labelledby="title description">'
+		panel += f'<title id="title">{label} cube object</title>'
+		panel += '<desc id="description">Equal cubes in orthographic isometric projection with grayscale faces.</desc>'
+		if index == 0:
+			panel += '<metadata>' + json.dumps({'cubes': all_objects}) + '</metadata>'
+		panel += '<rect width="220" height="180" fill="#fff"/>'
+		panel += render_object(cubes, 'cube-object', (110, 90), scale)
+		panels.append(panel + '</svg>')
+	return panels
+
+
+#============================================
+def image_html(svg: str, label: str) -> str:
+	encoded = base64.b64encode(svg.encode('ascii')).decode('ascii')
+	return f'<img src="data:image/svg+xml;base64,{encoded}" alt="{label}"/>'
 
 
 #============================================
 def get_question_text(svg: str) -> str:
-	encoded = base64.b64encode(svg.encode('ascii')).decode('ascii')
-	text = f'<p><img src="data:image/svg+xml;base64,{encoded}" '
-	text += 'alt="Reference cube object and four candidate objects labeled A through D"/></p>'
+	text = '<p>' + image_html(svg, 'Reference cube object') + '</p>'
 	text += '<p>You may rotate the rigid objects in any direction. A mirror reflection '
 	text += 'is a different object. Which one of objects A-D matches the reference '
 	text += 'after rotation?</p>'
@@ -216,8 +212,9 @@ def get_question_text(svg: str) -> str:
 #============================================
 def write_question(N: int, args: argparse.Namespace) -> object:
 	reference, objects, answer_index = make_puzzle()
-	text = get_question_text(render_svg(reference, objects))
-	choices = [f'Object {letter}' for letter in 'ABCD']
+	panels = render_svgs(reference, objects)
+	text = get_question_text(panels[0])
+	choices = [image_html(panel, 'image') for panel in panels[1:]]
 	item = bptools.formatBB_MC_Question(N, text, choices, choices[answer_index])
 	return item
 

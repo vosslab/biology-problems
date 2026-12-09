@@ -33,10 +33,10 @@ def render_riddle_svg(question: str) -> str:
 	root.set('height', f'{height}px')
 	root.set('viewBox', f'0 0 780 {height}')
 	elements['background'].set('height', str(height))
-	elements['train-description'].text = 'A grinning monorail asks: ' + question
+	elements['train-description'].text = 'A knowing blue-steel monorail asks: ' + question
 	elements['speech-bubble'].set('d', f'M346 16 H744 Q766 16 766 38 V{bottom - 22} '
 		f'Q766 {bottom} 744 {bottom} H346 Q324 {bottom} 324 {bottom - 22} '
-		'V134 L294 148 L324 103 V38 Q324 16 346 16 Z')
+		'V134 L286 151 L324 103 V38 Q324 16 346 16 Z')
 	text_group = elements['riddle-text']
 	for child in list(text_group):
 		text_group.remove(child)

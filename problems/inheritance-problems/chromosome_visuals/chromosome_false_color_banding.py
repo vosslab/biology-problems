@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Identify homologous chromosomes by their multicolor FISH banding patterns."""
+"""Identify homologous chromosomes by their false-color banding patterns."""
 
 import random
 
@@ -18,8 +18,7 @@ BAND_STYLES = {
 def write_question(number: int, _args) -> bptools.item_types.MC:
 	short_arm = ''.join(random.sample('BBMMOOT', 7))
 	long_arm = ''.join(random.sample('BBBBMMMMOOOTTTT', 15))
-	introduction = ('Multicolor fluorescence in situ hybridization (FISH) banding uses fluorescent '
-		'probes to show different chromosome regions in different colors.')
+	introduction = 'False colors distinguish the bands in these chromosome diagrams.'
 	return chromosome_banding.format_homolog_question(number, short_arm, long_arm, introduction,
 		'reference chromosome', band_styles=BAND_STYLES)
 

@@ -12,8 +12,8 @@ source source_me.sh && python3 problems/bonus-problems/matching_socks.py -d 5
 source source_me.sh && python3 problems/bonus-problems/procedural_puzzles.py -d 5
 ```
 
-The output is standard `bbq-*-questions.txt`. Mental rotation uses MC with four labeled
-objects in one self-contained SVG image. Riddles use FIB; socks and procedural puzzles use NUM, so a printed
+The output is standard `bbq-*-questions.txt`. Mental rotation uses a reference SVG in the setup and four separate SVG image
+choices, printed as a lettered `Choices 4` row at the same cube scale. Riddles use FIB; socks and procedural puzzles use NUM, so a printed
 Fun Points page can leave an answer blank. The shared `--selftest` flag provides a browser
 preview. Generated question files and previews stay out of Git.
 
@@ -116,4 +116,6 @@ These are classroom puzzles inspired by those examples, with original drawings a
 Construction references consulted locally through the SVG authoring skill were Robertson's
 *How to Draw* (2013), "X-Y-Z Coordinate System" and "Drawing boxes in perspective", and
 *Mastering SVG* (2018), "viewBox and viewport in SVG". They inform consistent cube axes,
-face values, and a scalable SVG coordinate system.
+the monorail's front/side/top construction, face values, and scalable SVG coordinates.
+The train combines the requested [Blaine reference](https://darktower.fandom.com/wiki/Blaine_the_Mono)
+with the single-guideway form visible in [this monorail photograph](https://commons.wikimedia.org/wiki/File:Monorail_Coral.jpg).

@@ -58,8 +58,8 @@ def genotype_text(genotype: tuple) -> str:
 
 #=====================
 def table_start(caption: str) -> str:
-	text = "<table style='border-collapse: collapse; margin: 12px 0;'>"
-	text += f"<caption><strong>{caption}</strong></caption>"
+	text = f"<p><strong>{caption}</strong></p>"
+	text += "<table style='border-collapse: collapse;'>"
 	return text
 
 

@@ -33,7 +33,7 @@ inline HTML.
 
 | Generator | What students do |
 | --- | --- |
-| [chromosome_banding.py](chromosome_banding.py) and [chromosome_fish_banding.py](chromosome_fish_banding.py) | Identify a homolog by comparing Giemsa or multicolor FISH bands across both chromosome arms. |
+| [chromosome_banding.py](chromosome_banding.py) and [chromosome_false_color_banding.py](chromosome_false_color_banding.py) | Identify a homolog by comparing grayscale Giemsa or false-color bands across both chromosome arms. |
 | [inversion_meiosis.py](inversion_meiosis.py) | Select the two direct crossover products. |
 | [unequal_crossover_duplication_meiosis.py](unequal_crossover_duplication_meiosis.py) | Predict both products and their copy counts after a crossover at misaligned tandem-repeat boundaries. |
 | [translocation_meiosis_gametes.py](translocation_meiosis_gametes.py) | Select the two gametes produced by the specified segregation pattern in a balanced reciprocal translocation. |

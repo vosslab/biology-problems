@@ -1,67 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780px" height="244px" viewBox="0 0 780 244"
-     role="img" aria-labelledby="train-title train-description">
-  <title id="train-title">A sinister monorail poses a riddle</title>
-  <desc id="train-description">An original grinning monorail with a speech bubble, inspired by Blaine the Mono.</desc>
-  <rect id="background" width="780" height="244" fill="#ffffff"/>
-
-  <g id="single-guideway" stroke="#202020" stroke-width="2" stroke-linejoin="round">
-    <path d="M18 168 L100 140 L301 186 L217 219 Z" fill="#dddddd"/>
-    <path d="M18 168 L217 213 L217 226 L18 181 Z" fill="#a4a4a4"/>
-    <path d="M217 213 L301 181 L301 194 L217 226 Z" fill="#777777"/>
-    <path d="M124 204 L151 210 L151 237 L124 231 Z" fill="#bcbcbc"/>
-    <path d="M151 210 L168 203 L168 230 L151 237 Z" fill="#858585"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="780px" height="244px" viewBox="0 0 780 244" role="img" aria-labelledby="train-title train-description">
+<title id="train-title">MONO approaches with a riddle</title>
+<desc id="train-description">A knowing blue-steel monorail seen low from the front, straddling one guideway, speaks through a white riddle bubble.</desc>
+<rect id="background" width="780" height="244" fill="#fff"/>
+<g id="single-guideway" stroke="#101619" stroke-width="1.8" stroke-linejoin="round">
+ <path d="M26 134 L53 130 L233 230 L207 242 Z" fill="#8d9ca2"/>
+ <path d="M26 134 L207 230 L207 242 L26 144 Z" fill="#53636c"/>
+ <path d="M175 222 L207 230 L207 244 L175 244 Z" fill="#253139"/>
+ <path d="M207 230 L233 219 L233 234 L207 244 Z" fill="#657881"/>
+</g>
+<g id="monorail" stroke="#101619" stroke-linejoin="round" stroke-linecap="round">
+ <path id="roof" d="M25 26 L203 29 L285 51 L98 48 Z" fill="#687d88" stroke-width="2.2"/>
+ <path id="long-side" d="M25 31 L99 56 L91 198 L27 139 Q18 133 19 120 L18 43 Q18 34 25 31 Z" fill="#253139" stroke-width="2.5"/>
+ <path d="M24 32 L98 57" fill="none" stroke="#91a3ab" stroke-width="1"/>
+ <g id="side-windows" fill="#101619" stroke="#71838d" stroke-width="1">
+  <path d="M27 42 L40 47 L40 72 L27 65 Z"/><path d="M47 49 L65 56 L64 87 L47 78 Z"/><path d="M73 58 L94 65 L92 105 L72 94 Z"/>
+ </g>
+ <path id="window-reflections" d="M30 45 L36 48 M51 53 L60 57 M77 62 L88 67" fill="none" stroke="#b4c2c7" stroke-width="1"/>
+ <text id="side-lettering" transform="matrix(0.88,0.43,-0.04,1,27,94)" font-family="Atkinson Hyperlegible Next, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="1.1" fill="#c0cbd0" stroke="none">MONO</text>
+ <path id="side-trim" d="M23 116 L93 155 L92 164 L24 124 Z" fill="#101619" stroke-width="1"/>
+ <path id="cab-seam" d="M95 64 L88 182" fill="none" stroke="#0b1114" stroke-width="2"/>
+ <g id="sinister-cab">
+  <path id="nose-shell" d="M100 53 Q188 45 281 55 Q294 58 297 78 L311 179 Q315 198 300 209 Q194 226 91 207 Q79 200 82 181 L90 78 Q91 60 100 53 Z" fill="#465965" stroke-width="3"/>
+  <path id="nose-right-shade" d="M281 58 Q291 68 291 84 L302 178 Q306 192 295 202 L306 198 Q314 191 310 177 L297 78 Q293 58 281 58 Z" fill="#354650" stroke="none"/>
+  <path id="roof-highlight" d="M105 56 Q189 50 278 57" fill="none" stroke="#a6b6be" stroke-width="1.3"/>
+  <path id="windshield" d="M106 82 Q190 77 281 82 L290 120 Q196 140 97 126 Z" fill="#101619" stroke-width="2"/>
+  <path id="brow-ridge" d="M101 81 Q146 85 191 102 Q239 82 284 78 L287 92 Q242 96 193 116 Q147 99 99 96 Z" fill="#253139" stroke-width="2"/>
+  <path id="brow-highlight" d="M105 82 Q149 87 191 102 Q239 84 282 80" fill="none" stroke="#9cafb8" stroke-width="1.25"/>
+  <g id="angry-headlights" fill="#fff1b8" stroke="#F29B32" stroke-width="1.4">
+   <path d="M111 101 L176 118 L175 123 L111 110 Z"/><path d="M212 116 L278 98 L279 107 L213 122 Z"/>
   </g>
-
-  <g id="monorail" stroke="#171717" stroke-linejoin="round" stroke-linecap="round">
-    <path id="roof" d="M25 48 L112 17 Q125 13 141 18 L275 49 L188 85 Z"
-          fill="#f1f1f1" stroke-width="2.8"/>
-    <path id="long-side" d="M25 48 L188 85 L198 205 L28 165 Q17 162 17 148 L17 66 Q17 53 25 48 Z"
-          fill="#bababa" stroke-width="2.8"/>
-    <path id="roof-highlight" d="M43 47 L119 23 L248 52" fill="none" stroke="#ffffff" stroke-width="3"/>
-
-    <g id="side-windows" fill="#303030" stroke-width="1.6">
-      <path d="M35 70 L69 78 L70 110 L36 102 Z"/>
-      <path d="M80 80 L114 88 L115 120 L81 112 Z"/>
-      <path d="M125 90 L159 98 L160 130 L126 122 Z"/>
-    </g>
-    <g id="window-reflections" fill="none" stroke="#bdbdbd" stroke-width="1.4">
-      <path d="M42 76 L61 81 M87 86 L106 91 M132 96 L151 101"/>
-    </g>
-    <path id="side-trim" d="M23 133 L190 172 L191 180 L24 141 Z"
-          fill="#555555" stroke-width="1.3"/>
-    <path id="cab-seam" d="M174 85 L183 199" fill="none" stroke-width="1.4"/>
-    <text id="side-lettering" x="40" y="124" transform="rotate(13 40 124)"
-          font-family="Arial, sans-serif" font-size="11" font-weight="bold"
-          fill="#171717" stroke="none" letter-spacing="2">MONO</text>
-
-    <g id="sinister-cab" transform="matrix(1,-0.34,0.06,1,184,85)">
-      <path id="nose-shell" d="M0 14 Q0 0 16 0 L79 0 Q95 0 97 17 L104 91 Q109 117 85 130
-            Q55 145 23 134 Q0 128 -1 109 Z" fill="#dedede" stroke-width="2.8"/>
-      <path id="windshield" d="M12 24 Q52 14 84 25 L88 61 Q53 71 13 62 Z"
-            fill="#222222" stroke-width="2"/>
-      <g id="angry-headlights" fill="#ffffff" stroke="none">
-        <path d="M17 35 L44 48 L18 54 Z"/>
-        <path d="M78 35 L53 48 L80 54 Z"/>
-      </g>
-      <path id="brow-ridge" d="M11 27 L45 43 M53 43 L85 27" fill="none" stroke-width="5"/>
-      <path id="grinning-grille" d="M15 79 Q52 101 90 77 L88 109 Q51 133 18 111 Z"
-            fill="#222222" stroke-width="2.2"/>
-      <g id="grille-teeth" fill="#ffffff" stroke="none">
-        <path d="M20 84 L30 89 L26 102 Z M35 91 L46 94 L40 108 Z
-                 M52 95 L63 92 L58 108 Z M69 90 L82 84 L76 101 Z"/>
-        <path d="M24 112 L32 101 L36 118 Z M44 121 L51 109 L57 121 Z
-                 M65 118 L70 105 L78 113 Z"/>
-      </g>
-      <path id="chin-highlight" d="M25 128 Q56 137 86 120" fill="none" stroke="#ffffff" stroke-width="2"/>
-      <path id="roof-vent" d="M32 8 L66 8 M35 13 L63 13" fill="none" stroke="#555555" stroke-width="1.3"/>
-    </g>
+  <path id="center-nose-crease" d="M193 120 L191 133" fill="none" stroke="#2c3c46" stroke-width="2"/>
+  <path id="grinning-grille" d="M110 140 Q193 151 282 132 L286 160 Q208 189 108 171 Z" fill="#101619" stroke="#253139" stroke-width="4"/>
+  <g id="intake-slats" fill="#536974" stroke="#0a1013" stroke-width="1.1">
+   <path d="M128 145 L137 147 L138 171 L128 170 Z"/><path d="M157 149 L168 150 L169 176 L158 175 Z"/>
+   <path d="M189 150 L200 149 L202 177 L191 178 Z"/><path d="M222 146 L233 144 L236 172 L225 175 Z"/>
+   <path d="M255 139 L265 137 L269 164 L259 168 Z"/>
   </g>
-
-  <path id="speech-bubble" d="M346 16 H744 Q766 16 766 38 V142 Q766 164 744 164 H346
-        Q324 164 324 142 V134 L294 148 L324 103 V38 Q324 16 346 16 Z"
-        fill="#ffffff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/>
-  <g id="riddle-text" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, monospace"
-     font-size="18" fill="#111111">
-    <text x="348" y="90">Your riddle goes here.</text>
+  <path id="knowing-intake-corner" d="M254 137 Q270 132 281 131" fill="none" stroke="#91a6b0" stroke-width="1.3"/>
+  <path id="lower-nose-panel" d="M98 179 Q191 197 299 174 L302 191 Q194 213 94 193 Z" fill="#3a4d59" stroke="none"/>
+  <g id="weathering" fill="none" stroke="#8b9da7" stroke-width="1" opacity="0.48">
+   <path d="M105 68 L123 66 M109 72 L117 71 M262 66 L275 68 M91 156 L96 144 M288 153 L292 164 M109 186 L130 190 M263 184 L278 181"/>
   </g>
+  <path id="broad-bumper" d="M88 190 Q191 213 306 187 L313 202 Q206 235 81 210 Z" fill="#253139" stroke-width="3"/>
+  <path id="bumper-highlight" d="M90 193 Q193 216 305 190" fill="none" stroke="#a3b5bd" stroke-width="1.5"/>
+  <path id="bumper-bottom" d="M90 211 Q198 231 305 205" fill="none" stroke="#101619" stroke-width="3"/>
+  <path id="guideway-saddle" d="M141 220 L159 223 L159 235 L141 230 Z M240 222 L259 217 L259 229 L240 235 Z" fill="#101619" stroke-width="1.5"/>
+ </g>
+</g>
+<path id="speech-bubble" d="M346 16 H744 Q766 16 766 38 V142 Q766 164 744 164 H346 Q324 164 324 142 V134 L286 151 L324 103 V38 Q324 16 346 16 Z" fill="#fff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/>
+<g id="riddle-text" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, monospace" font-size="18" fill="#111"><text x="348" y="90">Your riddle goes here.</text></g>
 </svg>
