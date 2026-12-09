@@ -631,7 +631,7 @@ def get_double_counts(distance_tuple, progeny_size_int):
 
 #===========================================================
 #===========================================================
-def tetrad_calculation_string(tt_values, npd_values, total) -> str:
+def tetrad_calculation_string(tt_values, npd_values, total, *, inline: bool = False) -> tuple:
 	"""
 	Generates an HTML-formatted string representing the genetic distance calculation in centiMorgans (cM).
 
@@ -645,6 +645,7 @@ def tetrad_calculation_string(tt_values, npd_values, total) -> str:
 		tt_values (tuple): A tuple of integers representing the count of TT genotypes.
 		npd_values (tuple): A tuple of integers representing the count of NPD genotypes.
 		total (int): The total progeny count, used as the denominator in the calculation.
+		inline (bool): Keep the worked calculation in editable text for print choices.
 
 	Returns:
 		str: A formatted HTML string showing the detailed genetic distance calculation and final result in cM.
@@ -668,6 +669,11 @@ def tetrad_calculation_string(tt_values, npd_values, total) -> str:
 	formatted_npd_values = ' + '.join(f'{val:,d}' for val in npd_list)
 
 	numerator = f'&half;({formatted_tt_values}) + 3&times;({formatted_npd_values})'
+	if inline:
+		distance = (tt_val_sum / 2 + 3 * npd_val_sum) / total
+		result = f'{100 * distance:.2f}'.rstrip('0').rstrip('.')
+		relation = '=' if math.isclose(float(result), 100 * distance) else '&asymp;'
+		return f'({numerator}) &divide; {total:,} &times; 100 {relation} {result} cM', distance
 	choice_text += gml.format_fraction(f'{numerator}', f'{total:,d}') + ' = '
 
 	# Step 4: Substitute the total sums for TT and NPD into the formula

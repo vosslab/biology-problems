@@ -76,25 +76,24 @@ def phenotype_tables(model: tuple) -> str:
 		("A", "Petal color", PETALS[model[0]]),
 		("B", "Flower markings", MARKINGS[model[1]]),
 	)):
-		text += "<div>"
-		text += plantprobabilitylib.table_start(f"{title} (gene <i>{gene}</i>)")
 		style = plantprobabilitylib.CELL_STYLE
-		text += f"<tr><th scope='col' style='{style}'>Genotype</th>"
-		text += f"<th scope='col' style='{style}'>Appearance</th></tr>"
+		text += "<table style='border-collapse: collapse;'><colgroup span='2'></colgroup>"
+		text += f"<tr><th colspan='2' scope='colgroup' style='{style}'>"
+		text += f"{title} (gene <i>{gene}</i>)</th></tr>"
 		for copies in (2, 1, 0):
 			background = ("#f6e5f4", "#e2eef9")[index]
 			text += f"<tr><th scope='row' style='{style} background-color: {background};'>"
 			text += f"<span style='color: {plantprobabilitylib.GENE_COLORS[index]};'>"
 			text += plantprobabilitylib.locus_text(copies, gene) + "</span></th>"
 			text += f"<td style='{style}'>{descriptions[copies]}</td></tr>"
-		text += "</table></div>"
+		text += "</table>"
 	return text + "</div>"
 
 
 #=====================
 def parent_table(model: tuple, first: tuple, second: tuple) -> str:
 	style = plantprobabilitylib.CELL_STYLE
-	text = plantprobabilitylib.table_start("Parent cross")
+	text = "<table style='border-collapse: collapse;'>"
 	text += f"<tr><th scope='col' style='{style}'>Plant</th>"
 	text += f"<th scope='col' style='{style}'>Petal color</th>"
 	text += f"<th scope='col' style='{style}'>Markings</th></tr>"

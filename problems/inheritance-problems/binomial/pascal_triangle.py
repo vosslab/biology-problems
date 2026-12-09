@@ -5,7 +5,6 @@ import math
 import random
 
 import bptools
-import binomiallib
 
 
 def write_question(N: int, args):
@@ -23,13 +22,12 @@ def write_question(N: int, args):
 		f"<p>Row {number} of Pascal's triangle is shown below.</p>")
 	text += (f'<table role="presentation" style="table-layout: fixed; width: {3 * len(row)}em; '
 		'max-width: 100%; border-collapse: collapse; color: #202020; background: #ffffff;"><tr>')
+	cell_style = "border: 2px solid #555; padding: 6px 8px; text-align: center;"
 	for value in row:
-		text += f'<td style="border: 1px solid #767676; padding: 6px 8px; text-align: center;">{value}</td>'
+		text += f'<td style="{cell_style}">{value}</td>'
 	text += '</tr></table>'
 	text += f"<p>How many birth orders are possible with exactly {group}?</p>"
-	text += (f"<div>Use Pascal's triangle to find <strong>{number} choose {count}</strong>, ")
-	text += binomiallib.binomial_coefficient(number, count)
-	text += ".</div>"
+	text += f"<p>Use the row to find <strong>{number} choose {count}</strong>.</p>"
 	answer = str(row[count])
 	# Other entries represent choosing the wrong position; symmetric entries share a value.
 	distractors = sorted(set(row) - {row[count]})

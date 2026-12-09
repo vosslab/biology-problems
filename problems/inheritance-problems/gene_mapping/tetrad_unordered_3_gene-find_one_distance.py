@@ -27,10 +27,9 @@ def get_question_header():
 	Returns the introductory context of the problem for unordered tetrad three-gene mapping.
 	"""
 	header = '<h5>Unordered Tetrad Three Gene Mapping</h5>'
-	header += '<p>In this problem, you will use unordered tetrads to determine the between a single pair of genes '
-	header += 'and calculate the distances between them. The yeast <i>Saccharomyces cerevisiae</i> is used in this study. '
-	header += 'A cross has been performed to study the linkage relationships among three genes, '
-	header += 'and the resulting genotypes are summarized in the tables below.</p>'
+	header += '<p>Two haploid strains of the yeast <i>Saccharomyces cerevisiae</i> were crossed. '
+	header += 'Use the unordered tetrads below to estimate the map distance for one pair of genes. '
+	header += 'A plus sign marks a wild-type allele.</p>'
 	if gml.is_valid_html(header) is False:
 		print(header)
 		raise ValueError
@@ -162,7 +161,7 @@ def make_choices(progeny_tetrads_count_dict, gene_pair_distance, num_choices):
 		for npd_subset in npd_subsets:
 			# Calculate the genetic distance and format it as an HTML string
 			choice_text, decimal_distance = tetradlib.tetrad_calculation_string(
-				list(tt_subset), list(npd_subset), total_progeny_count
+				list(tt_subset), list(npd_subset), total_progeny_count, inline=True
 			)
 
 			# Convert distance to a bigger integer representing thousandths of a centiMorgan

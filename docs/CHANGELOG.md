@@ -4,6 +4,8 @@
 
 ### Additions and New Features
 
+- Generate ordered two- and three-point testcross question sets from shared progeny counts.
+
 - Rebuild the riddle locomotive in a single low front three-quarter perspective, with a
   projecting two-sided cowcatcher and iron bars that follow its forward slope.
 
@@ -48,6 +50,16 @@
   BPQ FIB and NUM generators. Vary sock colors and counts, with answers from four to six.
 
 ### Fixes and Maintenance
+
+- Choose distinct topologies for tree-matching distractors and retain the requested choice count.
+
+- Clarify the three-gene unordered tetrad distance question and print its worked choices inline.
+
+- Strengthen Pascal's triangle cell borders for print and keep the choose notation on one line.
+
+- Reduce bold in chi-square statement choices to comparisons, negations, and compact symbols.
+
+- Put mosaic-plant trait labels in the table header cells and omit the redundant parent-cross title.
 
 - Align linear digest ticks with the DNA and equalize blood-test wells. Separate gel
   bands, enlarge Punnett and assortment tables, and strengthen assortment rules.

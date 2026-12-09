@@ -1,66 +1,107 @@
 topic: chi-square (&chi;<sup>2</sup>) tests
 override_question_false: null
 replacement_rules:
-  # yesrej: 'is <span style="color: #d40000;">REJECTED</span>'
-  yesrej: is REJECTED
-  # notrej: 'is <span style="color: #007a00;">NOT REJECTED</span>'
-  notrej: is NOT REJECTED
-  # yessupp: 'is <span style="color: #007a00;">SUPPORTED</span>'
-  yessupp: is SUPPORTED
-  # notsupp: 'is <span style="color: #d40000;">NOT SUPPORTED</span>'
-  notsupp: is NOT SUPPORTED
-  # c2s: '<span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span>'
-  c2s: '<span style="color: #00775f;">chi-square statistic (&chi;<sup>2</sup>)</span>'
-  # p-value: '<span style="color: #3b7600;">p-value</span>'
-  p-value: '<span style="color: #c80085;">p-value</span>'
-  # losa: '<span style="color: #8601af;">level of significance (&alpha;)</span>'
-  losa: '<strong>level of significance (</strong><strong><span style="color: #a719db;">&alpha;</span></strong><strong>)</strong>'
-  # critval: '<span style="color: #935d00;">critical value</span>'
-  critval: '<span style="color: #003fff;">critical value</span>'
-  # nullhyp: '<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>'
-  nullhyp: '<strong>null hypothesis (</strong><strong><span style="color: #49358c;">H<sub>0</sub></span></strong><strong>)</strong>'
-  # althyp: '<span style="color: #b74300;">alternative hypothesis (H<sub>a</sub>)</span>'
-  althyp: '<strong>alternative hypothesis (</strong><strong><span style="color: #b74300;">H<sub>a</sub></span></strong><strong>)</strong>'
+  # Keep color on symbols, with plain prose around them.
+  # c2s: '<span style="color: #00775f;">chi-square statistic (&chi;<sup>2</sup>)</span>'
+  # p-value: '<span style="color: #c80085;">p-value</span>'
+  # critval: '<span style="color: #003fff;">critical value</span>'
+  H<sub>0</sub>: '<span style="color: #49358c;">H<sub>0</sub></span>'
+  H<sub>a</sub>: '<span style="color: #b74300;">H<sub>a</sub></span>'
+  '&alpha;': '<span style="color: #a719db;">&alpha;</span>'
   less than: <strong>less than</strong>
   larger than: <strong>larger than</strong>
-  # EEEEEEEE: '<span style="color: #3b7600;">EEEEEEEE</span>'
-  # GGGGGGGG: '<span style="color: #00775f;">GGGGGGGG</span>'
-  # HHHHHHHH: '<span style="color: #007576;">HHHHHHHH</span>'
-  # JJJJJJJJ: '<span style="color: #003fff;">JJJJJJJJ</span>'
-  # LLLLLLLL: '<span style="color: #a719db;">LLLLLLLL</span>'
-  # NNNNNNNN: '<span style="color: #cc0066;">NNNNNNNN</span>'
 connection_words: null
 true_statements:
-  truth1a: the nullhyp notrej if the c2s is less than the critval
-  truth1b: the nullhyp yesrej if the c2s is larger than the critval
-  truth2a: the nullhyp notrej if the p-value is larger than the losa
-  truth2b: the nullhyp yesrej if the p-value is less than the losa
-  truth3a: the althyp yessupp if the c2s is larger than the critval
-  truth3b: the althyp notsupp if the c2s is less than the critval
-  truth4a: the althyp yessupp if the p-value is less than the losa
-  truth4b: the althyp notsupp if the p-value is larger than the losa
+  truth1a: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the critical value
+  truth1b: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the critical value
+  truth2a: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the p-value is larger than the level
+    of significance (&alpha;)
+  truth2b: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the p-value is less than the level of
+    significance (&alpha;)
+  truth3a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the critical value
+  truth3b: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the critical value
+  truth4a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the p-value is less than the
+    level of significance (&alpha;)
+  truth4b: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the p-value is larger than
+    the level of significance (&alpha;)
 false_statements:
-  false1b: the nullhyp yesrej if the c2s is less than the critval
-  false1c: the nullhyp notrej if the c2s is larger than the critval
-  false2b: the nullhyp yesrej if the p-value is larger than the losa
-  false2c: the nullhyp notrej if the p-value is less than the losa
-  false3a: the althyp yessupp if the c2s is less than the critval
-  false4a: the althyp yessupp if the p-value is larger than the losa
-  false5a: the nullhyp notrej if the c2s is less than the losa
-  false5b: the nullhyp notrej if the c2s is larger than the losa
-  false5c: the nullhyp yesrej if the c2s is larger than the losa
-  false5d: the nullhyp yesrej if the c2s is less than the losa
-  false6a: the nullhyp notrej if the p-value is larger than the critval
-  false6b: the nullhyp notrej if the p-value is less than the critval
-  false6c: the nullhyp yesrej if the p-value is larger than the critval
-  false6d: the nullhyp yesrej if the p-value is less than the critval
-  false7a: the althyp yessupp if the c2s is less than the losa
-  false7b: the althyp yessupp if the c2s is larger than the losa
-  false7c: the althyp notsupp if the c2s is less than the losa
-  false7d: the althyp notsupp if the c2s is larger than the losa
-  false8a: the althyp yessupp if the p-value is less than the critval
-  false8b: the althyp yessupp if the p-value is larger than the critval
-  false8c: the althyp notsupp if the p-value is less than the critval
-  false8d: the althyp notsupp if the p-value is larger than the critval
+  false1b: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the critical value
+  false1c: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the critical value
+  false2b: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the p-value is larger than the level of
+    significance (&alpha;)
+  false2c: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the p-value is less than the level of
+    significance (&alpha;)
+  false3a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the critical value
+  false4a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the p-value is larger than the
+    level of significance (&alpha;)
+  false5a: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the level of significance (&alpha;)
+  false5b: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the level of significance (&alpha;)
+  false5c: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the level of significance (&alpha;)
+  false5d: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the level of significance (&alpha;)
+  false6a: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the p-value is larger than the
+    critical value
+  false6b: >-
+    the null hypothesis (H<sub>0</sub>) is NOT REJECTED if the p-value is less than the critical
+    value
+  false6c: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the p-value is larger than the critical
+    value
+  false6d: >-
+    the null hypothesis (H<sub>0</sub>) is REJECTED if the p-value is less than the critical
+    value
+  false7a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the level of significance (&alpha;)
+  false7b: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the level of significance (&alpha;)
+  false7c: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is less than the level of significance (&alpha;)
+  false7d: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the chi-square statistic
+    (&chi;<sup>2</sup>) is larger than the level of significance (&alpha;)
+  false8a: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the p-value is less than the
+    critical value
+  false8b: >-
+    the alternative hypothesis (H<sub>a</sub>) is SUPPORTED if the p-value is larger than the
+    critical value
+  false8c: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the p-value is less than the
+    critical value
+  false8d: >-
+    the alternative hypothesis (H<sub>a</sub>) is NOT SUPPORTED if the p-value is larger than
+    the critical value
 conflict_rules: null
 dbsubject: Biostatistics

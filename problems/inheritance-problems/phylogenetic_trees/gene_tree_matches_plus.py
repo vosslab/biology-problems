@@ -43,6 +43,15 @@ def get_sampled_labeled_treecodes(num_leaves, sample_size=DISTRACTOR_SAMPLE_SIZE
 
 #===========================================================
 #===========================================================
+def topology_key(treecode: object) -> frozenset:
+	"""Identify a rooted tree by its clades, independent of internal node numbering."""
+	clades = {}
+	for taxa, common_ancestor in treecode.distance_map.items():
+		clades.setdefault(common_ancestor, set()).update(taxa)
+	return frozenset(frozenset(clade) for clade in clades.values())
+
+
+#===========================================================
 def generate_treecodes_lists(ordered_taxa, num_choices):
 	"""
 	Generate two lists of tree codes:
@@ -87,19 +96,26 @@ def generate_treecodes_lists(ordered_taxa, num_choices):
 	if debug:
 		print(f"sorted {len(sorted_treecode_cls_list)} treecodes, down from unique {len(unique_treecode_cls_list)}")
 
-	# Step 2: Replace taxa in the sorted tree codes and generate permutations
+	# Step 2: Keep distinct topologies before permuting and relabeling the drawings.
+	seen_topologies = {topology_key(same_base_treecode_cls)}
 	diff_replaced_treecode_cls_list = []
-	for i, treecode_cls in enumerate(sorted_treecode_cls_list[:num_choices]):
+	for treecode_cls in sorted_treecode_cls_list:
+		topology = topology_key(treecode_cls)
+		if topology in seen_topologies:
+			continue
+		seen_topologies.add(topology)
 		# Generate a random inner-node permutation for the tree code
 		permuted_treecode_cls = tl_lookup.get_random_inner_node_permutation_from_tree_code(treecode_cls)
 
 		# Debug: Print the "different" tree codes
 		if debug:
-			print(f'DIFF {i+1}: {permuted_treecode_cls.tree_code_str}')
+			print(f'DIFF {len(diff_replaced_treecode_cls_list) + 1}: {permuted_treecode_cls.tree_code_str}')
 
 		# Replace the taxa with the ordered taxa
 		replaced_treecode_cls = tl_lookup.replace_taxa_letters(permuted_treecode_cls, ordered_taxa)
 		diff_replaced_treecode_cls_list.append(replaced_treecode_cls)
+		if len(diff_replaced_treecode_cls_list) == num_choices:
+			break
 
 	# Return both the "same" and "different" lists
 	return same_replaced_treecode_cls_list, diff_replaced_treecode_cls_list
@@ -127,8 +143,8 @@ def find_diff_question(N, num_choices, same_treecode_cls_list, diff_treecode_cls
 	Generate a question asking students to identify the different phylogenetic tree.
 	"""
 	# Ensure there are enough tree codes to form the question
-	if len(same_treecode_cls_list) < num_choices:
-		print("Not enough same tree codes for the find different question")
+	if len(same_treecode_cls_list) < num_choices or not diff_treecode_cls_list:
+		print("Not enough distinct tree codes for the find different question")
 		return None
 
 	# Randomly select a tree code to use as the reference tree for the question
@@ -182,6 +198,8 @@ def find_diff_question(N, num_choices, same_treecode_cls_list, diff_treecode_cls
 
 	# Remove duplicates from the choices and shuffle them for randomness
 	html_choices_list = list(set(html_choices_list))
+	if len(html_choices_list) != num_choices:
+		return None
 	random.shuffle(html_choices_list)
 
 	# Combine the background, question statement, and choices into the full question
@@ -200,7 +218,7 @@ def find_same_question(N, num_choices, same_treecode_cls_list, diff_treecode_cls
 	Generate a question asking students to identify the same phylogenetic tree.
 	"""
 	# Ensure there are enough tree codes to create the question
-	if len(diff_treecode_cls_list) < num_choices:
+	if len(diff_treecode_cls_list) < num_choices - 1:
 		print("Not enough different tree codes for the find same question")
 		return None
 
@@ -250,6 +268,8 @@ def find_same_question(N, num_choices, same_treecode_cls_list, diff_treecode_cls
 	html_choices_list.append(answer_html_table)
 	# Remove duplicates from the choices and shuffle them for randomness
 	html_choices_list = list(set(html_choices_list))
+	if len(html_choices_list) != num_choices:
+		return None
 	random.shuffle(html_choices_list)
 
 	# Combine the background, question statement, and choices into the full question
