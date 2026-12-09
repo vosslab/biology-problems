@@ -29,6 +29,7 @@ site/
 _[a-z]*.[a-z]*
 output_*
 _*.py
+!/bpq_chains/__init__.py
 local-llm-wrapper
 sugar_svgs/
 topic_classifier/task_files
@@ -40,6 +41,7 @@ tools/bptools_scripts_*.txt
 tools/problem_lib_modules.txt
 *.od?
 bbq-*.txt
+bpq-*-chains.json
 blackboard_export_zip-*.zip
 bez-*.zip
 qti*.zip

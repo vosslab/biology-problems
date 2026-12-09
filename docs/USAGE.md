@@ -18,6 +18,9 @@ Blackboard. Existing generated banks must be regenerated to include the artwork.
 - `python3 problems/biochemistry-problems/alpha_helix_h-bonds.py --mc -d 5`
 - Review the generated `bbq-*.txt` output in the repo root.
 
+For generators that share one setup across several graded parts, use BPQ chains, which write
+`bpq-<script-stem>-chains.json`. [QUESTION_CHAIN_FORMAT.md](QUESTION_CHAIN_FORMAT.md)
+
 Add `--bbexport` when Blackboard needs an importable pool ZIP:
 
 ```bash

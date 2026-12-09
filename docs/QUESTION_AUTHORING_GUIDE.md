@@ -6,6 +6,9 @@ Use this guide to create a new question generator from scratch using
 `TEMPLATE.py` as the starting point. It covers the required structure,
 argparse setup, and output conventions used across this repo.
 
+Use a BPQ chain when several graded parts need one shared scenario or worksheet.
+[QUESTION_CHAIN_FORMAT.md](QUESTION_CHAIN_FORMAT.md)
+
 ## Student-facing text
 
 For requests to find more questions for an existing topic, start with

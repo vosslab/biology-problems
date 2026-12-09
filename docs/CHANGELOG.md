@@ -4,6 +4,17 @@
 
 ### Additions and New Features
 
+- Name the shared worksheet generator `multigene_cross_counts_chain.py` and accept a custom
+  gene count with `-g` or `--num-genes`.
+
+- Add five standalone Genetics Final chain generators for four-gene cross counts, dihybrid
+  chi-square, two- and three-point testcrosses, and three-gene tetrads. Write each shared
+  setup once in ordered JSON with native MC, MA, and reusable matching keys. Ignore the
+  generated `bpq-*-chains.json` files.
+
+- Show rounded addends and calculate totals from unrounded values in the dihybrid chi-square chain.
+  [QUESTION_CHAIN_FORMAT.md](QUESTION_CHAIN_FORMAT.md)
+
 - Generate shared question sets for four-gene cross counts, dihybrid chi-square
   inference, and three-gene tetrad classification and map distances.
 
