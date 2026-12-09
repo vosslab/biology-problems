@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Identify homologous chromosomes by their false-color banding patterns."""
-
-import random
+"""Identify homologous chromosomes from false-color Giemsa banding diagrams."""
 
 import bptools
 import chromosome_banding
 
 
 BAND_STYLES = {
-	'B': ('#1a52ff', 'blue'),
+	'D': ('#1a52ff', 'blue'),
 	'M': ('#ff80d4', 'magenta'),
-	'O': ('#ffd080', 'orange'),
-	'T': ('#80ffe5', 'teal'),
+	'G': ('#ffd080', 'orange'),
+	'L': ('#80ffe5', 'teal'),
 }
 
 
 def write_question(number: int, _args) -> bptools.item_types.MC:
-	short_arm = ''.join(random.sample('BBMMOOT', 7))
-	long_arm = ''.join(random.sample('BBBBMMMMOOOTTTT', 15))
-	introduction = 'False colors distinguish the bands in these chromosome diagrams.'
-	return chromosome_banding.format_homolog_question(number, short_arm, long_arm, introduction,
-		'reference chromosome', band_styles=BAND_STYLES)
+	introduction = ('The diagrams show Giemsa banding in false color. '
+		'Each color represents a different staining intensity.')
+	return chromosome_banding.make_banding_question(number, introduction, band_styles=BAND_STYLES)
 
 
 def parse_arguments():

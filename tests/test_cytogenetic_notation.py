@@ -9,31 +9,29 @@ from lib_test_utils import import_from_repo_path
 
 
 FOLDER = "problems/inheritance-problems/cytogenetic_notation"
-cytogenetic_lib = import_from_repo_path(f"{FOLDER}/cytogenetic_lib.py")
+cyto_notation_lib = import_from_repo_path(f"{FOLDER}/cyto_notation_lib.py")
 
 
 def test_autosomal_change_follows_sex_chromosomes() -> None:
-	assert cytogenetic_lib.karyotype_text(47, "XX", "+21") == "47,XX,+21"
-	assert cytogenetic_lib.karyotype_text(45, "XY", "-21") == "45,XY,-21"
+	assert cyto_notation_lib.karyotype_text(47, "XX", "+21") == "47,XX,+21"
+	assert cyto_notation_lib.karyotype_text(45, "XY", "-21") == "45,XY,-21"
 
 
 @pytest.mark.parametrize("first_division, gametes, failed_structure", [
 	(True, [5, 5, 7, 7], "homologous chromosomes"),
 	(False, [5, 6, 6, 7], "sister chromatids"),
 ])
-def test_nondisjunction_key_follows_gamete_counts(monkeypatch: pytest.MonkeyPatch,
+def test_nondisjunction_key_follows_gamete_counts(
 		first_division: bool, gametes: list[int], failed_structure: str) -> None:
-	review = import_from_repo_path(f"{FOLDER}/cytogenetic_review.py")
-	monkeypatch.setattr(review.random, "randint", lambda *_: 6)
-	monkeypatch.setattr(review.random, "choice", lambda _: first_division)
-	stem, _, answer = review.nondisjunction_question()
+	nondisjunction = import_from_repo_path(f"{FOLDER}/cyto_nondisjunction_from_gamete_counts.py")
+	stem, _, answer = nondisjunction.question_data(6, first_division)
 	assert list(map(int, re.findall(r"\d+", stem))) == [12, *gametes]
 	assert failed_structure in answer.lower()
 	assert answer.endswith("meiosis I" if first_division else "meiosis II")
 
 
 def test_count_distractor_is_separate_from_reversing_gain_and_loss() -> None:
-	disorders = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-disorders.py")
+	disorders = import_from_repo_path(f"{FOLDER}/cyto_disorder_karyotypes.py")
 	target = "48,XXY,+21"
 	choices = disorders.distractor_pool(target, disorders.describe(target), []).values()
 	assert "47,XXY,+21" in choices
@@ -47,8 +45,8 @@ def test_count_distractor_is_separate_from_reversing_gain_and_loss() -> None:
 
 
 def test_reading_a_subband_and_ordering_same_band_choices() -> None:
-	subband = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-sub-band_notation.py")
-	band_order = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-band_order.py")
+	subband = import_from_repo_path(f"{FOLDER}/cyto_band_label_parts.py")
+	band_order = import_from_repo_path(f"{FOLDER}/cyto_band_proximity.py")
 	_, choices, answer = subband.question_data("4q21.23", 5)
 	assert answer == "Region 2, band 1, sub-band 2, subdivision 3"
 	assert "Region 21, band 2, sub-band 3" in choices
@@ -63,7 +61,7 @@ def test_reading_a_subband_and_ordering_same_band_choices() -> None:
 
 
 def test_disorder_choices_exclude_equivalent_mosaic_and_keep_distinct_complement() -> None:
-	disorders = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-disorders.py")
+	disorders = import_from_repo_path(f"{FOLDER}/cyto_disorder_karyotypes.py")
 	target = "45,X[8]/46,XY[12]"
 	reversed_target = "mos 46,XY[12]/45,X[8]"
 	other_complement = "45,X[8]/46,XX[12]"
@@ -81,7 +79,7 @@ def test_disorder_choices_exclude_equivalent_mosaic_and_keep_distinct_complement
 
 
 def test_translocation_retains_the_chromosome_breakpoint_pairings() -> None:
-	disorders = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-disorders.py")
+	disorders = import_from_repo_path(f"{FOLDER}/cyto_disorder_karyotypes.py")
 	description = disorders.describe("46,XX,t(9;22)(q34;q11.2)")
 	assert "between 9q34 and 22q11.2" in description
 	assert disorders.describe("46,XX,t(22;9)(q11.2;q34)") == description
@@ -90,18 +88,18 @@ def test_translocation_retains_the_chromosome_breakpoint_pairings() -> None:
 
 
 def test_parse_inversion_with_a_sex_chromosome_breakpoint() -> None:
-	cells = cytogenetic_lib.parse_karyotype("46,Y,inv(X)(p21q24)")
-	assert "an inversion from Xp21 to Xq24" in cytogenetic_lib.describe_karyotype(cells)
+	cells = cyto_notation_lib.parse_karyotype("46,Y,inv(X)(p21q24)")
+	assert "an inversion from Xp21 to Xq24" in cyto_notation_lib.describe_karyotype(cells)
 
 
 def test_bundled_karyotypes_follow_mosaic_order_and_count_rules() -> None:
-	disorders = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-disorders.py")
+	disorders = import_from_repo_path(f"{FOLDER}/cyto_disorder_karyotypes.py")
 	with open(disorders.DATA_FILE, encoding="utf-8") as handle:
 		entries = yaml.safe_load(handle)["chromosomal disorders"]
 	for entry in entries.values():
 		for notation in entry["notation"]:
-			cells = cytogenetic_lib.parse_karyotype(notation)
-			assert cytogenetic_lib.format_karyotype(cells) == notation
+			cells = cyto_notation_lib.parse_karyotype(notation)
+			assert cyto_notation_lib.format_karyotype(cells) == notation
 			if len(cells) > 1:
 				assert cells[-1][:3] in ((46, "XX", ()), (46, "XY", ()))
 				assert all(cell[3] > 0 for cell in cells)
@@ -112,7 +110,7 @@ def test_bundled_karyotypes_follow_mosaic_order_and_count_rules() -> None:
 
 
 def test_rearrangements_distinguish_deletion_extent_and_duplication_orientation() -> None:
-	rearrangements = import_from_repo_path(f"{FOLDER}/cytogenetic_notation-rearrangements.py")
+	rearrangements = import_from_repo_path(f"{FOLDER}/cyto_rearrangement_karyotypes.py")
 	_, choices, answer = rearrangements.question_data("del", ("5",), ("q13", "q13"), 5)
 	assert answer == "an interstitial deletion within 5q13"
 	assert "a terminal deletion from 5q13 to the end of the long arm" in choices
@@ -129,4 +127,4 @@ def test_rearrangements_distinguish_deletion_extent_and_duplication_orientation(
 ])
 def test_reject_incomplete_or_invalid_rearrangements(event: str) -> None:
 	with pytest.raises(ValueError):
-		cytogenetic_lib.parse_karyotype(f"46,XX,{event}")
+		cyto_notation_lib.parse_karyotype(f"46,XX,{event}")

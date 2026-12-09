@@ -59,7 +59,7 @@ alone do not guarantee a wearable pair.
 - Riddles recall or infer the answer to a randomly selected riddle from the instructor's
   [riddle_bank.yml](riddle_bank.yml). The starter entries come from the existing Fun Points
   template. This is a small reusable bank, so riddles can repeat.
-  An original grayscale monorail poses the riddle in an editable SVG speech bubble.
+  An original bottle-green steam locomotive poses the riddle in an editable SVG speech bubble.
   [riddle_train.svg](riddle_train.svg) owns the vehicle geometry; the generator fills its
   bubble from YAML, preserves verse lines and expands the bubble for longer entries.
 - Socks applies the pigeonhole principle. The random colors and quantities supply the case.
@@ -116,6 +116,14 @@ These are classroom puzzles inspired by those examples, with original drawings a
 Construction references consulted locally through the SVG authoring skill were Robertson's
 *How to Draw* (2013), "X-Y-Z Coordinate System" and "Drawing boxes in perspective", and
 *Mastering SVG* (2018), "viewBox and viewport in SVG". They inform consistent cube axes,
-the monorail's front/side/top construction, face values, and scalable SVG coordinates.
-The train combines the requested [Blaine reference](https://darktower.fandom.com/wiki/Blaine_the_Mono)
-with the single-guideway form visible in [this monorail photograph](https://commons.wikimedia.org/wiki/File:Monorail_Coral.jpg).
+the train's cylinder and wedge construction, face values, and scalable SVG coordinates.
+The steam-engine revision also uses Robertson's "Practicing Freehand Ellipses" passage
+for the nearly circular boiler door and receding driving wheel.
+The train retains the sinister riddle-teller idea from the requested
+[Blaine reference](https://darktower.fandom.com/wiki/Blaine_the_Mono), with compact tank-engine
+masses loosely informed by [this GWR 5700 photograph](https://commons.wikimedia.org/wiki/File:GWR_Class_5700_No_7752_Pannier_%288062226267%29.jpg).
+Its amber-eyed boiler face and solid wedge cowcatcher with forward-sloping bars are original fantasy additions.
+The SVG remains a self-contained data image; the riddle renderer preserves its live text,
+expanding bubble, and accessible description. Inspect at 780 pixels and at the 624-pixel
+print-size preview. SVG Creative Tools supplies the static-SVG validation helper used in review;
+it is not a runtime dependency of the generator.

@@ -4,6 +4,16 @@
 
 ### Additions and New Features
 
+- Rebuild the riddle locomotive in a single low front three-quarter perspective, with a
+  projecting two-sided cowcatcher and iron bars that follow its forward slope.
+
+- Generate separate question banks for ploidy, nondisjunction,
+  and gamete fusion. Use distinct scenarios in each public bank.
+
+- Replace the riddle monorail with a low frontal bottle-green steam locomotive: amber-eyed
+  boiler door, tall flared chimney, visible driving gear, red buffers and open iron cowcatcher.
+  Preserve the editable riddle bubble and update its generated accessible description.
+
 - Redraw MONO from a low frontal view with a broad nose, narrow receding side, recessed amber-rimmed headlights and a slatted intake; aim the bubble tail at its mouth.
 
 - Default the Disney bonus matching bank to twelve items.
@@ -38,6 +48,18 @@
   BPQ FIB and NUM generators. Vary sock colors and counts, with answers from four to six.
 
 ### Fixes and Maintenance
+
+- Soften the boundaries between bands in visual Giemsa questions and retain the band intensities
+  and centromere outlines.
+
+- Give every cytogenetics generator a task-specific filename with the short `cyto_` prefix.
+
+- Remove the exposed far tank from the riddle train silhouette and shade the boiler door,
+  rim and buffers with a common upper-left light.
+
+- Draw false-color Giemsa diagrams from the same band patterns as the grayscale diagrams.
+- Avoid repeated karyotype prompts in the mixed aneuploidy bank and keep targeted trisomy
+  selections available for individual quiz items.
 
 - Label the multicolor chromosome diagrams as false color in the generator and its documentation.
 

@@ -8,7 +8,7 @@ import argparse
 import yaml
 
 import bptools
-import cytogenetic_lib
+import cyto_notation_lib
 
 DATA_FILE = bptools.get_repo_data_path("cytogenetic_disorders.yml")
 
@@ -21,7 +21,7 @@ def load_disorder_data(input_file: str) -> list[dict]:
 		for name, entry in (entries or {}).items():
 			if entry and entry.get("notation"):
 				notations = [
-						cytogenetic_lib.format_karyotype(cytogenetic_lib.parse_karyotype(notation))
+						cyto_notation_lib.format_karyotype(cyto_notation_lib.parse_karyotype(notation))
 						for notation in entry["notation"]
 				]
 				disorders.append(dict(entry, name=name, notation=notations))
@@ -39,10 +39,10 @@ def choose_notation(notations: list[str], prefer_mosaic: bool) -> str:
 
 
 def describe(notation: str) -> str:
-	return cytogenetic_lib.describe_karyotype(cytogenetic_lib.parse_karyotype(notation))
+	return cyto_notation_lib.describe_karyotype(cyto_notation_lib.parse_karyotype(notation))
 
 
-def _nearby_notations(cells: list[cytogenetic_lib.CellLine]) -> list[str]:
+def _nearby_notations(cells: list[cyto_notation_lib.CellLine]) -> list[str]:
 	"""Supply targeted reading errors, including for small custom banks."""
 	alternatives = []
 	for index, (count, complement, events, samples) in enumerate(cells):
@@ -52,7 +52,7 @@ def _nearby_notations(cells: list[cytogenetic_lib.CellLine]) -> list[str]:
 			for token in ("X", "XX", "XY", "XXX", "XXY", "XYY"):
 				if token != complement and (not events or len(token) == len(complement)):
 					changes.append((count + len(token) - len(complement), token, events, samples))
-		if len(events) == 1 and events[0][:1] in ("+", "-") and events[0][1:] in cytogenetic_lib.AUTOSOMES:
+		if len(events) == 1 and events[0][:1] in ("+", "-") and events[0][1:] in cyto_notation_lib.AUTOSOMES:
 			sign, chromosome = events[0][0], int(events[0][1:])
 			# Misread the affected chromosome as its neighbor.
 			nearby = chromosome + 1 if chromosome < 22 else chromosome - 1
@@ -66,9 +66,9 @@ def _nearby_notations(cells: list[cytogenetic_lib.CellLine]) -> list[str]:
 		for event in events:
 			if event.startswith("del("):
 				# Confuse a deletion extending to the tip with one bounded by two breaks.
-				code, chromosomes, (first, *remaining) = cytogenetic_lib.parse_structural_event(event)
+				code, chromosomes, (first, *remaining) = cyto_notation_lib.parse_structural_event(event)
 				breakpoints = (first,) if remaining else (first, first)
-				alternate = cytogenetic_lib.structural_event(code, chromosomes, breakpoints)
+				alternate = cyto_notation_lib.structural_event(code, chromosomes, breakpoints)
 				updated_events = tuple(alternate if change == event else change for change in events)
 				changes.append((count, complement, updated_events, samples))
 			elif event.startswith("rob("):
@@ -82,14 +82,14 @@ def _nearby_notations(cells: list[cytogenetic_lib.CellLine]) -> list[str]:
 		for change in changes:
 			updated = [*cells]
 			updated[index] = change
-			alternatives.append(cytogenetic_lib.format_karyotype(updated))
+			alternatives.append(cyto_notation_lib.format_karyotype(updated))
 		if len(cells) > 1:
 			# Report one mosaic line as if it were the only line.
-			alternatives.append(cytogenetic_lib.karyotype_text(count, complement, *events))
+			alternatives.append(cyto_notation_lib.karyotype_text(count, complement, *events))
 	if len(cells) == 2 and all(cell[3] is not None for cell in cells):
 		# Associate each metaphase count with the other cell line.
 		first, second = cells
-		alternatives.append(cytogenetic_lib.format_karyotype([
+		alternatives.append(cyto_notation_lib.format_karyotype([
 			(*first[:3], second[3]),
 			(*second[:3], first[3]),
 		]))
@@ -98,7 +98,7 @@ def _nearby_notations(cells: list[cytogenetic_lib.CellLine]) -> list[str]:
 
 def distractor_pool(correct: str, description: str, notations: list[str]) -> dict[str, str]:
 	"""Index alternatives by what the notation says, including equivalent mosaics."""
-	cells = cytogenetic_lib.parse_karyotype(correct)
+	cells = cyto_notation_lib.parse_karyotype(correct)
 	candidates = list(dict.fromkeys([*_nearby_notations(cells), *notations]))
 	random.shuffle(candidates)
 	structural_codes = {event.split("(", 1)[0] for event in cells[0][2] if "(" in event}
@@ -128,13 +128,13 @@ def write_question_from_entry(
 
 	name = html.escape(entry["name"])
 	if args.question_mode == "notation_to_description":
-		stem = f"{name}<br />{cytogenetic_lib.notation_html(target)}<br />Which description matches the karyotype?"
+		stem = f"{name}<br />{cyto_notation_lib.notation_html(target)}<br />Which description matches the karyotype?"
 		answer = description
 		choices = [answer, *(text for text, _ in alternatives)]
 	else:
 		stem = f"{name}<br />{description}.<br />Which notation matches the karyotype?"
-		answer = cytogenetic_lib.notation_html(target)
-		choices = [answer, *(cytogenetic_lib.notation_html(notation) for _, notation in alternatives)]
+		answer = cyto_notation_lib.notation_html(target)
+		choices = [answer, *(cyto_notation_lib.notation_html(notation) for _, notation in alternatives)]
 	random.shuffle(choices)
 	return bptools.formatBB_MC_Question(N, stem, choices, answer)
 

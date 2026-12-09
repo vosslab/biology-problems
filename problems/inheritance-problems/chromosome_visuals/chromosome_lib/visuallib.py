@@ -101,7 +101,7 @@ def _draw_chevron(position: str, direction: int) -> str:
 
 
 def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = False,
-		textured: bool = True, chevron_direction: int = 0) -> str:
+		textured: bool = True, chevron_direction: int = 0, background_image: str = '') -> str:
 	"""Render an arm cell with optional texture, directional chevrons, or a junction."""
 	cell = f'<td style="background-color: {color}; border: 2px solid black; padding: 0; '
 	if mark_junction or chevron_direction:
@@ -110,6 +110,8 @@ def draw_arm(color: str, edge: str, label: str = '', *, mark_junction: bool = Fa
 	if chevron_direction:
 		cell += f' background-image: {CHROMOSOME_SHEEN}; '
 		cell += CHROMOSOME_DEPTH_STYLE
+	elif background_image:
+		cell += f' background-image: {background_image};'
 	elif textured:
 		cell += ' ' + CHROMOSOME_ARM_STYLE
 	cell += '" align="center">'
@@ -171,6 +173,17 @@ def chromosome_table(widths: tuple[float, ...], cells: tuple[str, ...], descript
 	return table + '<tr>' + ''.join(cells) + '</tr></table>'
 
 
+def _draw_banded_arm(colors: list[str], edge: str, band_width: int) -> str:
+	# Soften just the boundaries and leave a solid center in each band.
+	stops = [f'{colors[0]} 0']
+	for index, (before, after) in enumerate(zip(colors, colors[1:]), start=1):
+		boundary = index * band_width
+		stops.extend((f'{before} {boundary - 1.5}px', f'{after} {boundary + 1.5}px'))
+	stops.append(f'{colors[-1]} 100%')
+	gradient = f'linear-gradient(to right, {", ".join(stops)})'
+	return draw_arm(colors[0], edge, background_image=gradient)
+
+
 def draw_banded_chromosome(left_arm: str, right_arm: str,
 		band_styles: dict[str, tuple[str, str]] | None = None) -> str:
 	"""Draw ordered band segments with a fill and an accessible name for each symbol."""
@@ -184,16 +197,16 @@ def draw_banded_chromosome(left_arm: str, right_arm: str,
 	left = [band_styles[band] for band in left_arm]
 	right = [band_styles[band] for band in right_arm]
 	band_width = 12
-	widths = (band_width,) * len(left) + (DEFAULT_CENTROMERE_WIDTH,) + (band_width,) * len(right)
-	cells = [draw_arm(fill, 'left' if index == 0 else 'middle', textured=False)
-		for index, (fill, _) in enumerate(left)]
-	cells.append(draw_centromere(left[-1][0], right[0][0], DEFAULT_CENTROMERE_WIDTH))
-	cells.extend(draw_arm(fill, 'right' if index == len(right) - 1 else 'middle', textured=False)
-		for index, (fill, _) in enumerate(right))
+	widths = (band_width * len(left), DEFAULT_CENTROMERE_WIDTH, band_width * len(right))
+	cells = (
+		_draw_banded_arm([fill for fill, _ in left], 'left', band_width),
+		draw_centromere(left[-1][0], right[0][0], DEFAULT_CENTROMERE_WIDTH),
+		_draw_banded_arm([fill for fill, _ in right], 'right', band_width),
+	)
 	left_description = ', '.join(tone for _, tone in left)
 	right_description = ', '.join(tone for _, tone in right)
 	description = f'From left to right: {left_description}; centromere; {right_description}.'
-	return chromosome_table(widths, tuple(cells), description, has_centromere=True, fixed_width=True)
+	return chromosome_table(widths, cells, description, has_centromere=True, fixed_width=True)
 
 
 def merge_tables(table_list: list[str]) -> str:

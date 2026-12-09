@@ -5,7 +5,7 @@ import random
 import argparse
 
 import bptools
-import cytogenetic_lib
+import cyto_notation_lib
 
 # Two-level subdivisions from the UCSC GRCh38 cytoband table.
 # https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz
@@ -21,7 +21,7 @@ def describe_location(region: int | None, band: int, subband: int, subdivision: 
 
 
 def question_data(label: str, num_choices: int) -> tuple[str, list[str], str]:
-	_, _, (region, band, suffix) = cytogenetic_lib.parse_band(label)
+	_, _, (region, band, suffix) = cyto_notation_lib.parse_band(label)
 	subband, subdivision = map(int, suffix)
 	combined = region * 10 + band
 	answer = describe_location(region, band, subband, subdivision)
@@ -38,7 +38,7 @@ def question_data(label: str, num_choices: int) -> tuple[str, list[str], str]:
 	combined_band = describe_location(None, combined, subband, subdivision)
 	choices = [answer, combined_band, *distractors][:num_choices]
 	random.shuffle(choices)
-	stem = f"{cytogenetic_lib.notation_html(label)}<br />"
+	stem = f"{cyto_notation_lib.notation_html(label)}<br />"
 	stem += "Which interpretation of this cytoband label is correct?"
 	return stem, choices, answer
 

@@ -208,12 +208,22 @@ working directory. For an Ultra Question Bank ZIP with PNG diagrams, use `-B -I`
 
 ## Cytogenetic notation questions
 
-The five cytogenetic notation scripts share the local
-[cytogenetic_lib.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_lib.py)
-module. The aneuploidy script asks about whole chromosomes, the sub-band script asks
-how to read the nested digits in a location such as `4q21.23`, and the band-order script
-asks which human band is closest to or farthest from the centromere. The rearrangement
-and disorder scripts use conventional karyotype notation from
+The `cytogenetic_notation/` folder uses the `cyto_` prefix for its task scripts.
+The five notation generators share
+[cyto_notation_lib.py](../problems/inheritance-problems/cytogenetic_notation/cyto_notation_lib.py).
+
+| Script | Task |
+| --- | --- |
+| `cyto_aneuploidy_karyotype.py` | Interpret whole-chromosome gains, losses, and sex chromosome complements. |
+| `cyto_band_label_parts.py` | Read the nested digits in a cytoband label such as `4q21.23`. |
+| `cyto_band_proximity.py` | Compare bands by proximity to the centromere. |
+| `cyto_disorder_karyotypes.py` | Match clinical descriptions to karyotypes. |
+| `cyto_rearrangement_karyotypes.py` | Interpret structural rearrangement notation. |
+| `cyto_aneuploidy_vs_polyploidy.py` | Distinguish aneuploidy and polyploidy. |
+| `cyto_nondisjunction_from_gamete_counts.py` | Infer whether nondisjunction occurred in meiosis I or II. |
+| `cyto_gamete_fusion_zygote_count.py` | Predict the zygote chromosome count after gamete fusion. |
+
+The rearrangement and disorder scripts use conventional karyotype notation from
 [ISCN 2024](https://doi.org/10.1159/000538512), with `rob` for constitutional Robertsonian
 translocations. Bundled mosaic cases show metaphase counts and list the typical diploid
 cell line last. The DiGeorge questions use band-level notation for an already established

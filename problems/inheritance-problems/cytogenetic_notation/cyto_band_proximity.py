@@ -8,7 +8,7 @@ import argparse
 
 # local repo modules
 import bptools
-import cytogenetic_lib
+import cyto_notation_lib
 
 #======================================
 #======================================
@@ -47,7 +47,7 @@ def build_question_text(chromosome: str, arm: str, target: str) -> str:
 	else:
 		target_text = "most proximal (closest to the centromere)"
 
-	return f"On the {cytogenetic_lib.ARMS[arm]} arm of chromosome {chromosome}, which band is {target_text}?"
+	return f"On the {cyto_notation_lib.ARMS[arm]} arm of chromosome {chromosome}, which band is {target_text}?"
 
 #======================================
 #======================================
@@ -66,18 +66,18 @@ def generate_question_data(num_choices: int) -> tuple[str, list[str], str]:
 	arms = [(label, bands.split()) for label, bands in BANDS_BY_ARM.items()]
 	label, bands = random.choice([(label, bands) for label, bands in arms if len(bands) >= num_choices])
 	chromosome, arm = label[:-1], label[-1]
-	band_list = [cytogenetic_lib.parse_band(label + band)[2] for band in random.sample(bands, num_choices)]
+	band_list = [cyto_notation_lib.parse_band(label + band)[2] for band in random.sample(bands, num_choices)]
 	target = random.choice(["distal", "proximal"])
 	choices_list, answer_text = band_choices(chromosome, arm, band_list, target)
 	question_text = build_question_text(chromosome, arm, target)
 	return question_text, choices_list, answer_text
 
 
-def band_choices(chromosome: str, arm: str, bands: list[cytogenetic_lib.Cytoband],
+def band_choices(chromosome: str, arm: str, bands: list[cyto_notation_lib.Cytoband],
 		target: str) -> tuple[list[str], str]:
 	# Tuples compare region, band, then the digits within the band, in that order.
 	answer_band = max(bands) if target == "distal" else min(bands)
-	choices = [cytogenetic_lib.notation_html(cytogenetic_lib.band_to_text(chromosome, arm, band)) for band in bands]
+	choices = [cyto_notation_lib.notation_html(cyto_notation_lib.band_to_text(chromosome, arm, band)) for band in bands]
 	return choices, choices[bands.index(answer_band)]
 
 #======================================

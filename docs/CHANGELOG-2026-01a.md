@@ -281,7 +281,7 @@
 
 ## 2026-01-04
 - Added a cytogenetic band-order question generator in
-  [cytogenetic_notation-band_order.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-band_order.py).
+  [cytogenetic_notation-band_order.py](../problems/inheritance-problems/cytogenetic_notation/cyto_band_proximity.py).
 - Added a chi-square null/alternative hypothesis question generator in
   [chi2-select_hypothesis.py](../problems/chi_square/chi2-select_hypothesis.py).
 - Added a chi-square "dumb lab partner" hypothesis mistake-spotting generator in
@@ -329,7 +329,7 @@
 - Added cytogenetic disorder mappings in
   [cytogenetic_disorders.yml](../data/cytogenetic_disorders.yml).
 - Added a cytogenetic disorder question generator in
-  [cytogenetic_notation-disorders.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-disorders.py).
+  [cytogenetic_notation-disorders.py](../problems/inheritance-problems/cytogenetic_notation/cyto_disorder_karyotypes.py).
 - Moved [organism_data.yml](../data/organism_data.yml)
   and [student_names.txt](../data/student_names.txt)
   into `data` and updated the generators to reference the new paths.
@@ -583,7 +583,7 @@
   `make_outfile_from_args()` helper).
 - Refactored [quick_fatty_acid_colon_system.py](../problems/biochemistry-problems/lipids/quick_fatty_acid_colon_system.py)
   to use batch helpers and `bptools` formatting.
-- Refactored [cytogenetic_notation-aneuploidy.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-aneuploidy.py)
+- Refactored [cytogenetic_notation-aneuploidy.py](../problems/inheritance-problems/cytogenetic_notation/cyto_aneuploidy_karyotype.py)
   to use shared argparse, question helpers, and unified output handling.
 - Refactored [serial_dilution_factor_mc.py](../problems/laboratory-problems/serial_dilution_factor_mc.py)
   to use batch helpers and a computed default duplicate count.
@@ -632,7 +632,7 @@
 - Fixed paragraph nesting in
   [chi2-test_hardy_weinberg.py](../problems/chi_square/chi2-test_hardy_weinberg.py).
 - Implemented missing choice generation in
-  [cytogenetic_notation-sub-band_notation.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-sub-band_notation.py).
+  [cytogenetic_notation-sub-band_notation.py](../problems/inheritance-problems/cytogenetic_notation/cyto_band_label_parts.py).
 - Fixed HTML entity formatting in
   `fatty_acid_naming.py`.
 - Fixed HTML paragraph closure in
@@ -805,8 +805,8 @@
   [chi2-calculate_statistic.py](../problems/chi_square/chi2-calculate_statistic.py),
   [chi2-choose_table.py](../problems/chi_square/chi2-choose_table.py),
   [chi2-test_hardy_weinberg.py](../problems/chi_square/chi2-test_hardy_weinberg.py),
-  [cytogenetic_notation-rearrangements.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-rearrangements.py),
-  [cytogenetic_notation-sub-band_notation.py](../problems/inheritance-problems/cytogenetic_notation/cytogenetic_notation-sub-band_notation.py),
+  [cytogenetic_notation-rearrangements.py](../problems/inheritance-problems/cytogenetic_notation/cyto_rearrangement_karyotypes.py),
+  [cytogenetic_notation-sub-band_notation.py](../problems/inheritance-problems/cytogenetic_notation/cyto_band_label_parts.py),
   [deletion gene mapping generators](../problems/inheritance-problems/chromosome_visuals/deletion_gene_mapping.py),
   [dominant_and_X-linked_recessive.py](../problems/inheritance-problems/dominant_and_X-linked_recessive.py),
   [hardy_weinberg_mc_type.py](../problems/inheritance-problems/hardy_weinberg/hardy_weinberg_mc_type.py),

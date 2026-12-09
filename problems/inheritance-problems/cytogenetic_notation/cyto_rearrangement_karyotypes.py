@@ -5,7 +5,7 @@ import random
 import argparse
 
 import bptools
-import cytogenetic_lib
+import cyto_notation_lib
 
 # Breakpoints from the disorder bank and ISCN 2024 sections 5.4 and 5.5.
 # https://doi.org/10.1159/000538512
@@ -27,27 +27,27 @@ EXAMPLES = (
 def question_data(
 		code: str, chromosomes: tuple[str, ...], breakpoints: tuple[str, ...], num_choices: int,
 ) -> tuple[str, list[str], str]:
-	event = cytogenetic_lib.structural_event(code, chromosomes, breakpoints)
-	answer = cytogenetic_lib.describe_event(event)
+	event = cyto_notation_lib.structural_event(code, chromosomes, breakpoints)
+	answer = cyto_notation_lib.describe_event(event)
 	# Read a different known locus or mistake one kind of structural change for another.
 	alternates = [example for example in EXAMPLES if example != (code, chromosomes, breakpoints)]
 	random.shuffle(alternates)
 	# Prefer alternatives that differ only in the breakpoints or segment orientation.
 	alternates.sort(key=lambda example: example[:2] != (code, chromosomes))
-	distractors = [cytogenetic_lib.describe_event(cytogenetic_lib.structural_event(*example))
+	distractors = [cyto_notation_lib.describe_event(cyto_notation_lib.structural_event(*example))
 		for example in alternates]
 	choices = [answer, *distractors[:num_choices - 1]]
 	random.shuffle(choices)
-	complement = random.choice(cytogenetic_lib.SEX_COMPLEMENTS)
+	complement = random.choice(cyto_notation_lib.SEX_COMPLEMENTS)
 	# A Robertsonian fusion replaces two normal chromosomes with one derivative.
 	count = 45 if code == "rob" else 46
-	notation = cytogenetic_lib.karyotype_text(count, complement, event)
-	stem = f"{cytogenetic_lib.notation_html(notation)}<br />Which rearrangement does this notation describe?"
+	notation = cyto_notation_lib.karyotype_text(count, complement, event)
+	stem = f"{cyto_notation_lib.notation_html(notation)}<br />Which rearrangement does this notation describe?"
 	return stem, choices, answer
 
 
 def write_question(N: int, args: argparse.Namespace) -> bptools.item_types.MC:
-	code = random.choice(tuple(cytogenetic_lib.STRUCTURAL_EVENTS))
+	code = random.choice(tuple(cyto_notation_lib.STRUCTURAL_EVENTS))
 	example = random.choice([entry for entry in EXAMPLES if entry[0] == code])
 	stem, choices, answer = question_data(*example, args.num_choices)
 	return bptools.formatBB_MC_Question(N, stem, choices, answer)

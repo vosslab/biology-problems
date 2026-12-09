@@ -7,10 +7,12 @@ import bptools
 import chromosome_lib.visuallib as visuallib
 
 
-def format_homolog_question(number: int, short_arm: str, long_arm: str, introduction: str,
-		reference_name: str, *, band_styles: dict[str, tuple[str, str]] | None = None
+def make_banding_question(number: int, introduction: str,
+		*, band_styles: dict[str, tuple[str, str]] | None = None
 		) -> bptools.item_types.MC:
 	"""Ask students to match both arms of an end-for-end reference chromosome."""
+	short_arm = ''.join(random.sample('DDMMGLL', 7))
+	long_arm = ''.join(random.sample('DDDDMMMGGGLLLLL', 15))
 	short_shift = short_arm[1:] + short_arm[0]
 	long_shift = long_arm[1:] + long_arm[0]
 	patterns = [
@@ -27,16 +29,14 @@ def format_homolog_question(number: int, short_arm: str, long_arm: str, introduc
 	random.shuffle(choices)
 	stem = f'<p>{introduction}</p>'
 	stem += visuallib.draw_banded_chromosome(long_arm[::-1], short_arm[::-1], band_styles)
-	stem += f'<p>Which one of the chromosomes below is homologous to the {reference_name} above?</p>'
+	stem += '<p>Which one of the chromosomes below is homologous to the Giemsa-stained chromosome above?</p>'
 	return bptools.formatBB_MC_Question(number, stem, choices, answer)
 
 
 def write_question(number: int, _args) -> bptools.item_types.MC:
-	short_arm = ''.join(random.sample('DDMMGLL', 7))
-	long_arm = ''.join(random.sample('DDDDMMMGGGLLLLL', 15))
 	introduction = ('Giemsa staining uses a dye to reveal a characteristic pattern of bands that '
 		'vary in intensity along each chromosome.')
-	return format_homolog_question(number, short_arm, long_arm, introduction, 'Giemsa-stained chromosome')
+	return make_banding_question(number, introduction)
 
 
 def parse_arguments():
