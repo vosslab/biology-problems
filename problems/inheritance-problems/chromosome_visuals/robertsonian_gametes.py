@@ -36,27 +36,23 @@ def blackboardFormat(N: int, chromosome1: int, chromosome2: int) -> object:
 	question_string += table_merge
 	question_string += '<p>all of three of the chromosomes in a somatic cell are shown above.</p><p></p>'
 
-	choices = []
-
 	answer = visuallib.format_gamete_choice(
 		f'rob({chromosome1}; {chromosome2})', [table12])
-	choices.append(answer)
-
-	wrong = visuallib.format_gamete_choice(
-		f'rob({chromosome1}; {chromosome2}), +{chromosome1}', [table12, table1])
-	choices.append(wrong)
-
-	wrong = visuallib.format_gamete_choice(
-		f'rob({chromosome1}; {chromosome2}), +{chromosome2}', [table12, table2])
-	choices.append(wrong)
-
-	wrong = visuallib.format_gamete_choice(f'&ndash;{chromosome1}', [table2])
-	choices.append(wrong)
-
-	wrong = visuallib.format_gamete_choice(f'&ndash;{chromosome2}', [table1])
-	choices.append(wrong)
-
-	random.shuffle(choices)
+	long_choices = [
+		answer,
+		visuallib.format_gamete_choice(
+			f'rob({chromosome1}; {chromosome2}), +{chromosome1}', [table12, table1]),
+		visuallib.format_gamete_choice(
+			f'rob({chromosome1}; {chromosome2}), +{chromosome2}', [table12, table2]),
+	]
+	short_choices = [
+		visuallib.format_gamete_choice(f'&ndash;{chromosome1}', [table2]),
+		visuallib.format_gamete_choice(f'&ndash;{chromosome2}', [table1]),
+	]
+	random.shuffle(long_choices)
+	random.shuffle(short_choices)
+	# Alternate widths so a two-column grid places the fused rods on the left.
+	choices = [long_choices[0], short_choices[0], long_choices[1], short_choices[1], long_choices[2]]
 	blackboard = bptools.formatBB_MC_Question(N, question_string, choices, answer)
 
 	return blackboard

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 
-import os
 import sys
 import random
 
 import bptools
 
-_BIOCHEM_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if _BIOCHEM_DIR not in sys.path:
-	sys.path.insert(0, _BIOCHEM_DIR)
+_ELECTROPHORESIS_DIR = bptools.get_repo_path('problems', 'biochemistry-problems', 'electrophoresis')
+if _ELECTROPHORESIS_DIR not in sys.path:
+	sys.path.insert(0, _ELECTROPHORESIS_DIR)
 
 import protein_ladder_lib
 import proteinlib

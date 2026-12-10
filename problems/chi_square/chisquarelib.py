@@ -100,6 +100,17 @@ def make_chi_square_table(degrees_of_freedom: tuple = (1, 2, 3, 4),
 	return table
 
 
+#===============
+def with_compact_reference(calculation_html: str) -> str:
+	"""Place the calculation work beside a compact chi-square critical-values table."""
+	p_values = (0.50, 0.10, 0.05, 0.01)
+	headers = ['df', *(f'{p:.2f}' for p in p_values)]
+	rows = [[df, *(f'{get_critical_value(p, df):.2f}' for p in p_values)] for df in range(1, 6)]
+	reference = render_table(headers, rows, 'Critical values', color='#003fff')
+	return ('<table role="presentation"><tr><td style="vertical-align: top; padding-right: 16px;">'
+		+ calculation_html + '</td><td style="vertical-align: top;">' + reference + '</td></tr></table>')
+
+
 #===================
 #===================
 def create_observed_progeny(N: int = 160, ratio: str = "9:2:4:1") -> list:

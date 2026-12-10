@@ -198,23 +198,14 @@ def normalGoodStats(ratio, observed=None):
 #===================
 def questionContent():
 	question = ''
-	question += "<p>Your lab partner is trying again (eye roll) and did another a chi-square (&chi;<sup>2</sup>) test "
-	question += "on the F<sub>2</sub> generation in a dihybid cross based on your lab data (above). "
-	question += "They wanted to know if the results confirm the expected phenotype ratios.</p>"
+	question += "<p>Your lab partner tested the expected F<sub>2</sub> phenotype ratio for a dihybrid cross "
+	question += "using a chi-square (&chi;<sup>2</sup>) test at the 0.05 significance level.</p>"
 
-	question += (
-		"<p>You helped them set up the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span>, "
-		"so you know that part is correct, "
-	)
-	question += "but they got confused and were unsure about how to calculate the "
-	question += "<span style='color: #935d00;'>chi-square statistic (&chi;<sup>2</sup>)</span>. So much so that "
-	question += "they did it three (3) different ways.</p> "
+	question += "<p>They used the correct null hypothesis and tried three ways to calculate the statistic.</p>"
 
-	question += "<p>Before you ask your instructor for a new lab partner, "
-	question += "<b>tell them which table is correct AND whether they can reject or fail to reject "
+	question += "<p><b>Which table is correct, and should they reject or fail to reject "
 	question += (
-		"the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span></b> "
-		"using the information provided.</p> "
+		"the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span>?</b></p> "
 	)
 	return question
 
@@ -265,9 +256,6 @@ def makeQuestion(error_type: int, desired_result: str) -> tuple:
 		or 9 <= observed[3] <= 11
 		or observed[3] > 19):
 		observed = createObservedProgeny(ratio=ratio)
-
-	# Create chi-square table (not defined in this code)
-	chi_square_table =chisquarelib.make_chi_square_table()
 
 	# Generate correct answer stats
 	answer_stat_list = normalGoodStats(ratio, observed)
@@ -328,10 +316,9 @@ def makeQuestion(error_type: int, desired_result: str) -> tuple:
 
 	# Write the question content
 	question = questionContent()
-	complete_question = f"{chi_square_table} <br/> "
-	for number_table in shuffled_tables:
-		complete_question += f"{number_table} <br/> "
-	complete_question += question
+	calculation_html = shuffled_tables[0] + ''.join(
+		f'<div style="margin-top: 6px;">{table}</div>' for table in shuffled_tables[1:])
+	complete_question = chisquarelib.with_compact_reference(calculation_html) + question
 
 	edit_choices_list = []
 	for i, choice in enumerate(choices_list):
@@ -346,7 +333,10 @@ def makeQuestion(error_type: int, desired_result: str) -> tuple:
 # This function serves as the entry point for generating and saving questions.
 def main():
 	parser = bptools.make_arg_parser(description='Chi Square Question')
+	parser = bptools.add_choice_args(parser, default=6)
 	args = parser.parse_args()
+	if args.num_choices not in (5, 6):
+		parser.error('Choose five or six answer choices.')
 	outfile = bptools.make_outfile()
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
@@ -360,6 +350,10 @@ def write_question(N, args):
 	if complete_question is None:
 		return None
 	answer_str = edit_choices_list[answer_num]
+	if args.num_choices == 5:
+		# Preserve both decisions for the correct table.
+		wrong_tables = [i for i in range(len(edit_choices_list)) if i % 3 != answer_num % 3]
+		del edit_choices_list[random.choice(wrong_tables)]
 	bbformat = bptools.formatBB_MC_Question(N, complete_question, edit_choices_list, answer_str)
 	return bbformat
 

@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
 
 import math
-import os
 import random
 import re
-import sys
 
 import bptools
-
-#===========================================================
-#===========================================================
-_BIOCHEM_DIR = os.path.abspath(os.path.dirname(__file__))
-_BUFFERS_DIR = os.path.join(_BIOCHEM_DIR, "buffers")
-if _BUFFERS_DIR not in sys.path:
-	sys.path.insert(0, _BUFFERS_DIR)
-
 import bufferslib
 
 _PKW = 14.00

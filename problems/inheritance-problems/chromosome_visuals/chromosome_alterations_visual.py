@@ -95,7 +95,8 @@ def draw_chromosomes(chromosomes: tuple[Chromosome, ...], label: str = '') -> st
 	diagrams = [visuallib.draw_labeled_chromosome(
 		chromosome.p, chromosome.color, chromosome.q, chromosome.junctions)
 		for chromosome in chromosomes]
-	# Separate chromosome tables export as images with their own text alternatives.
+	if len(diagrams) > 1:
+		return visuallib.format_gamete_choice(label, diagrams)
 	markup = '<div style="display: inline-block; border: 1px solid #adb5bd; '
 	markup += 'border-radius: 8px; color: #000; background-color: #fff;">'
 	contents = [label, *diagrams] if label else diagrams
@@ -120,6 +121,12 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 	visible_originals = originals if show_both else originals[:1]
 	label = 'Original chromosomes' if show_both else 'Original chromosome'
 	question = draw_chromosomes(visible_originals, label)
+	if target and not args.flip:
+		altered = outcomes[target] if show_both else outcomes[target][:1]
+		# Center the arrow below the captions, between the diagrams.
+		arrow = '<span style="font-size: 24px; margin-top: 32px;" aria-hidden="true">&rarr;</span>'
+		question = visuallib.chromosome_row(question, arrow,
+			draw_chromosomes(altered, 'After rearrangement'))
 	question += '<p>Letters mark ordered regions on schematic chromosomes; '
 	question += 'collars mark centromeres. White zigzags mark rearrangement junctions.</p>'
 	if args.question_type == 'matching':
@@ -146,8 +153,6 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 			choices = [diagrams[code] for code in codes]
 			answer = diagrams[target]
 		else:
-			altered = outcomes[target] if show_both else outcomes[target][:1]
-			question += draw_chromosomes(altered, 'After rearrangement')
 			question += '<p>Which one of the following chromosome alterations describes '
 			question += 'this rearrangement?</p>'
 			choices = [terms[code] for code in ALTERATIONS]

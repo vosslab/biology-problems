@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Classify six unordered tetrad sets and estimate distances for three gene pairs."""
+"""Classify unordered tetrads, estimate pairwise distances, and infer gene order."""
 
 import itertools
-import math
 import random
 from collections import Counter
 
@@ -11,12 +10,12 @@ import bptools
 from bpq_chains.writer import MatchingPart, QuestionChain, collect_and_write_chains
 
 import genemaplib
+import tetrad_chain_lib
 import tetrad_solver_lib
 import tetradlib
 
 
-CLASS_CHOICES = ('Parental ditype (PD)', 'Nonparental ditype (NPD)', 'Tetratype (TT)')
-PD, NPD, TT = range(len(CLASS_CHOICES))
+PD, NPD, TT = range(len(tetrad_chain_lib.CLASS_CHOICES))
 
 
 def draw_counts(genes: str, parent: str) -> dict:
@@ -42,32 +41,16 @@ def classify_tetrad(tetrad: tuple, loci: tuple, parental_phase: tuple) -> int:
 	return PD if phase == parental_phase else NPD
 
 
-def distance_choices(tt_count: int, npd_count: int, total: int) -> tuple:
-	"""Show worked calculations that distinguish common weighting errors."""
-	weights = (
-		(0.5, 3), # Perkins estimate.
-		(0.5, 0), # Ignore NPD tetrads.
-		(0.5, 1), # Count each NPD once.
-		(1, 3),   # Count each TT in full.
-		(0.5, 6), # Double the contribution from NPD tetrads.
-	)
-	options = {}
-	for tt_weight, npd_weight in weights:
-		tt_term = f'&frac12; &times; {tt_count:,}' if tt_weight == 0.5 else f'{tt_count:,}'
-		numerator = f'{tt_term} + {npd_weight} &times; {npd_count:,}' if npd_weight else tt_term
-		distance = 100 * (tt_weight * tt_count + npd_weight * npd_count) / total
-		rounded = round(distance, 2)
-		relation = '=' if math.isclose(distance, rounded) else '&asymp;'
-		choice = f'({numerator}) &divide; {total:,} &times; 100 {relation} {rounded:g} cM'
-		options.setdefault(rounded, choice)
-	correct = round(tetrad_solver_lib.calculate_distance_from_counts(tt_count, npd_count, total), 2)
-	wrong = [value for value in options if value != correct]
-	selected = sorted(random.sample(wrong, min(3, len(wrong))) + [correct])
-	choices = [options[value] for value in selected]
-	answer = options[correct]
-	return choices, answer
+#============================================
+def gene_order_question(number: int, distances: dict[str, float]) -> bptools.item_types.MC:
+	"""Key the middle gene from the three distances on the worksheet."""
+	genes = sorted(set(''.join(distances)))
+	order = tetrad_solver_lib.get_gene_order_from_distances(distances)
+	stem = '<p>Based on the three map distances, which gene is in the middle?</p>'
+	return bptools.formatBB_MC_Question(number, stem, genes, order[1].upper())
 
 
+#============================================
 def make_chain() -> QuestionChain:
 	"""Share one table across the matching and distance items for all three pairs."""
 	genes = genemaplib.get_gene_letters(3)
@@ -80,14 +63,15 @@ def make_chain() -> QuestionChain:
 		f'<p>Two haploid yeast strains, <code>{parent}</code> and <code>{other_parent}</code>, '
 		'were crossed. A plus sign marks a wildtype allele. Use only the named gene pair '
 		'when classifying each set. You can record classifications in the blank columns.</p>'
-		'<p>Map distance (cM) = (&frac12; &times; TT + 3 &times; NPD) &divide; total tetrads '
-		'&times; 100. TT and NPD are the numbers of tetrads in those classes.</p>'
-		+ tetradlib.make_progeny_html_table(tetrads, total, show_asci=False)
+		+ tetrad_chain_lib.DISTANCE_FORMULA
+		+ tetradlib.make_progeny_html_table(tetrads, total, asci_side_by_side=True)
 	)
 	prompts = [f'Set {number}' for number in range(1, len(tetrads) + 1)]
 	parts = []
+	distances = {}
 	for loci in itertools.combinations(range(len(genes)), 2):
-		pair = '&ndash;'.join(genes[index].upper() for index in loci)
+		gene_pair = ''.join(genes[index].upper() for index in loci)
+		pair = '&ndash;'.join(gene_pair)
 		projected = tetrad_solver_lib.get_pair_genotypes_from_tetrad(parental_tetrad, loci)
 		_, parental_phase = tetrad_solver_lib.classify_pair_tetrad(projected)
 		counts = Counter()
@@ -101,11 +85,13 @@ def make_chain() -> QuestionChain:
 			f'<p>For <strong>{pair}</strong>, match each tetrad set to its class. '
 			'Letters may repeat.</p>'
 		)
-		parts.append(MatchingPart(stem, prompts, CLASS_CHOICES, matches))
+		parts.append(MatchingPart(stem, prompts, tetrad_chain_lib.CLASS_CHOICES, matches))
 		stem = f'<p>Which calculation gives the direct map distance for <strong>{pair}</strong>?</p>'
-		choices, answer = distance_choices(counts[TT], counts[NPD], total)
+		choices, answer = tetrad_chain_lib.distance_choices(counts[TT], counts[NPD], total)
 		parts.append(bptools.formatBB_MC_Question(len(parts) + 1, stem, choices, answer))
+		distances[gene_pair] = tetrad_solver_lib.calculate_distance_from_counts(counts[TT], counts[NPD], total)
 
+	parts.append(gene_order_question(len(parts) + 1, distances))
 	chain = QuestionChain(setup, parts)
 	return chain
 

@@ -8,13 +8,14 @@ import time
 import contextlib
 import collections.abc
 
+import bptools
 import pedigree_lib.difficulty as difficulty
 import pedigree_lib.family as family_model
 import pedigree_lib.inheritance as inheritance
 import pedigree_lib.questions as questions
 import pedigree_lib.sources as sources
 
-DEFAULT_DIRECTORY = pathlib.Path(__file__).resolve().parents[4] / 'output_pedigree_cache'
+DEFAULT_DIRECTORY = pathlib.Path(bptools.get_repo_path('output_pedigree_cache'))
 MAX_AGE_SECONDS = 24 * 60 * 60
 MODES = dict(zip(('AD', 'AR', 'XD', 'XR', 'Y'), inheritance.MODES))
 

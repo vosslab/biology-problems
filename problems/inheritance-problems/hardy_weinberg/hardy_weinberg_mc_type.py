@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 # built-in modules
-import os
 import sys
 import math
 import random
@@ -10,14 +9,13 @@ import string
 # pip modules
 import yaml
 
-repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-inheritance_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-for path in (repo_root, inheritance_root):
-	if path not in sys.path:
-		sys.path.insert(0, path)
-
 # local modules
 import bptools
+
+inheritance_root = bptools.get_repo_path('problems', 'inheritance-problems')
+if inheritance_root not in sys.path:
+	sys.path.insert(0, inheritance_root)
+
 import disorderlib
 
 

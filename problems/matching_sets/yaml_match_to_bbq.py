@@ -8,7 +8,6 @@ MAT TAB question text TAB answer text TAB matching text TAB answer two text TAB 
 
 import os
 import re
-import sys
 import pprint
 import random
 import argparse
@@ -109,7 +108,7 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 def parse_arguments():
 	parser = argparse.ArgumentParser(description='Process some integers.')
 	parser.add_argument('-f', '-y', '--file', metavar='<file>', type=str, dest='input_yaml_file',
-		help='yaml input file to process')
+		required=True, help='YAML input file to process')
 	parser.add_argument('-x', '--max-questions', metavar='#', type=int, dest='max_questions',
 		help='max number of questions', default=199)
 	parser.add_argument('-d', '--duplicate-runs', metavar='#', type=int, dest='duplicate_runs',
@@ -119,6 +118,8 @@ def parse_arguments():
 	parser = bptools.add_anticheat_args(parser)
 	parser = bptools.add_bbexport_args(parser)
 	args = parser.parse_args()
+	if not os.path.isfile(args.input_yaml_file):
+		parser.error(f'YAML input file does not exist: {args.input_yaml_file}')
 	return args
 
 #=======================
@@ -126,10 +127,6 @@ def parse_arguments():
 def main():
 	args = parse_arguments()
 	bptools.apply_anticheat_args(args)
-
-	if args.input_yaml_file is None or not os.path.isfile(args.input_yaml_file):
-		print("Usage: {0} -y <input_yaml_file>".format(__file__))
-		sys.exit(0)
 
 	yaml_data = bptools.readYamlFile(args.input_yaml_file)
 	pprint.pprint(yaml_data)

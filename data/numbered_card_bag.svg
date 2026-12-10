@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170px" height="110px"
+  viewBox="0 0 170 110" role="img" aria-labelledby="card-bag-title">
+  <title id="card-bag-title">Numbered cards in an open drawstring bag</title>
+  <ellipse id="shadow" cx="85" cy="100" rx="51" ry="5" fill="#EEEEEE"/>
+  <g id="bag-opening" stroke="#333333" stroke-width="2">
+    <ellipse cx="81" cy="55" rx="45" ry="15" fill="#666666"/>
+    <path d="M39 53C49 40 110 38 124 52" fill="none" stroke="#CCCCCC"/>
+  </g>
+  <g id="cards" font-family="Atkinson Hyperlegible Mono, monospace"
+    font-size="17" font-weight="700" text-anchor="middle">
+    <g transform="translate(55 15) rotate(-13 13 23)">
+      <rect width="27" height="46" rx="3" fill="#FFFFFF" stroke="#333333" stroke-width="1.6"/>
+      <text x="13.5" y="23" fill="#003366">4</text>
+    </g>
+    <g transform="translate(75 7) rotate(-2 13 25)">
+      <rect width="27" height="53" rx="3" fill="#FFFFFF" stroke="#333333" stroke-width="1.6"/>
+      <text x="13.5" y="24" fill="#003366">7</text>
+    </g>
+    <g transform="translate(101 17) rotate(14 13 23)">
+      <rect width="27" height="46" rx="3" fill="#FFFFFF" stroke="#333333" stroke-width="1.6"/>
+      <text x="13.5" y="23" fill="#003366">9</text>
+    </g>
+  </g>
+  <g id="bag-front" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 55C53 67 110 67 126 54
+      C125 68 138 76 133 88C129 101 106 102 83 102
+      C59 102 37 100 32 90C26 78 37 68 36 55Z"
+      fill="#E3D6BF" stroke="#333333" stroke-width="2"/>
+    <path d="M125 61C122 73 130 80 126 89
+      C118 98 100 100 86 100C106 96 112 88 112 68Z"
+      fill="#FFD080"/>
+    <path d="M44 65C48 73 39 81 43 88M54 69C53 77 49 82 51 85M120 67C116 76 122 81 120 87"
+      fill="none" stroke="#935D00" stroke-width="1.2"/>
+    <path d="M37 60C55 71 110 72 130 59
+      C149 44 151 61 133 64C145 65 151 75 145 81"
+      fill="none" stroke="#603C00" stroke-width="2.4"/>
+    <circle cx="131" cy="63" r="3" fill="#603C00"/>
+  </g>
+</svg>

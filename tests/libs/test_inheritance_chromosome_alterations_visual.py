@@ -70,16 +70,17 @@ def test_matching_and_both_mc_directions_keep_the_correct_mapping(monkeypatch: p
 		't': ('AB|CDEFST', 'MN|OPQRGH'),
 	}
 	names = {'del': 'Deletion', 'dup': 'Duplication', 'inv': 'Inversion', 't': 'Translocation'}
+	original_sequences = ('AB|CDEFGH', 'MN|OPQRST')
 	args = argparse.Namespace(question_type='matching', flip=False, always_two=False)
 	matching = visual.write_question(1, args)
-	assert displayed_sequences(matching.question_text) == ('AB|CDEFGH', 'MN|OPQRST')
+	assert displayed_sequences(matching.question_text) == original_sequences
 	assert {lxml.html.fromstring(term).text_content(): displayed_sequences(diagram)
 		for term, diagram in zip(matching.prompts_list, matching.choices_list)} == {
 		names[code]: pair for code, pair in mapping.items()}
 	# Cover each count rule once rather than every combination of format options.
 	for target, flipped, always_two, count in (
 		('dup', False, False, 1), ('dup', True, False, 1),
-		('t', True, False, 2), ('dup', True, True, 2),
+		('t', False, False, 2), ('dup', True, True, 2),
 	):
 		monkeypatch.setattr(visual.random, 'choice', lambda choices: target)
 		args = argparse.Namespace(question_type='mc', flip=flipped, always_two=always_two)
@@ -91,4 +92,5 @@ def test_matching_and_both_mc_directions_keep_the_correct_mapping(monkeypatch: p
 			assert names[target] in question_text
 		else:
 			assert lxml.html.fromstring(item.answer_text).text_content() == names[target]
-			assert displayed_sequences(item.question_text)[count:] == mapping[target][:count]
+			expected = original_sequences[:count] + mapping[target][:count]
+			assert displayed_sequences(item.question_text) == expected

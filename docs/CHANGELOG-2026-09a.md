@@ -132,7 +132,7 @@
   and red (right), preserving the nucleotide colors.
 
 - Made the colored codon tiles part of
-  [genetic_code.html](../problems/molecular_biology-problems/genetic_code.html) itself so direct
+  [genetic_code.html](../data/genetic_code.html) itself so direct
   browser previews and generated questions share the same table markup.
 
 - Restored bordered nucleotide tiles with more visible background color inside the compact

@@ -5,7 +5,6 @@
 # Provides functions to generate random numbers and selections
 import random
 import copy
-import os
 import sys
 # Import external modules (pip-installed)
 # No external modules are used here currently
@@ -14,7 +13,7 @@ import sys
 # Provides custom functions, such as question formatting and other utilities
 import bptools
 
-inheritance_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+inheritance_root = bptools.get_repo_path('problems', 'inheritance-problems')
 if inheritance_root not in sys.path:
 	sys.path.insert(0, inheritance_root)
 import hybridcrosslib

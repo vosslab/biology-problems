@@ -10,7 +10,7 @@ from bpq_chains.writer import QuestionChain, collect_and_write_chains, make_chai
 
 #============================================
 def make_chain(num_genes: int) -> QuestionChain:
-	"""Draw two parents once and write three parts using their shared worksheet."""
+	"""Draw two parents once and write four parts using their shared worksheet."""
 	scenario = unique_counts_lib.make_scenario(num_genes)
 	first, second = [parent['genotype'] for parent in scenario['parents']]
 	names = unique_counts_lib.parent_labels(scenario)
@@ -23,6 +23,7 @@ def make_chain(num_genes: int) -> QuestionChain:
 	phenotypes = cross_table.color_count_term('phenotypes')
 	questions = (
 		('gametes', counts['gametes'][0], f'How many unique {gametes} can {names[0]} produce?'),
+		('gametes', counts['gametes'][1], f'How many unique {gametes} can {names[1]} produce?'),
 		('genotypes', counts['genotypes'],
 			f'How many unique offspring {genotypes} can this cross produce?'),
 		('phenotypes', counts['phenotypes'],
@@ -37,7 +38,7 @@ def make_chain(num_genes: int) -> QuestionChain:
 
 #============================================
 def main() -> None:
-	"""Write the shared worksheet and three scored questions."""
+	"""Write the shared worksheet and four scored questions."""
 	parser = make_chain_parser(description=__doc__)
 	parser.add_argument('-g', '--num-genes', type=int, choices=range(2, 21), default=4, metavar='N',
 		help='Number of genes per parent, from 2 to 20 (default: 4).')

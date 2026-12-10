@@ -180,20 +180,17 @@ def _get_git_root(path=None):
 		return None
 
 #==========================
-def get_repo_data_path(*parts):
-	"""
-	Build an absolute path under the repo data directory.
-
-	Args:
-		parts (tuple): Path components under the data directory.
-
-	Returns:
-		str: Absolute path to the requested data file.
-	"""
+def get_repo_path(*parts: str | os.PathLike[str]) -> str:
+	"""Build an absolute path from the Git root of this checkout."""
 	git_root = _get_git_root()
 	if git_root is None:
-		raise FileNotFoundError("Unable to locate git root for data path resolution.")
-	return os.path.join(git_root, "data", *parts)
+		raise FileNotFoundError("Unable to locate git root for repository path resolution.")
+	return os.path.join(git_root, *parts)
+
+#==========================
+def get_repo_data_path(*parts: str | os.PathLike[str]) -> str:
+	"""Build an absolute path under the repository's data directory."""
+	return get_repo_path("data", *parts)
 
 #===========================================================
 #===========================================================

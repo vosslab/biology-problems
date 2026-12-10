@@ -20,7 +20,7 @@ def test_deletion_diagram_preserves_coverage_and_color_meaning() -> None:
 	fragment = lxml.html.fragment_fromstring(markup, create_parent="div")
 	rows = fragment.xpath("./table/tr")
 	assert [cell.text_content() for cell in rows[0][2:-1]] == [
-		f"Gene {index}" for index in range(1, len(gene_order) + 1)]
+		str(index) for index in range(1, len(gene_order) + 1)]
 	assert len(rows) == len(deletions) + 1
 	for row, deletion in zip(rows[1:], deletions):
 		color = colors["".join(sorted(deletion))]

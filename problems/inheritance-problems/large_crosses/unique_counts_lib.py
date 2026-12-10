@@ -1,6 +1,5 @@
 """Shared scenarios, counts, and questions for independent-assortment crosses."""
 
-import os
 import re
 import sys
 import html
@@ -8,11 +7,12 @@ import json
 import random
 import argparse
 
-inheritance_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+import bptools
+
+inheritance_root = bptools.get_repo_path('problems', 'inheritance-problems')
 if inheritance_root not in sys.path:
 	sys.path.insert(0, inheritance_root)
 
-import bptools
 import genotypelib
 import cross_table
 

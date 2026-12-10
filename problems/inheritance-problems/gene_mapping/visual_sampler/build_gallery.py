@@ -17,22 +17,21 @@ import string
 import lxml.etree
 
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..', '..', '..', '..'))
-GENE_MAPPING_DIR = os.path.join(REPO_ROOT, 'problems', 'inheritance-problems', 'gene_mapping')
+# Local repo modules
+import bptools
+
+GENE_MAPPING_DIR = bptools.get_repo_path('problems', 'inheritance-problems', 'gene_mapping')
 sys.path.insert(0, GENE_MAPPING_DIR)
 
-# Local repo modules
 import gene_map_class_lib as gmc
 import genemaplib as gml
-import bptools
 import genemap_art.phenotype_art as phenotype_art
 import genemap_art.asci as asci
 import genemap_art.individual_phenotypes as individual_phenotypes
 import phenotypes_for_flies
 
 
-OUT_DIR = os.path.join(REPO_ROOT, 'output_gene_mapping_visuals')
+OUT_DIR = bptools.get_repo_path('output_gene_mapping_visuals')
 PALETTE = tuple(phenotype_art.GENE_COLORS.values())
 
 

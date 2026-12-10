@@ -29,35 +29,35 @@ true_statements:
 
 
 false_statements:
-  false1: solo
+  false1: Solo
   false2: Stat
-  false3: roto
+  false3: Roto
 
-  false4: dop
-  false5: lulu
-  false6: pod
-  false7: mirror
-  false8: dog
-  false9: bod
-  false10: dodo
+  false4: Dop
+  false5: Lulu
+  false6: Pod
+  false7: Mirror
+  false8: Dog
+  false9: Bod
+  false10: Dodo
   false11: Rattat
-  false12: mow
-  false13: stand
-  false14: leaves
-  false16: yeah
-  false17: joy
-  false18: dob
-  false19: bop
-  false20: civil
-  false21: lima
-  false22: mali
-  false23: dollop
-  false24: swims
-  false25: passed
-  false26: bud
-  false27: bid
-  false28: suns
-  false29: wog
+  false12: Mow
+  false13: Stand
+  false14: Leaves
+  false16: Yeah
+  false17: Joy
+  false18: Dob
+  false19: Bop
+  false20: Civil
+  false21: Lima
+  false22: Mali
+  false23: Dollop
+  false24: Swims
+  false25: Passed
+  false26: Bud
+  false27: Bid
+  false28: Suns
+  false29: Wag
 
 # conflicts, means that the statements cannot appear together
 conflict_rules: ~

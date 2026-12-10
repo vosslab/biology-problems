@@ -33,8 +33,8 @@ error2choice = {
 choices = [
 	'The wrong numbers in the calculation were used for division, you need to divide by a different number.',
 	'The numbers in the calculation have to be squared and they are not squared.',
-	'The wrong rejection criteria was used. the '
-	'<span style="color: #8601af;">level of significance (&alpha;)</span> is wrong.',
+	'The decision about the null hypothesis uses the wrong comparison or '
+	'<span style="color: #8601af;">level of significance (&alpha;)</span>.',
 	'The expected progeny for the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> is incorrect. '
 	'They did the calculation wrong. ',
 	'The degrees of freedom is wrong, it should be a different value.',
@@ -299,7 +299,7 @@ def questionContent(chisq: float, df: int=3, alpha: float=0.05, flip: bool=False
 	# Add a scenario involving a lab partner
 	question += "<p>Your lab partner completed a chi-square (&chi;<sup>2</sup>) test on your lab data (above) "
 	question += "for the F<sub>2</sub> generation in a standard dihybrid cross. The goal was to verify if "
-	question += "the observed results matched the expected phenotype ratios.</p>"
+	question += "the observed results matched the expected phenotype ratios at the 0.05 significance level.</p>"
 	question += "<p>However, it appears they made an error. <strong>What did they do wrong?</strong></p>"
 
 	return question
@@ -351,9 +351,8 @@ def makeQuestion(error_type):
 
 	chisq = float(stats_list[-1])
 	table1 = chisquarelib.create_data_table(stats_list, labels=chisquarelib.PEA_PHENOTYPES)
-	chi_square_table = chisquarelib.make_chi_square_table()
 	question = questionContent(chisq, df, alpha, flip)
-	complete_question = chi_square_table+"<br/>"+table1+"<br/>"+question
+	complete_question = chisquarelib.with_compact_reference(table1) + question
 
 	return complete_question
 

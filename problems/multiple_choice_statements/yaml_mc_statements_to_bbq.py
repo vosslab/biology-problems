@@ -301,7 +301,7 @@ def parse_arguments():
 	parser = argparse.ArgumentParser(description="Generate questions.")
 
 	parser.add_argument('-f', '-y', '--file', metavar='<file>', type=str, dest='input_yaml_file',
-		help='yaml input file to process')
+		required=True, help='YAML input file to process')
 
 
 	parser.add_argument('--nofalse', '--no-false', action='store_true', dest='nofalse', default=False,
@@ -329,6 +329,8 @@ def parse_arguments():
 
 	# Parse the provided command-line arguments and return them
 	args = parser.parse_args()
+	if not os.path.isfile(args.input_yaml_file):
+		parser.error(f'YAML input file does not exist: {args.input_yaml_file}')
 	if args.num_choices is not None and args.num_choices < 4:
 		parser.error('--num-choices must be at least 4 (one correct answer and three distractors)')
 	return args
@@ -340,10 +342,6 @@ def parse_arguments():
 def main():
 	args = parse_arguments()
 	bptools.apply_anticheat_args(args)
-
-	if args.input_yaml_file is None or not os.path.isfile(args.input_yaml_file):
-		print("Usage: {0} -y <input_yaml_file>".format(__file__))
-		sys.exit(0)
 
 	yaml_data = bptools.readYamlFile(args.input_yaml_file)
 	num_choices = args.num_choices

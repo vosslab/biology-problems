@@ -12,6 +12,7 @@ import lxml.html
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'problems/inheritance-problems/large_crosses'))
 import unique_counts_lib
+import multigene_cross_counts_chain
 
 
 def test_counts_against_enumerated_crosses() -> None:
@@ -22,7 +23,6 @@ def test_counts_against_enumerated_crosses() -> None:
 			{'name': 'First', 'name_color': '#663399', 'genotype': list(first)},
 			{'name': 'Second', 'name_color': '#006B5E', 'genotype': list(second)},
 		]}
-		unique_counts_lib.validate_scenario(scenario)
 		gametes1 = set(itertools.product(*first))
 		gametes2 = set(itertools.product(*second))
 		offspring = {tuple(''.join(sorted(pair)) for pair in zip(a, b))
@@ -33,11 +33,23 @@ def test_counts_against_enumerated_crosses() -> None:
 		assert counts['gametes'] == [len(gametes1), len(gametes2)]
 		assert counts['genotypes'] == len(offspring)
 		assert counts['phenotypes'] == len(phenotypes)
-		for kind in ('gametes', 'genotypes', 'phenotypes'):
-			answer = counts[kind][0] if kind == 'gametes' else counts[kind]
-			choices, key = unique_counts_lib.generate_choices(answer, 2, 5, kind, True)
-			assert len(set(choices)) == 5
-			assert choices.count(key) == 1
+
+
+def test_shared_cross_asks_for_both_parents_gametes(monkeypatch: pytest.MonkeyPatch) -> None:
+	scenario = {'parents': [
+		{'name': 'Agnes', 'name_color': '#663399', 'genotype': ['Aa', 'Bb', 'Cc', 'Dd', 'ee', 'FF']},
+		{'name': 'Cyarra', 'name_color': '#006B5E', 'genotype': ['aa', 'Bb', 'CC', 'dd', 'Ee', 'FF']},
+	]}
+	monkeypatch.setattr(unique_counts_lib, 'make_scenario', lambda num_genes: scenario)
+	chain = multigene_cross_counts_chain.make_chain(6)
+	for part, parent in zip(chain.parts[:2], scenario['parents'], strict=True):
+		stem = lxml.html.fromstring(part.question_text).text_content()
+		assert parent['name'] in stem and 'gametes' in stem
+		expected = len(set(itertools.product(*parent['genotype'])))
+		assert len(set(part.choices_list)) == len(part.choices_list)
+		choice = part.choices_list[part.answer_index]
+		answer = lxml.html.fragment_fromstring(choice, create_parent=True).text_content()
+		assert int(answer.rsplit('=', 1)[-1]) == expected
 
 
 def test_saved_scenario_is_reusable_and_protected(tmp_path: pathlib.Path) -> None:

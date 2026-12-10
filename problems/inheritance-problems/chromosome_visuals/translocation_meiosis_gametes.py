@@ -21,21 +21,21 @@ def get_question_statement(segregation_type_index: int, chromosome1: int, chromo
 	question = (
 		f'<p>A phenotypically <i>wildtype</i> prospective couple seeks genetic counseling. '
 		f'The man has a <strong>balanced translocation</strong>, '
-		f'between chromosomes {chromosome1} and {chromosome2}.'
-		f'This means that  a segment of chromosome {chromosome1} '
+		f'between chromosomes {chromosome1} and {chromosome2}. '
+		f'This means that a segment of chromosome {chromosome1} '
 		f'has been exchanged with a segment of chromosome {chromosome2} without any gain or loss of genetic material. '
 		f'While balanced translocations typically do not affect the individual\'s phenotype, '
 		f'they can result in different types of gametes during reproduction.</p>'
-		f'<p><ul>'
+		f'<ul>'
 		f'<li><strong>Chromosome Pair:</strong> {chromosome1}, {chromosome2}</li>'
 		f'<li><strong>Segregation Type:</strong> {segregation_type}</li>'
-		f'</ul></p>'
+		f'</ul>'
 	)
 	return question
 
 
 def get_choices(segregation_type_index: int, chromosome1: int,
-		chromosome2: int) -> tuple[str, list[str], list[str]]:
+		chromosome2: int, num_choices: int = 6) -> tuple[str, list[str], list[str]]:
 
 	table1  = translocationlib.draw_meiosis_chromosome(chromosome1, 'red')
 	table2  = translocationlib.draw_meiosis_chromosome(chromosome2, 'blue')
@@ -45,15 +45,11 @@ def get_choices(segregation_type_index: int, chromosome1: int,
 
 	segregation_type = types[segregation_type_index]
 	question_table = table_merge
-	question_table += '<p>all four of the chromosomes present in a somatic cell are shown above</p><p></p>'
+	question_table += '<p>The four chromosomes in a somatic cell are shown above.</p>'
 	question_table += (
-		f'<p>Below are all the possible gametes produced by the man with the translocation.</p> '
-		f'<p>Among the six choices below, only two (2) gametes or two (2) sets of chromosomes '
-		f'are formed by <strong>{segregation_type}</strong> segregation.</p> '
-		f'<p>Your task is to <strong>select the two (2) gametes produced by '
-		f'{segregation_type}</strong> segregation.</p>'
+		f'<p>Which two gametes are produced by <strong>{segregation_type}</strong> segregation? '
+		'Select two answers.</p>'
 	)
-	question_table += '<p>CHECK TWO BOXES below!</p>'
 
 	choices = []
 
@@ -96,6 +92,9 @@ def get_choices(segregation_type_index: int, chromosome1: int,
 	else:
 		raise ValueError
 
+	if num_choices == 5:
+		distractors = [choice for choice in choices if choice not in answers]
+		choices.remove(random.choice(distractors))
 	random.shuffle(choices)
 
 	return question_table, choices, answers
@@ -112,7 +111,8 @@ def write_question(N, args):
 	print(f"selected chromosome pair: {chromosome1} and {chromosome2}")
 	N += 1
 	question_statement = get_question_statement(segregation_type, chromosome1, chromosome2)
-	question_table, choices_list, answers_list = get_choices(segregation_type, chromosome1, chromosome2)
+	question_table, choices_list, answers_list = get_choices(
+		segregation_type, chromosome1, chromosome2, args.num_choices)
 	question_statement = question_statement + question_table
 	complete_question = bptools.formatBB_MA_Question(N, question_statement, choices_list, answers_list)
 
@@ -134,8 +134,10 @@ def parse_arguments():
 	"""
 	parser = bptools.make_arg_parser(
 		description='Select gametes produced by segregation of a balanced reciprocal translocation.')
-
+	bptools.add_choice_args(parser, default=6)
 	args = parser.parse_args()
+	if args.num_choices not in (5, 6):
+		parser.error('--num-choices must be 5 or 6')
 	return args
 
 

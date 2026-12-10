@@ -25,11 +25,12 @@ def draw_chromosome(chromosome: lettertranslib.Chromosome, *, source: bool = Fal
 def get_question_text(chromosome1: lettertranslib.Chromosome,
 		chromosome2: lettertranslib.Chromosome) -> str:
 	"""Present the source chromosomes and rule for reconnecting their broken ends."""
-	question = ''
+	panels = []
 	for number, chromosome in enumerate((chromosome1, chromosome2), start=1):
-		question += '<div style="color: #000; background-color: #fff; margin: 0 0 8px;">'
-		question += f'<div style="font-size: 14px;">Chromosome {number}</div>'
-		question += draw_chromosome(chromosome, source=True) + '</div>'
+		panel = f'<div><div style="font-size: 16px;">Chromosome {number}</div>'
+		panel += draw_chromosome(chromosome, source=True) + '</div>'
+		panels.append(panel)
+	question = visuallib.chromosome_row(*panels)
 	question += '<p>Arrows mark the breaks and gray end caps mark the original telomeres. '
 	question += 'The two nonhomologous chromosomes undergo a reciprocal translocation. '
 	question += 'Only the broken ends reconnect, preserving gene order within each fragment.</p>'

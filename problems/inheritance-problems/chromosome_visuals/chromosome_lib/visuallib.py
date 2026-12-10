@@ -216,6 +216,14 @@ def merge_tables(table_list: list[str]) -> str:
 	return table + '</table>'
 
 
+def chromosome_row(*panels: str) -> str:
+	"""Display labeled chromosome panels as one horizontal figure."""
+	markup = '<div style="display: inline-flex; align-items: center; gap: 12px; '
+	markup += 'max-width: 100%; overflow-x: auto; color: #000; background-color: #fff;">'
+	markup += ''.join(panels) + '</div>'
+	return markup
+
+
 def format_gamete_choice(label: str, chromosomes: list[str]) -> str:
 	"""Group chromosomes inside one rounded frame, with a label when supplied."""
 	table = '<table style="border-collapse: separate; border-spacing: 0; border: 1px solid #adb5bd; '

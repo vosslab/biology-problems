@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import re
 import random
 import functools
 import itertools
@@ -37,10 +36,15 @@ XLR_GENOTYPE_CHOICES = (
 EVENT_TYPES = ('both', 'only_ad', 'only_xlr', 'neither')
 GROUP_TYPES = ('sons', 'daughters', 'children')
 
-MALE_COLOR = '#1765ad'
-FEMALE_COLOR = '#b32670'
-XLR_COLOR = '#886200'
-AD_COLOR = '#6f35a5'
+XLR_COLOR = '#603c00'
+AD_COLOR = '#460a5c'
+MALE_COLOR = '076dad'
+FEMALE_COLOR = 'cc0066'
+
+MAN = bptools.colorHTMLText('man (&male;)', MALE_COLOR)
+WOMAN = bptools.colorHTMLText('woman (&female;)', FEMALE_COLOR)
+FATHER = bptools.colorHTMLText('father (&male;)', MALE_COLOR)
+MOTHER = bptools.colorHTMLText('mother (&female;)', FEMALE_COLOR)
 
 
 #=====================
@@ -50,31 +54,6 @@ def color_description_heading(description: str, color: str) -> str:
 	colored_heading = bptools.colorHTMLText(heading + '</strong>', color[1:])
 	colored_description = colored_heading + body
 	return colored_description
-
-
-#=====================
-def color_question_text(question_text: str, disorder_colors: dict) -> str:
-	"""Color gender and trait labels, italicizing wildtype in phenotype labels."""
-	word_colors = dict(disorder_colors)
-	for word in ('man', 'men', 'father', 'son', 'sons', 'male', 'males'):
-		word_colors[word] = MALE_COLOR
-	for word in ('woman', 'women', 'mother', 'daughter', 'daughters', 'female', 'females'):
-		word_colors[word] = FEMALE_COLOR
-
-	# Match complete names first and include an adjacent gender symbol in its span.
-	terms = sorted(word_colors, key=len, reverse=True)
-	pattern = r'\b(' + '|'.join(re.escape(term) for term in terms) + r')\b'
-	pattern += r'( \(&(?:fe)?male;\))?'
-
-	def color_match(match: re.Match) -> str:
-		color = word_colors[match.group(1)]
-		label = match.group(0).replace('wildtype', '<em>wildtype</em>')
-		label = f'<strong>{label}</strong>'
-		colored_label = bptools.colorHTMLText(label, color[1:])
-		return colored_label
-
-	colored_text = re.sub(pattern, color_match, question_text)
-	return colored_text
 
 
 #=====================
@@ -120,7 +99,7 @@ def probability_for_event(event, group, ad_genotypes, xlr_genotypes):
 #=====================
 def ad_person_sentence(role, genotype, disorder_short_name, unaffected_phenotype):
 	if genotype == 'Aa':
-		parent = random.choice(('father (&male;)', 'mother (&female;)'))
+		parent = random.choice((FATHER, MOTHER))
 		sentence = (
 			f'The {role} has {disorder_short_name}. '
 			f'The {parent} of the {role} has {unaffected_phenotype}.'
@@ -134,8 +113,8 @@ def ad_person_sentence(role, genotype, disorder_short_name, unaffected_phenotype
 def ad_story(ad_genotypes, disorder_short_name, unaffected_phenotype):
 	man_genotype, woman_genotype = ad_genotypes
 	story = ' '.join([
-		ad_person_sentence('man (&male;)', man_genotype, disorder_short_name, unaffected_phenotype),
-		ad_person_sentence('woman (&female;)', woman_genotype, disorder_short_name, unaffected_phenotype),
+		ad_person_sentence(MAN, man_genotype, disorder_short_name, unaffected_phenotype),
+		ad_person_sentence(WOMAN, woman_genotype, disorder_short_name, unaffected_phenotype),
 	])
 	return story
 
@@ -145,23 +124,23 @@ def xlr_story(xlr_genotypes, disorder_short_name, unaffected_phenotype):
 	man_genotype, woman_genotype = xlr_genotypes
 	lines = []
 	if man_genotype == 'XaY':
-		lines.append(f'The man (&male;) has {disorder_short_name}.')
+		lines.append(f'The {MAN} has {disorder_short_name}.')
 	else:
-		lines.append(f'The man (&male;) has {unaffected_phenotype}.')
+		lines.append(f'The {MAN} has {unaffected_phenotype}.')
 	if woman_genotype == 'XAXa':
 		# Her phenotype and affected father let students infer her carrier genotype.
 		lines.append(
-			f'The woman (&female;) has {unaffected_phenotype}. '
-			f'The father (&male;) of the woman (&female;) has {disorder_short_name}.'
+			f'The {WOMAN} has {unaffected_phenotype}. '
+			f'The {FATHER} of the {WOMAN} has {disorder_short_name}.'
 		)
 	elif woman_genotype == 'XaXa':
 		lines.append(
-			f'The woman (&female;) has {disorder_short_name}; her father has {disorder_short_name} as well.'
+			f'The {WOMAN} has {disorder_short_name}; her father has {disorder_short_name} as well.'
 		)
 	else:
 		# Phenotype alone cannot distinguish a carrier from a non-carrier.
 		lines.append(
-			f'The woman (&female;) has {unaffected_phenotype}. '
+			f'The {WOMAN} has {unaffected_phenotype}. '
 			f'Genetic testing shows she is not a carrier for {disorder_short_name}.'
 		)
 	story = ' '.join(lines)
@@ -184,10 +163,12 @@ def event_phrase(event, xlr_short_name, ad_short_name, xlr_unaffected, ad_unaffe
 #=====================
 def group_phrase(group):
 	if group == 'sons':
-		return 'sons (&male;)'
+		return bptools.colorHTMLText('sons (&male;)', MALE_COLOR)
 	if group == 'daughters':
-		return 'daughters (&female;)'
-	return 'children (sons and daughters equally likely)'
+		return bptools.colorHTMLText('daughters (&female;)', FEMALE_COLOR)
+	sons = bptools.colorHTMLText('sons', MALE_COLOR)
+	daughters = bptools.colorHTMLText('daughters', FEMALE_COLOR)
+	return f'children ({sons} and {daughters} equally likely)'
 
 
 #=====================
@@ -226,8 +207,8 @@ def write_question(N, args):
 	AD_disorder_dict = md.randomDisorderDict('autosomal dominant')
 	XLR_description = md.getDisorderParagraph(XLR_disorder_dict)
 	AD_description = md.getDisorderParagraph(AD_disorder_dict)
-	XLR_short_name = md.getDisorderShortName(XLR_disorder_dict)
-	AD_short_name = md.getDisorderShortName(AD_disorder_dict)
+	XLR_short_name = bptools.colorHTMLText(md.getDisorderShortName(XLR_disorder_dict), XLR_COLOR[1:])
+	AD_short_name = bptools.colorHTMLText(md.getDisorderShortName(AD_disorder_dict), AD_COLOR[1:])
 	XLR_unaffected = XLR_disorder_dict['unaffected phenotype']
 	AD_unaffected = AD_disorder_dict['unaffected phenotype']
 
@@ -241,25 +222,19 @@ def write_question(N, args):
 
 	# Group the family facts by disease and give the final question its own paragraph.
 	paragraph_start = '<p style="margin: 0 0 0.75em;">'
-	question_text = paragraph_start
-	question_text += 'A man (&male;) and a woman (&female;) are planning a family. '
+	question_text = background_text + paragraph_start
+	question_text += f'A {MAN} and a {WOMAN} are planning a family. '
 	question_text += xlr_story(xlr_genotypes, XLR_short_name, XLR_unaffected) + '</p>'
 	question_text += paragraph_start + ad_story(ad_genotypes, AD_short_name, AD_unaffected) + '</p>'
 	question_text += (
 		f'<p style="margin: 0;"><em>Reminder: {XLR_short_name} is {XLR_disorder_dict["type"]} '
 		f'and {AD_short_name} is {AD_disorder_dict["type"]}.</em></p>'
 	)
+	outcome = event_phrase(event, XLR_short_name, AD_short_name, XLR_unaffected, AD_unaffected)
 	question_text += (
 		f'<p style="margin: 0.75em 0 0;">What fraction of their {group_phrase(group)} will have '
-		f'{event_phrase(event, XLR_short_name, AD_short_name, XLR_unaffected, AD_unaffected)}?</p>'
+		f'<strong>{outcome}</strong>?</p>'
 	)
-	disorder_colors = {
-		XLR_short_name: XLR_COLOR,
-		AD_short_name: AD_COLOR,
-		XLR_unaffected: XLR_COLOR,
-		AD_unaffected: AD_COLOR,
-	}
-	question_text = background_text + color_question_text(question_text, disorder_colors)
 
 	# Both five-choice ladders contain every attainable answer. Choose independently
 	# of the key, varying the 0% versus 75% distractor without changing numeric order.

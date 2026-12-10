@@ -41,17 +41,20 @@ def mini_genotype_table(genotype_str):
 
 #===========================================================
 #===========================================================
-def _make_visual_panel(rows: list, gene_letters: str, colors: tuple) -> str:
+def _make_visual_panel(rows: list, gene_letters: str, colors: tuple, *, compact: bool = False) -> str:
 	columns = 3 if len(gene_letters) == 3 else 4
+	width, set_label_size = 156, '0.85em'
+	if compact:
+		columns, width, set_label_size = 2, 104, '1em'
 	td_center = 'align="center" style="border: 1px solid #888; padding: 2px;"'
 	table = '<table style="border-collapse: collapse; color: #202020; background: #ffffff;">'
 	for index, (set_number, tetrad_tuple, count) in enumerate(rows):
 		if index % columns == 0:
 			table += '<tr>'
-		ascus = asci.ascus_svg(tetrad_tuple, gene_letters, colors=colors)
+		ascus = asci.ascus_svg(tetrad_tuple, gene_letters, colors=colors, width=width)
 		table += f'<td {td_center}>{ascus}'
 		table += f'<div>{count:,d} tetrads</div>'
-		table += f'<div style="text-align: right; font-size: 0.85em;">Set {set_number}</div></td>'
+		table += f'<div style="text-align: right; font-size: {set_label_size};">Set {set_number}</div></td>'
 		if (index + 1) % columns == 0 or index == len(rows) - 1:
 			table += '</tr>'
 	table += '</table>'
@@ -145,8 +148,8 @@ def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
 #===========================================================
 #===========================================================
 def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
-		dark_colors: list | None = None, *, show_asci: bool = True) -> str:
-	"""Render the spore worksheet, optionally preceded by the ascus diagrams."""
+		dark_colors: list | None = None, *, show_asci: bool = True, asci_side_by_side: bool = False) -> str:
+	"""Render the worksheet with a separate ascus panel above it or to its left."""
 	list_of_tetrads = sorted(progeny_tetrads_count_dict)
 	genotypes = [genotype for tetrad in list_of_tetrads for genotype in tetrad]
 	gene_letters = ''.join(next(allele for allele in locus if allele != '+')
@@ -156,11 +159,14 @@ def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
 	colors = tuple('#' + color for color in dark_colors)
 	rows = [(index + 1, tetrad, progeny_tetrads_count_dict[tetrad])
 		for index, tetrad in enumerate(list_of_tetrads)]
-	table = ''
+	table = _make_calculation_table(rows, gene_letters, colors, progeny_size)
 	if show_asci:
-		table = _make_visual_panel(rows, gene_letters, colors)
-		table += f'<p>Combined total tetrads: {progeny_size:,d}</p>'
-	table += _make_calculation_table(rows, gene_letters, colors, progeny_size)
+		panel = _make_visual_panel(rows, gene_letters, colors, compact=asci_side_by_side)
+		if asci_side_by_side:
+			table = ('<table role="presentation"><tr><td style="vertical-align: top; padding-right: 16px;">'
+				+ panel + '</td><td style="vertical-align: top;">' + table + '</td></tr></table>')
+		else:
+			table = panel + f'<p>Combined total tetrads: {progeny_size:,d}</p>' + table
 	if gml.is_valid_html(table) is False:
 		print(table)
 		raise ValueError

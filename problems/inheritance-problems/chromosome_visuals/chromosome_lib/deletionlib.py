@@ -226,17 +226,17 @@ def make_html_table(gene_order: list[str], deletions_list: list[list[str]],
 
 	table = DELETION_MAP_LEGEND if include_legend else ''
 	table += '<table style="border-collapse: separate; border-spacing: 0; '
-	table += 'border: 1px solid #c9cdd2; color: #000; background-color: #fff;">'
-	table += '<tr><th style="width: 70px; padding: 4px;"></th>'
+	table += 'border: 1px solid #c9cdd2; color: #000; background-color: #fff; font-size: 24px;">'
+	table += '<tr><th style="width: 80px; padding: 4px;"></th>'
 
 	# Header for gene labels, gene order is unknown so just numbers
 	for column, gene in enumerate(columns):
 		if gene is None:
 			table += f'<th style="width: {FLANK_W}px; padding: 0; background-color: #f6f7f8;"></th>'
 			continue
-		table += f'<th style="box-sizing: border-box; text-align: center; width: {CELL_W}px; '
+		table += f'<th scope="col" style="box-sizing: border-box; text-align: center; width: {CELL_W}px; '
 		table += 'padding: 4px 2px; border-right: 1px solid #d7dce1; '
-		table += f'font-size: 14px; white-space: nowrap; background-color: #f6f7f8;">Gene {column}</th>'
+		table += f'white-space: nowrap; background-color: #f6f7f8;">{column}</th>'
 	table += '</tr>'
 
 	# Rows for deletions
@@ -246,7 +246,7 @@ def make_html_table(gene_order: list[str], deletions_list: list[list[str]],
 
 		# Row header for each deletion
 		colored_deletion_name = color_deletion_name(f"Del #{i+1}", deletion_key_str, deletion_colors)
-		table += '<tr><th style="text-align: center; font-size: 14px; '
+		table += '<tr><th scope="row" style="text-align: center; '
 		table += f'padding: 4px 6px; white-space: nowrap;">{colored_deletion_name}</th>'
 
 		for column, gene in enumerate(columns):
@@ -284,9 +284,9 @@ def make_complementation_table(gene_order: list[str], deletions_list: list[list[
 		deletion_colors: dict[str, str], *, include_legend: bool = True) -> str:
 	"""Render alphabetized mutation tests, with minus for genes uncovered by each deletion."""
 	genes = sorted(gene_order)
-	cell_style = 'border: 1px solid #c9cdd2; padding: 5px 12px; text-align: center; '
+	cell_style = 'border: 1px solid #c9cdd2; padding: 4px 6px; text-align: center; '
 	table = '<table style="border-collapse: collapse; color: #000; '
-	table += 'background-color: #fff; font-size: 15px;">'
+	table += 'background-color: #fff; font-size: 24px;">'
 	table += '<caption style="text-align: left; padding: 0 0 6px; '
 	table += 'font-weight: bold;">Complementation tests</caption>'
 	table += f'<tr><th scope="col" style="{cell_style}background-color: #f6f7f8;">Deletion</th>'
@@ -305,7 +305,7 @@ def make_complementation_table(gene_order: list[str], deletions_list: list[list[
 			symbol = '-' if gene in deletion else '+'
 			fill = deleted_fill if gene in deletion else '#fff'
 			table += f'<td style="{cell_style}color: #000; background-color: {fill}; '
-			table += f'font-family: monospace; font-weight: bold; font-size: 18px;">{symbol}</td>'
+			table += f'font-family: monospace; font-weight: bold;">{symbol}</td>'
 		table += '</tr>'
 	table += '</table>'
 	if include_legend:
@@ -317,16 +317,18 @@ def make_complementation_table(gene_order: list[str], deletions_list: list[list[
 def _make_complementation_panels(gene_order: list[str], deletions_list: list[list[str]],
 		deletion_colors: dict[str, str]) -> str:
 	"""Show the deletion map beside the complementation table."""
-	map_panel = '<p style="font-size: 15px; font-weight: bold; margin: 0 0 6px;">Deletion map</p>'
+	map_panel = '<p style="font-size: 24px; font-weight: bold; margin: 0 0 6px;">Deletion map (gene positions)</p>'
 	map_panel += make_html_table(gene_order, deletions_list, deletion_colors, include_legend=False)
 	panels = [map_panel, make_complementation_table(
 		gene_order, deletions_list, deletion_colors, include_legend=False)]
-	return (DELETION_MAP_LEGEND
+	figure = (
+		'<table role="presentation" style="border-collapse: collapse;"><tr><td style="padding: 0;">'
 		+ '<div style="display: flex; flex-wrap: wrap; align-items: flex-start; '
 		'gap: 16px; color: #000; background-color: #fff;">'
 		+ ''.join('<div style="min-width: 0; max-width: 100%; overflow-x: auto;">'
 			+ panel + '</div>' for panel in panels)
-		+ '</div>' + COMPLEMENTATION_LEGEND)
+		+ '</div></td></tr></table>')
+	return DELETION_MAP_LEGEND + figure + COMPLEMENTATION_LEGEND
 
 #==========================================================
 #==========================================================

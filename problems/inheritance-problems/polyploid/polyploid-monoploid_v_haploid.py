@@ -73,7 +73,7 @@ def write_question(N: int, args) -> str:
 	question += polyploid_names[ploidy] + ' '
 	question += '({0}n) '.format(ploidy)
 	question += "with {0} chromosomes in total.</p>".format(total_chromosomes)
-	question += '<h5>What are the monoploid (m) and haploid (h) numbers for this plant?</h5>'
+	question += '<p><strong>What are the monoploid (m) and haploid (h) numbers for this plant?</strong></p>'
 	if random.random() < 0.5:
 		question += "<p><i>Note: {0}/{1} = {2} and {0}/2 = {3}</i></p>".format(total_chromosomes, ploidy, monoploid, haploid)
 	else:
@@ -93,6 +93,8 @@ def write_question(N: int, args) -> str:
 	wrong = 'monoploid, m = {0} and haploid, h = {1}'.format(total_chromosomes, haploid)
 	choices.append(wrong)
 
+	if args.num_choices == 5:
+		del choices[random.randrange(1, len(choices))]
 	random.shuffle(choices)
 	complete_question = bptools.formatBB_MC_Question(N, question, choices, answer)
 	return complete_question
@@ -100,12 +102,15 @@ def write_question(N: int, args) -> str:
 #=====================
 def parse_arguments():
 	parser = bptools.make_arg_parser(description="Generate monoploid vs haploid questions.")
+	bptools.add_choice_args(parser, default=6)
 	parser.add_argument(
 		'--scenario-select', dest='scenario_select', type=str,
 		choices=('cycle', 'modmix', 'random'),
-		default='modmix', help='Scenario selection mode.'
+		default='random', help='Scenario selection mode (default: random). Use cycle or modmix for debugging.'
 	)
 	args = parser.parse_args()
+	if args.num_choices not in (5, 6):
+		parser.error('--num-choices must be 5 or 6')
 	return args
 
 #=====================

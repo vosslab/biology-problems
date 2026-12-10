@@ -44,8 +44,7 @@ def ordered_steps(bank: dict) -> list[tuple[str, list]]:
 #============================================
 def render_molecules(molecules: list[dict]) -> tuple[list[str], str]:
 	"""Reuse the existing glycolysis structures and ordered-name clue."""
-	pubchem_dir = os.path.join(os.path.dirname(__file__), '..',
-		'biochemistry-problems', 'PUBCHEM')
+	pubchem_dir = bptools.get_repo_path('problems', 'biochemistry-problems', 'PUBCHEM')
 	if pubchem_dir not in sys.path:
 		sys.path.insert(0, pubchem_dir)
 	import moleculelib

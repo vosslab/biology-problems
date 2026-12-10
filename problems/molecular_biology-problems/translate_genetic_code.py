@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import os
 import random
 import functools
 
@@ -115,7 +114,7 @@ def make_peptide_choices(peptide: str, num_choices: int, wordle: bool) -> list[s
 @functools.lru_cache
 def read_genetic_code():
 	genetic_code_html_table = ""
-	code_path = os.path.join(os.path.dirname(__file__), "genetic_code.html")
+	code_path = bptools.get_repo_data_path("genetic_code.html")
 	with open(code_path, "r") as f:
 		for line in f:
 			sline = line.strip()

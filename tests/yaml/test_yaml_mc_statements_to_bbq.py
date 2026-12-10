@@ -143,12 +143,14 @@ def test_yaml_multiple_choice_statements_makeQuestionsFromStatement_honors_choic
 	assert questions == []
 
 
-def test_yaml_multiple_choice_statements_num_choices_cli_validation(monkeypatch):
+def test_yaml_multiple_choice_statements_num_choices_cli_validation(monkeypatch, tmp_path):
 	mod = import_from_repo_path("problems/multiple_choice_statements/yaml_mc_statements_to_bbq.py")
-	monkeypatch.setattr("sys.argv", ["generator", "--num-choices", "4"])
+	yaml_file = tmp_path / "statements.yml"
+	yaml_file.touch()
+	monkeypatch.setattr("sys.argv", ["generator", "-y", str(yaml_file), "--num-choices", "4"])
 	assert mod.parse_arguments().num_choices == 4
 
-	monkeypatch.setattr("sys.argv", ["generator", "-c", "3"])
+	monkeypatch.setattr("sys.argv", ["generator", "-y", str(yaml_file), "-c", "3"])
 
 	with pytest.raises(SystemExit) as error:
 		mod.parse_arguments()

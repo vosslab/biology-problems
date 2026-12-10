@@ -51,7 +51,7 @@ def position_spores(genotypes: tuple) -> tuple:
 
 
 def ascus_svg(genotypes: tuple, genes: str, treatment: str = 'sectors',
-		colors: tuple = PALETTE) -> str:
+		colors: tuple = PALETTE, *, width: int = 156) -> str:
 	"""Pack overlapping spores with independent gene colors and small text halos."""
 	if len(genotypes) != 4 or not 1 <= len(genes) <= 4 or len(set(genes)) != len(genes) or '+' in genes:
 		raise ValueError('an ascus needs four spores and one to four distinct gene letters')
@@ -108,8 +108,9 @@ def ascus_svg(genotypes: tuple, genes: str, treatment: str = 'sectors',
 		)
 		spores += '</text></g>'
 	label = 'Unordered ascus: ' + ', '.join(genotypes)
+	height = round(width * 120 / 156)
 	svg = (
-		'<svg xmlns="http://www.w3.org/2000/svg" width="156" height="120" viewBox="0 0 122 94" role="img"'
+		f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 122 94" role="img"'
 		f' aria-label="{esc(label)}">'
 	)
 	svg += (

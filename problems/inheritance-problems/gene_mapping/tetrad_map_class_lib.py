@@ -5,6 +5,7 @@
 import random
 
 # Local libraries
+import genemaplib
 import gene_map_class_lib as gmc
 import tetradlib
 
@@ -27,7 +28,7 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		Args:
 			num_genes_int (int): The number of genes involved in the mapping.
 			question_count (int, optional): The number of questions to generate. Defaults to 1.
-			debug (bool, optional): If True, enables debug output. Defaults to False.
+			debug (bool, optional): If True, enables debug output. Defaults to True.
 
 		Additional Attributes:
 			Any attributes specific to tetrad analysis can be added here.
@@ -35,6 +36,8 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		# Call the superclass initializer with required arguments
 		self.list_of_all_tetrads = []
 		self.parental_tetrad = None
+		self.progeny_tetrads_count_dict = {}
+		self.tetrads_by_class = {}
 		self.unlinked = False
 		super().__init__(num_genes_int, question_count, debug)
 
@@ -47,6 +50,10 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		This method calls several helper functions to initialize various properties required
 		for a genetic question, including distances, progeny group counts, and genotype pairs.
 		"""
+		if self.num_genes_int == 2:
+			self._setup_two_gene_question()
+			return
+
 		# Sets genetic distances between gene pairs
 		self.set_gene_distances()
 		# Sets the total progeny count for the map
@@ -64,6 +71,31 @@ class TetradMappingClass(gmc.GeneMappingClass):
 
 		self.set_all_genotype_tuple_pairs_list()  # Sets pairs of genotypes for the map
 		self.set_genotype_counts()              # Sets counts for each genotype
+
+	#============================================
+	def _setup_two_gene_question(self) -> None:
+		"""Draw PD, NPD, and TT counts and assign them to the three two-gene tetrads."""
+		distance = random.randint(4, 16) if self.unlinked else random.randint(20, 31)
+		total = genemaplib.get_progeny_size(distance)
+		recombinants = distance * total // 100
+		if self.unlinked:
+			# Similar ditype counts distinguish independent assortment.
+			tt = 2 * recombinants
+			npd, pd = sorted(genemaplib.split_number_in_two(total - tt))
+			self.distances_dict = {}
+		else:
+			# Use the Perkins estimate to recover TT after assigning NPD.
+			npd = distance ** 2 * total // 40000
+			tt = 2 * (recombinants - 3 * npd)
+			pd = total - tt - npd
+			self.distances_dict = {(1, 2): distance}
+
+		self.progeny_count_int = total
+		self.progeny_groups_count_dict = {'pd': pd, 'npd': npd, 'tt': tt}
+		self.setup_tetrad_lists()
+		self.set_tetrad_counts()
+		if self.debug:
+			self.print_gene_map_data()
 
 	#===========================================================
 	#===========================================================
@@ -109,7 +141,8 @@ class TetradMappingClass(gmc.GeneMappingClass):
 		print('================================')
 		print('================================')
 
-		print(self.get_progeny_ascii_table())
+		if self.progeny_tetrads_count_dict:
+			print(self.get_progeny_ascii_table())
 
 		print('================================')
 		print(f'self.num_genes_int = {self.num_genes_int}')
@@ -161,7 +194,7 @@ class TetradMappingClass(gmc.GeneMappingClass):
 						+f'{self.gene_order_str[key[1]-1].upper()} '
 					)
 				else:
-					print(f'  {key}: {value:02d} # parental')
+					print(f'  {key}: {value:02d}')
 			print('}')
 
 		# Print genotype pair lists and counts
@@ -417,6 +450,16 @@ class TetradMappingClass(gmc.GeneMappingClass):
 	#====================================
 	#====================================
 	def set_tetrad_counts(self):
+		if self.num_genes_int == 2:
+			parental, nonparental = random.sample(self.list_of_ditypes, 2)
+			tetratype, = self.list_of_tetratypes
+			self.parental_tetrad = parental
+			self.parental_genotypes_tuple = tuple(sorted(set(parental)))
+			self.tetrads_by_class = {'pd': parental, 'npd': nonparental, 'tt': tetratype}
+			self.progeny_tetrads_count_dict = {tetrad: self.progeny_groups_count_dict[kind]
+				for kind, tetrad in self.tetrads_by_class.items()}
+			return
+
 		self.progeny_tetrads_count_dict = {}
 
 		self.parental_tetrad = random.choice(self.list_of_ditypes)

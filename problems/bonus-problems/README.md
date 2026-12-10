@@ -60,8 +60,8 @@ alone do not guarantee a wearable pair.
   [riddle_bank.yml](riddle_bank.yml). The starter entries come from the existing Fun Points
   template. This is a small reusable bank, so riddles can repeat.
   An original bottle-green steam locomotive poses the riddle in an editable SVG speech bubble.
-  [riddle_train.svg](riddle_train.svg) owns the vehicle geometry; the generator fills its
-  bubble from YAML, preserves verse lines and expands the bubble for longer entries.
+  [riddle_train.svg](../../data/riddle_train.svg) defines the train geometry. The generator fills
+  the bubble from YAML, preserves verse lines, and expands the bubble for longer entries.
 - Socks applies the pigeonhole principle. The random colors and quantities supply the case.
   Every color has at least two socks, so the guaranteed draw is the number of colors plus one.
 - The exemplar is the data-first model in

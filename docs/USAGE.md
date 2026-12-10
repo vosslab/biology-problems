@@ -288,6 +288,7 @@ with randomized ties. Other lengths use single amino-acid substitutions. All cho
 the initial M and the requested length. `-X` adds untranslated flanking nucleotides in either
 format. MC requires at least two amino acids; `--fib` explicitly selects the original format.
 MC filenames include the format and choice count; existing FiB filenames are unchanged.
+The generator embeds the editable reference table from [genetic_code.html](../data/genetic_code.html).
 
 ## Large-cross working tables
 
@@ -399,6 +400,10 @@ FiB accepts optional commas every three bases; prime mode also accepts direction
 `transcribe_sequence`, `fib_answers`, prompt/choice builders, and `generate_question` for reuse.
 
 ## Inputs and outputs
+
+Use `bptools.get_repo_data_path()` for inputs under `data/` and `bptools.get_repo_path()`
+for other paths that start at the Git checkout root. Both resolve paths from the checkout
+that contains `bptools.py`.
 
 - Inputs: YAML/CSV/text reference data in `data`, YAML banks under
   `matching_sets` and

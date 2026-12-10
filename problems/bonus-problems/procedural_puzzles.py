@@ -3,6 +3,7 @@
 
 # Standard Library
 import argparse
+import base64
 import math
 import random
 
@@ -52,7 +53,11 @@ def sum_cards() -> tuple:
 	half = random.randint(8, 24)
 	limit = 2 * half + 1
 	target = limit + 1
-	text = f'<p>A bag contains one card for each whole number from 1 through {limit}. '
+	art_path = bptools.get_repo_data_path('numbered_card_bag.svg')
+	with open(art_path, 'rb') as art_file:
+		encoded = base64.b64encode(art_file.read()).decode('ascii')
+	text = f'<p><img src="data:image/svg+xml;base64,{encoded}" alt=""/></p>'
+	text += f'<p>A bag contains one card for each whole number from 1 through {limit}. '
 	text += 'You draw without replacement. What is the minimum number of cards needed to '
 	text += f'guarantee two drawn numbers that add to {target}?</p>'
 	answer = half + 2

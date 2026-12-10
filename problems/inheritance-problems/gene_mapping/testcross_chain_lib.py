@@ -4,6 +4,18 @@
 import gene_map_class_lib
 
 
+#============================================
+def genotype_choice(genotype: str, dark_colors: list, light_colors: list) -> str:
+	"""Use the progeny table's locus colors and allele symbols in the choice."""
+	alleles = []
+	for allele, dark, light in zip(genotype, dark_colors, light_colors, strict=True):
+		style = f'color: #{dark}; background-color: #f8f8f8;' if allele == '+' else (
+			f'color: #000000; background-color: #{light};')
+		alleles.append(f'<span style="{style}">{allele}</span>')
+	return '<code>' + ''.join(alleles) + '</code>'
+
+
+#============================================
 def draw_cross(num_genes: int) -> gene_map_class_lib.GeneMappingClass:
 	"""Draw counts that distinguish the parental and double-crossover classes."""
 	for _ in range(100):
@@ -17,13 +29,14 @@ def draw_cross(num_genes: int) -> gene_map_class_lib.GeneMappingClass:
 			continue
 		if num_genes == 3:
 			double_count = sum(counts[genotype] for genotype in ranked[:2])
-			if (counts[ranked[1]] == counts[ranked[2]]
+			if (not double_count or counts[ranked[1]] == counts[ranked[2]]
 					or double_count != cross.progeny_groups_count_dict[(1, 3)]):
 				continue
 		return cross
 	raise ValueError('Could not draw a testcross with identifiable crossover classes')
 
 
+#============================================
 def setup_html(cross: gene_map_class_lib.GeneMappingClass) -> str:
 	"""Explain the cross and show the shared progeny table."""
 	labels = [f'<i>{gene.upper()}</i>' for gene in cross.gene_letters_str]
@@ -33,7 +46,10 @@ def setup_html(cross: gene_map_class_lib.GeneMappingClass) -> str:
 		'a male homozygous recessive at those loci. The offspring phenotypes reveal '
 		'the allele combinations in the female gametes. A plus sign denotes a wildtype '
 		'allele, and a lowercase letter denotes a recessive allele.</p>'
-		+ cross.get_progeny_html_table()
-		+ cross.get_phenotype_info()
 	)
-	return setup
+	counts = cross.get_progeny_html_table()
+	phenotypes = cross.get_phenotype_info()
+	if cross.num_genes_int == 3:
+		return (setup + '<div style="display: inline-flex; align-items: flex-start; gap: 16px;">'
+			+ '<div style="width: 365px;">' + phenotypes + '</div><div>' + counts + '</div></div>')
+	return setup + counts + phenotypes

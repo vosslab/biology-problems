@@ -149,7 +149,8 @@ def get_asci_counts(distance: float) -> dict:
 
 #=====================
 #=====================
-def generate_html_for_pattern(pattern: str, color_dominant: str, color_recessive: str) -> str:
+def generate_html_for_pattern(pattern: str, color_dominant: str, color_recessive: str,
+		*, spore_size: int = 40) -> str:
 	"""
 	Generate an HTML string for a given genetic pattern.
 
@@ -157,6 +158,7 @@ def generate_html_for_pattern(pattern: str, color_dominant: str, color_recessive
 	- pattern (str): The pattern of '+' and 'a' representing genetic outcomes.
 	- color_dominant (str): The color representing '+'.
 	- color_recessive (str): The color representing 'a'.
+	- spore_size (int): The side length of each illustrated spore in pixels.
 
 	Returns:
 	- str: An HTML string representing the pattern.
@@ -175,8 +177,8 @@ def generate_html_for_pattern(pattern: str, color_dominant: str, color_recessive
 	# Create table cells based on the pattern
 	for char in pattern:
 		bgcolor = color_dominant if char == char.upper() or char == '+' else color_recessive
-		html_output += '<td width="40" height="40" '
-		html_output += f'style="background-color: #{bgcolor}; min-width: 40px; padding: 0; '
+		html_output += f'<td width="{spore_size}" height="{spore_size}" '
+		html_output += f'style="background-color: #{bgcolor}; min-width: {spore_size}px; padding: 0; '
 		html_output += 'border-radius: 15% 50% 30%; border: 1px solid rgba(29, 39, 33, 0.65); '
 		html_output += 'background-image: radial-gradient(ellipse at 32% 22%, '
 		html_output += 'rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%), '
@@ -196,11 +198,13 @@ def get_octads_table(asci_count_dict: dict, gene_letter: str, *, two_across: boo
 	"""Show each colored octad beside its count, with one total for the experiment."""
 	color_dominant, color_recessive = bptools.default_color_wheel(2)
 	octads_per_row = 2 if two_across else 1
+	spore_size = 32 if two_across else 40
 	octads_table = ''
 	octads_table += "<h6>Experimental Data</h6>"
 	octads_table += ("<p>In the table below, the six different patterns of ordered asci in "
 		"<i>Neurospora crassa</i> are listed along with the counts found in an experiment.</p>")
-	octads_table += '<table style="border: 1px solid black; border-collapse: collapse;">'
+	count_font = ' font-size: 20px;' if two_across else ''
+	octads_table += f'<table style="border: 1px solid black; border-collapse: collapse;{count_font}">'
 	header = '<th scope="col" style="padding: 10px; border: 1px solid gray; background-color: lightgray;">'
 	octads_table += '<thead><tr>' + (f'{header}Octad</th>{header}Asci<br/>Count</th>' * octads_per_row)
 	octads_table += '</tr></thead><tbody>'
@@ -210,7 +214,8 @@ def get_octads_table(asci_count_dict: dict, gene_letter: str, *, two_across: boo
 			new_pattern = pattern.replace('a', gene_letter)
 			octads_table += '<td style="padding: 6px; border: 1px solid gray; '
 			octads_table += 'color: #24341D; background-color: #FFFFFF;">'
-			octads_table += generate_html_for_pattern(new_pattern, color_dominant, color_recessive)
+			octads_table += generate_html_for_pattern(
+				new_pattern, color_dominant, color_recessive, spore_size=spore_size)
 			octads_table += '</td><td style="padding: 10px; border: 1px solid gray; text-align: right">'
 			octads_table += f'{asci_count_dict[pattern]:,d}&nbsp;</td>'
 		octads_table += '</tr>'
@@ -336,6 +341,7 @@ def parse_arguments():
 	)
 	parser = bptools.add_choice_args(parser, default=6)
 	parser = bptools.add_question_format_args(parser, types_list=['mc', 'num'], required=False, default='mc')
+	parser.add_argument('--two-across', action='store_true', help='Show two octads per table row.')
 	args = parser.parse_args()
 	if not 2 <= args.num_choices <= 6:
 		parser.error('number of choices must be between 2 and 6')
@@ -349,7 +355,8 @@ def main():
 	outfile = bptools.make_outfile(args.question_type.upper())
 
 	bptools.collect_and_write_questions(
-		lambda N, args: generate_question(N, args.question_type, args.num_choices),
+		lambda N, args: generate_question(N, args.question_type, args.num_choices,
+			two_across=args.two_across),
 		args,
 		outfile,
 	)

@@ -202,7 +202,7 @@ def cross_reference(trait: dict) -> str:
 	recessive = allele.lower()
 	cell_style = "padding: 4px 10px; text-align: left; color: #202020;"
 	text = "<table style='border-collapse: collapse; "
-	text += "margin: 0 0 12px; max-width: 100%;'>"
+	text += "margin: 0 0 12px; max-width: 100%; font-size: 1.25em;'>"
 	text += "<tr style='border-bottom: 1px solid #b8b8b8;'>"
 	text += f"<th scope='col' style='{cell_style}'>Genotype</th>"
 	text += f"<th scope='col' style='{cell_style}'>Outcome</th></tr>"

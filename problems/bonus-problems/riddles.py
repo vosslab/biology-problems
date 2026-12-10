@@ -15,7 +15,7 @@ import bptools
 
 
 BANK_FILE = pathlib.Path(__file__).with_name('riddle_bank.yml')
-ART_FILE = pathlib.Path(__file__).with_name('riddle_train.svg')
+ART_FILE = pathlib.Path(bptools.get_repo_data_path('riddle_train.svg'))
 SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
 
 
@@ -59,7 +59,6 @@ def write_question(N: int, args: argparse.Namespace) -> object:
 	encoded = base64.b64encode(svg.encode('utf-8')).decode('ascii')
 	text = f'<p><img src="data:image/svg+xml;base64,{encoded}" '
 	text += f'alt="{html.escape(question, quote=True)}"/></p>'
-	text += '<p>Enter the object or objects, for example, "a chair".</p>'
 	item = bptools.formatBB_FIB_Question(N, text, riddle['answers'])
 	return item
 

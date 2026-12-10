@@ -8,16 +8,6 @@ import flies_shared_testcross
 import testcross_chain_lib
 
 
-def genotype_choice(genotype: str, dark_colors: list, light_colors: list) -> str:
-	"""Use the progeny table's locus colors and allele symbols in the choice."""
-	alleles = []
-	for allele, dark, light in zip(genotype, dark_colors, light_colors, strict=True):
-		style = f'color: #{dark}; background-color: #f8f8f8;' if allele == '+' else (
-			f'color: #000000; background-color: #{light};')
-		alleles.append(f'<span style="{style}">{allele}</span>')
-	return '<code>' + ''.join(alleles) + '</code>'
-
-
 def make_chain() -> bpq_chains.writer.QuestionChain:
 	"""Draw one cross for the four standard mapping questions."""
 	cross = testcross_chain_lib.draw_cross(2)
@@ -25,7 +15,7 @@ def make_chain() -> bpq_chains.writer.QuestionChain:
 	parents = cross.parental_genotypes_tuple
 	phase = 'cis' if '++' in parents else 'trans'
 	choices_by_genotype = {
-		genotype: genotype_choice(genotype, cross.dark_colors, cross.light_colors)
+		genotype: testcross_chain_lib.genotype_choice(genotype, cross.dark_colors, cross.light_colors)
 		for genotype in sorted(cross.genotype_counts, reverse=True)
 	}
 	choices = list(choices_by_genotype.values())
