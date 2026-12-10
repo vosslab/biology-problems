@@ -47,18 +47,13 @@ HTML needed for LMS import.
 
 ## Quick start
 
-This repository is not distributed as a Python package. Clone the source and run its generators in
-place; only the separate `qti-package-maker` dependency is installed from PyPI.
+Clone the source and run the generators in place with a sibling `qti-package-maker` checkout.
 
 ### Prerequisites
 
 - Python 3.12.
-- The [`qti-package-maker`](https://github.com/vosslab/qti-package-maker) Python package, installed
-  from [PyPI](https://pypi.org/project/qti-package-maker/).
+- A sibling checkout named `qti-package-maker`.
 - The packages listed in `pip_requirements.txt`.
-
-`qti-package-maker` is installed separately so its release can be managed independently from this
-repository's dependency list.
 
 ### Generate your first questions
 
@@ -68,7 +63,8 @@ Clone this repository, install its dependencies and `qti-package-maker`, then ru
 git clone https://github.com/vosslab/biology-problems.git
 cd biology-problems
 python3 -m pip install -r pip_requirements.txt
-python3 -m pip install qti-package-maker
+git clone https://github.com/vosslab/qti_package_maker.git ../qti-package-maker
+python3 -m pip install -e ../qti-package-maker
 source source_me.sh
 python3 problems/biochemistry-problems/alpha_helix_h-bonds.py --mc -d 5
 ```

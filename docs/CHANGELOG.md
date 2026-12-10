@@ -15,6 +15,9 @@
 
 ### Fixes and Maintenance
 
+- Require the sibling QTI checkout and shared library folders in `source_me.sh`.
+  Run `cleanpath.py` once, report setup errors, and keep successful setup quiet.
+
 - Restore the English palindrome bank's intentional mixed capitalization, document it in the bank,
   and remove one distractor.
 
