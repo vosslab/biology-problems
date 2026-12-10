@@ -7,6 +7,7 @@ import collections
 import dataclasses
 
 # local repo modules
+import bptools
 import pedigree_lib.layout as layout
 import pedigree_lib.policy as policy
 import pedigree_lib.sources as sources
@@ -139,7 +140,7 @@ def authored_cases(path: str | pathlib.Path | None = None,
 		ValueError: An authored case is invalid, unsuitable, or disagrees with its expectation.
 	"""
 	if path is None:
-		path = pathlib.Path(__file__).parent.parent / 'authored_cases.yml'
+		path = bptools.get_repo_data_path('pedigree_authored_cases.yml')
 	result = []
 	for case in sources.load_cases(path):
 		if student:

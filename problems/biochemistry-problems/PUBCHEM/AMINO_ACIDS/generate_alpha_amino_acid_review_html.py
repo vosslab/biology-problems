@@ -157,9 +157,9 @@ def parse_arguments():
 def main():
 	args = parse_arguments()
 	if args.input_yaml_file is None:
-		args.input_yaml_file = os.path.join(os.path.dirname(__file__), DEFAULT_CHOICES_FILE)
+		args.input_yaml_file = bptools.get_repo_data_path(DEFAULT_CHOICES_FILE)
 	if args.output_file is None:
-		args.output_file = os.path.join(os.path.dirname(__file__), DEFAULT_OUTPUT_FILE)
+		args.output_file = os.path.join(_PUBCHEM_DIR, "AMINO_ACIDS", DEFAULT_OUTPUT_FILE)
 
 	sets = load_choices(args.input_yaml_file)
 	pcl = pubchemlib.PubChemLib()

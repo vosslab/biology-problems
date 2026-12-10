@@ -5,7 +5,7 @@ Rendering logic, variable substitution, and validation stay in Python.
 """
 
 # Standard Library
-import os
+import importlib.resources
 
 # PIP3 modules
 import yaml
@@ -14,9 +14,6 @@ import yaml
 import topic_classifier.metadata_loader_lib as metadata_loader
 
 #============================================
-# Load prompt YAML files at module init
-_PROMPTS_DIR = os.path.join(os.path.dirname(__file__), "prompts")
-
 def _load_prompt(filename: str) -> dict:
 	"""Load a YAML prompt file from the prompts directory.
 
@@ -26,8 +23,8 @@ def _load_prompt(filename: str) -> dict:
 	Returns:
 		parsed dict from YAML
 	"""
-	filepath = os.path.join(_PROMPTS_DIR, filename)
-	with open(filepath, "r") as f:
+	prompt = importlib.resources.files("topic_classifier").joinpath("prompts", filename)
+	with prompt.open("r", encoding="utf-8") as f:
 		data = yaml.safe_load(f)
 	return data
 

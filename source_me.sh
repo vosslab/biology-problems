@@ -15,12 +15,8 @@ LOCAL_LLM_WRAPPER_DIR="$(dirname "$REPO_PARENT_DIR")/local-llm-wrapper"
 CLEANPATH_PY="$REPO_PARENT_DIR/junk-drawer/cleanpath.py"
 PYTHON_EXE="python3"
 
-PYTHONPATH_PROPOSED="${PYTHONPATH-}"
-if [[ -z "$PYTHONPATH_PROPOSED" ]]; then
-  PYTHONPATH_PROPOSED="$THIS_SCRIPT_DIR"
-else
-  PYTHONPATH_PROPOSED="$THIS_SCRIPT_DIR:$PYTHONPATH_PROPOSED"
-fi
+# Expose the pedigree library to the standalone probability tool.
+PYTHONPATH_PROPOSED="$THIS_SCRIPT_DIR:$THIS_SCRIPT_DIR/problems/inheritance-problems/pedigrees${PYTHONPATH:+:$PYTHONPATH}"
 
 # Add the QPM package maker checkout to PYTHONPATH if it exists.
 if [[ -d "$REPO_PARENT_DIR/qti-package-maker" ]]; then

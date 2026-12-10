@@ -16,7 +16,6 @@ import glob
 import time
 import random
 import argparse
-import subprocess
 
 # PIP3 modules
 import yaml
@@ -29,12 +28,6 @@ import topic_classifier.classifier_common_lib as common
 
 llm = common.llm
 console = common.console
-
-#============================================
-BBQ_CONTROL_DIR = os.path.join(
-	os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-	"..", "biology-problems-website", "bbq_control",
-)
 
 # Cap rendered yaml content so very long matching sets do not blow prompt budget
 MAX_CONTENT_CHARS = 2000
@@ -123,20 +116,11 @@ def resolve_backend(args: argparse.Namespace) -> str:
 	return 'apple'
 
 #============================================
-def get_repo_root() -> str:
-	"""Get the repository root directory via git."""
-	result = subprocess.run(
-		["git", "rev-parse", "--show-toplevel"],
-		capture_output=True, text=True, check=True,
-	)
-	repo_root = result.stdout.strip()
-	return repo_root
-
-#============================================
-def setup_output_dirs(output_dir: str) -> tuple:
+def setup_output_dirs(repo_root: str, output_dir: str | None) -> tuple[str, str]:
 	"""Set up output and debug directories.
 
 	Args:
+		repo_root: repository root path
 		output_dir: user-specified output dir or None
 
 	Returns:
@@ -148,8 +132,7 @@ def setup_output_dirs(output_dir: str) -> tuple:
 		results_dir = os.path.join(os.getcwd(), "results-yaml")
 	else:
 		results_dir = output_dir
-	classifier_dir = os.path.dirname(os.path.abspath(__file__))
-	debug_dir = os.path.join(classifier_dir, "output")
+	debug_dir = os.path.join(repo_root, "topic_classifier", "output")
 
 	os.makedirs(results_dir, exist_ok=True)
 	os.makedirs(debug_dir, exist_ok=True)
@@ -637,20 +620,20 @@ def _classify_subject_stage2(
 def main():
 	"""Main entry point for the yaml classifier."""
 	args = parse_args()
-	repo_root = get_repo_root()
+	repo_root = metadata_loader.get_repo_root()
 
-	results_dir, debug_dir = setup_output_dirs(args.output_dir)
+	results_dir, debug_dir = setup_output_dirs(repo_root, args.output_dir)
 
 	console.print("Loading subject indexes...", style="dim italic")
 	all_indexes = metadata_loader.load_all_indexes()
 
 	console.print("Loading existing CSV assignments...", style="dim italic")
-	bbq_control_dir = os.path.realpath(BBQ_CONTROL_DIR)
-	if os.path.isdir(bbq_control_dir):
-		assignments = csv_handler.read_existing_assignments(bbq_control_dir)
+	task_dir = metadata_loader.get_website_task_dir(repo_root)
+	if os.path.isdir(task_dir):
+		assignments = csv_handler.read_existing_assignments(task_dir)
 		console.print(f"  Loaded [bold]{len(assignments)}[/bold] existing assignments")
 	else:
-		console.print(f"  WARNING: bbq_control dir not found at {bbq_control_dir}", style="yellow")
+		console.print(f"  WARNING: website task directory not found at {task_dir}", style="yellow")
 		assignments = {}
 
 	cross_examples = csv_handler.get_cross_subject_examples(assignments)

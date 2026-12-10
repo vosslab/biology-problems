@@ -29,12 +29,6 @@ llm = common.llm
 console = common.console
 
 #============================================
-BBQ_CONTROL_DIR = os.path.join(
-	os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-	"..", "biology-problems-website", "bbq_control", "task_files",
-)
-
-#============================================
 def parse_args() -> argparse.Namespace:
 	"""Parse command-line arguments."""
 	parser = argparse.ArgumentParser(
@@ -100,16 +94,6 @@ def parse_args() -> argparse.Namespace:
 	)
 	args = parser.parse_args()
 	return args
-
-#============================================
-def get_repo_root() -> str:
-	"""Get the repository root directory via git."""
-	result = subprocess.run(
-		["git", "rev-parse", "--show-toplevel"],
-		capture_output=True, text=True, check=True,
-	)
-	repo_root = result.stdout.strip()
-	return repo_root
 
 #============================================
 def setup_output_dirs(repo_root: str, output_dir: str) -> tuple:
@@ -617,7 +601,7 @@ def _make_failed_result(
 def main():
 	"""Main entry point for the topic classifier."""
 	args = parse_args()
-	repo_root = get_repo_root()
+	repo_root = metadata_loader.get_repo_root()
 
 	# Set up directories
 	results_dir, debug_dir = setup_output_dirs(
@@ -630,12 +614,12 @@ def main():
 
 	# Load existing CSV assignments
 	console.print("Loading existing CSV assignments...", style="dim italic")
-	bbq_control_dir = os.path.realpath(BBQ_CONTROL_DIR)
-	if os.path.isdir(bbq_control_dir):
-		assignments = csv_handler.read_existing_assignments(bbq_control_dir)
+	task_dir = metadata_loader.get_website_task_dir(repo_root)
+	if os.path.isdir(task_dir):
+		assignments = csv_handler.read_existing_assignments(task_dir)
 		console.print(f"  Loaded [bold]{len(assignments)}[/bold] existing assignments")
 	else:
-		console.print(f"  WARNING: bbq_control dir not found at {bbq_control_dir}", style="yellow")
+		console.print(f"  WARNING: website task directory not found at {task_dir}", style="yellow")
 		assignments = {}
 
 	# Get cross-subject examples for stage 1

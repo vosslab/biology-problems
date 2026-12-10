@@ -293,7 +293,7 @@ def parse_arguments():
 def main():
 	args = parse_arguments()
 	if args.input_yaml_file is None:
-		args.input_yaml_file = os.path.join(os.path.dirname(__file__), DEFAULT_CHOICES_FILE)
+		args.input_yaml_file = bptools.get_repo_data_path(DEFAULT_CHOICES_FILE)
 	sets = load_choices(args.input_yaml_file)
 
 	pcl = pubchemlib.PubChemLib()
@@ -316,7 +316,7 @@ def main():
 
 	sets_blob = "\n".join(set_entries)
 	pg_text = build_pg_file(sets_blob)
-	output_path = os.path.join(os.path.dirname(__file__), OUTPUT_FILE)
+	output_path = os.path.join(_PUBCHEM_DIR, "AMINO_ACIDS", OUTPUT_FILE)
 	with open(output_path, "w") as file:
 		file.write(pg_text)
 	print(f"Wrote {output_path}")

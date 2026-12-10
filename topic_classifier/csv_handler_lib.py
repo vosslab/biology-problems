@@ -41,7 +41,7 @@ def _read_single_csv(csv_path: str) -> dict:
 		# Strip whitespace from header
 		header = [col.strip() for col in header]
 		expected_subject = ["subject", "topic", "script", "flags", "input", "notes"]
-		if header != expected_subject:
+		if header not in (expected_subject, expected_subject + ["section"]):
 			print(f"WARNING: unexpected header in {csv_path}: {header}")
 			return assignments
 

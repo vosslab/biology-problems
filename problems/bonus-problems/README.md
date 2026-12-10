@@ -57,7 +57,7 @@ alone do not guarantee a wearable pair.
   Exactly one of A-D matches the reference. A reflection, a changed terminal bend, and a
   shifted bend supply the three distractors. All objects contain the same number of cubes.
 - Riddles recall or infer the answer to a randomly selected riddle from the instructor's
-  [riddle_bank.yml](riddle_bank.yml). The starter entries come from the existing Fun Points
+  [riddle_bank.yml](../../data/riddle_bank.yml). The starter entries come from the existing Fun Points
   template. This is a small reusable bank, so riddles can repeat.
   An original bottle-green steam locomotive poses the riddle in an editable SVG speech bubble.
   [riddle_train.svg](../../data/riddle_train.svg) defines the train geometry. The generator fills
@@ -77,7 +77,7 @@ uses that letter as an open response instead of adding another ZipGrade row.
 ## Curating exam riddles
 
 Keep the riddle open-ended. The FIB generator is the BPQ export wrapper, and the printed
-page leaves a blank for a handwritten answer. Edit [riddle_bank.yml](riddle_bank.yml) to
+page leaves a blank for a handwritten answer. Edit [riddle_bank.yml](../../data/riddle_bank.yml) to
 add or retire entries. Selection is random, so membership in this bank determines what
 may appear on an exam.
 

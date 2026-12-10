@@ -75,7 +75,8 @@ def _ascii_md(text: str) -> str:
 
 
 def _repo_root() -> str:
-	return os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+	root = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+	return root
 
 
 def _list_target_py_files(repo_root: str) -> list[str]:

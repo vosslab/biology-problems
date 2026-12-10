@@ -8,6 +8,8 @@ Creates a self-contained .pg file with only the essential data: SMILES strings o
 import os
 import yaml
 
+import bptools
+
 def load_yaml_file(filepath):
 	"""Load and return YAML file contents."""
 	with open(filepath, 'r') as f:
@@ -350,11 +352,11 @@ ENDDOCUMENT();
 	print(f"File size: {file_size:,} bytes ({file_size/1024:.1f} KB)")
 
 def main():
-	# Define paths
-	script_dir = os.path.dirname(__file__)
-	macromolecules_file = os.path.join(script_dir, 'macromolecules.yml')
-	pubchem_file = os.path.join(script_dir, '../../../data/pubchem_molecules_data.yml')
-	output_file = os.path.join(script_dir, 'macromolecule_identification.pg')
+	macromolecule_dir = bptools.get_repo_path(
+		'problems', 'biochemistry-problems', 'PUBCHEM', 'MACROMOLECULE_CATEGORIZE')
+	macromolecules_file = os.path.join(macromolecule_dir, 'macromolecules.yml')
+	pubchem_file = bptools.get_repo_data_path('pubchem_molecules_data.yml')
+	output_file = os.path.join(macromolecule_dir, 'macromolecule_identification.pg')
 
 	print("Loading data files...")
 	macromolecules_data = load_yaml_file(macromolecules_file)

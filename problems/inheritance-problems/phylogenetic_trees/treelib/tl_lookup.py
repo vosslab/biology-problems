@@ -1,4 +1,3 @@
-import os
 import time
 import random
 from collections import defaultdict
@@ -26,15 +25,11 @@ except ImportError:
 num_leaves_to_tree_set = defaultdict(list)
 # A dictionary mapping tree codes to their common (human-readable) names.
 tree_code_to_name = {}
-# Counter to track the total number of tree codes processed.
-count = 0
 # Populate the `num_leaves_to_tree_set` and `tree_code_to_name` dictionaries
 # using the tree definitions provided in `tl_definitions.code_library`.
 for name, tree_code in tl_definitions.code_library.items():
 	# Validate each tree code to ensure it adheres to the expected "base" format.
 	tl_tools.validate_tree_code(tree_code, base=True)
-	# Increment the count of processed tree codes.
-	count += 1
 	# Check if the tree code is already mapped to a name.
 	if tree_code in tree_code_to_name:
 		# If duplicate found, print a warning with details.
@@ -60,11 +55,6 @@ for num_leaves in num_leaves_to_tree_set:
 	# If the actual and expected counts do not match, raise an error.
 	if num_tree_codes != num_expected:
 		raise ValueError(f"num_leaves={num_leaves}, num_codes={num_tree_codes}, expected_codes={num_expected}")
-# Generate and print a summary of the script's initialization process.
-output = f"{os.path.basename(__file__).title()}: " # Add the script name.
-output += f"Processed {len(tree_code_to_name)} of {count} trees codes " # Include processed count.
-output += f"with max leaves of {max(list(num_leaves_to_tree_set.keys()))}" # Include the maximum leaf count.
-print(output)
 
 #==================================
 

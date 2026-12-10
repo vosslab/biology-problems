@@ -78,8 +78,7 @@ def discover_generator_scripts(repo_root: str = None) -> list:
 def get_script_basename(script_path: str) -> str:
 	"""Extract the basename without extension from a script path.
 
-	This mirrors how bptools.make_outfile() derives the script name
-	from __main__.__file__ or sys.argv[0].
+	This matches the script basename in the filenames from bptools.make_outfile().
 
 	Args:
 		script_path: path to script (relative or absolute)

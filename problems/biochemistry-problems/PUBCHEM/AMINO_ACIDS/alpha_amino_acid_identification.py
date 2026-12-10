@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import os
 import random
 import sys
 import yaml
@@ -160,7 +159,7 @@ def main():
 	global AMINO_ACID_SETS
 	args = parse_arguments()
 	if args.input_yaml_file is None:
-		args.input_yaml_file = os.path.join(os.path.dirname(__file__), DEFAULT_CHOICES_FILE)
+		args.input_yaml_file = bptools.get_repo_data_path(DEFAULT_CHOICES_FILE)
 	AMINO_ACID_SETS = load_choices(args.input_yaml_file)
 	PCL = pubchemlib.PubChemLib()
 	outfile = bptools.make_outfile()

@@ -20,12 +20,8 @@ import tabulate
 # local repo modules
 import script_runner_lib as script_runner
 import compare_results
+import topic_classifier.metadata_loader_lib as metadata_loader
 
-
-DEFAULT_TASK_DIR = (
-	"/Users/vosslab/nsh/PROBLEMS/biology-problems-website/"
-	"bbq_control/task_files"
-)
 
 # Script-column sentinels in task CSVs that are not real script paths
 NON_SCRIPT_MARKERS = {"YMATCH", "YMCS", "YMMS"}
@@ -51,13 +47,11 @@ def parse_args() -> argparse.Namespace:
 	)
 	parser.add_argument(
 		"-t", "--task-dir", dest="task_dir",
-		default=DEFAULT_TASK_DIR,
-		help="Directory containing bbq_control task CSVs.",
+		help="Directory containing task CSVs (default: sibling biology-problems-website/task_files/).",
 	)
 	parser.add_argument(
 		"-b", "--base-dir", dest="base_dir",
-		default=os.path.dirname(os.path.abspath(__file__)),
-		help="Directory containing results-*/ folders.",
+		help="Directory containing results-*/ folders (default: topic_classifier/).",
 	)
 	parser.add_argument(
 		"-o", "--output", dest="output_file",
@@ -423,6 +417,8 @@ def main() -> None:
 	args = parse_args()
 
 	repo_root = script_runner.get_repo_root()
+	task_dir = args.task_dir or metadata_loader.get_website_task_dir(repo_root)
+	base_dir = args.base_dir or os.path.join(repo_root, "topic_classifier")
 
 	# 1. Build script universe
 	raw_scripts = script_runner.discover_generator_scripts(repo_root)
@@ -435,15 +431,13 @@ def main() -> None:
 			print(f"WARN: skipping unrecognized path: {raw}")
 
 	# 2. Load assigned scripts
-	assigned = load_assigned_scripts(args.task_dir)
+	assigned = load_assigned_scripts(task_dir)
 
 	# 3. Unassigned = universe - assigned
 	unassigned = sorted(universe - set(assigned.keys()))
 
 	# 4. Load classifier votes
-	subject_votes, topic_votes, models = load_classifier_votes(
-		args.base_dir
-	)
+	subject_votes, topic_votes, models = load_classifier_votes(base_dir)
 
 	# 5. Build rows
 	rows = []
@@ -461,8 +455,8 @@ def main() -> None:
 	# 7. Console output
 	topic_lookup = compare_results.build_topic_lookup()
 
-	print(f"Task CSV dir: {args.task_dir}")
-	print(f"Results base: {args.base_dir}")
+	print(f"Task CSV dir: {task_dir}")
+	print(f"Results base: {base_dir}")
 	print(f"Models loaded: {len(models)}  ({', '.join(models) or '-'})")
 	print(f"Universe of generator scripts: {len(universe)}")
 	print(f"Already assigned: {len(assigned)}")

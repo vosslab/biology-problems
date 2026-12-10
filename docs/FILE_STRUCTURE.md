@@ -40,9 +40,11 @@ Domain-specific helper libraries live near the generators that use them.
 
 ### Biochemistry libraries
 
-- [aminoacidlib.py](../problems/biochemistry-problems/aminoacidlib.py): amino acid helpers.
 - [bufferslib.py](../problems/biochemistry-problems/buffers/bufferslib.py): buffer system data.
-- [sugarlib.py](../problems/biochemistry-problems/carbs/sugarlib.py): carbohydrate nomenclature utilities.
+- [sugarlib.py](../problems/biochemistry-problems/carbs/sugarlib.py) handles carbohydrate
+  nomenclature, formulas, and projections.
+- [aminoacidlib.py](../problems/biochemistry-problems/PUBCHEM/aminoacidlib.py) supplies amino-acid
+  distractors, peptide SMILES, and RDKit.js rendering.
 - [pubchemlib.py](../problems/biochemistry-problems/PUBCHEM/pubchemlib.py): PubChem REST client and caching.
 - [moleculelib.py](../problems/biochemistry-problems/PUBCHEM/moleculelib.py): molecule rendering and SMILES helpers.
 
@@ -69,7 +71,7 @@ Domain-specific helper libraries live near the generators that use them.
 ### Pedigree libraries
 
 - `pedigree_lib`: family model, inheritance engine, teaching policy, sources, layout, and renderers.
-- [authored_cases.yml](../problems/inheritance-problems/pedigrees/authored_cases.yml): editable families.
+- [pedigree_authored_cases.yml](../data/pedigree_authored_cases.yml) contains editable families.
 - [PEDIGREE_AUTHORING.md](../problems/inheritance-problems/pedigrees/PEDIGREE_AUTHORING.md): people-and-unions authoring format.
 - [PEDIGREE_PIPELINE.md](../problems/inheritance-problems/pedigrees/PEDIGREE_PIPELINE.md): production workflow and cache.
 - [PEDIGREE_DIFFICULTY.md](../problems/inheritance-problems/pedigrees/PEDIGREE_DIFFICULTY.md): workload presets and construction.

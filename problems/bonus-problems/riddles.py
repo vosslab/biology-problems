@@ -14,7 +14,7 @@ import xml.etree.ElementTree
 import bptools
 
 
-BANK_FILE = pathlib.Path(__file__).with_name('riddle_bank.yml')
+BANK_FILE = pathlib.Path(bptools.get_repo_data_path('riddle_bank.yml'))
 ART_FILE = pathlib.Path(bptools.get_repo_data_path('riddle_train.svg'))
 SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
 

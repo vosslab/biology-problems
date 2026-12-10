@@ -25,6 +25,12 @@ def get_repo_root() -> str:
 	return repo_root
 
 #============================================
+def get_website_task_dir(repo_root: str) -> str:
+	"""Return the task CSV directory in the sibling website checkout."""
+	task_dir = os.path.join(os.path.dirname(repo_root), "biology-problems-website", "task_files")
+	return task_dir
+
+#============================================
 def get_metadata_path() -> str:
 	"""Compute the canonical path to topics_metadata.yml in the sibling website repo.
 

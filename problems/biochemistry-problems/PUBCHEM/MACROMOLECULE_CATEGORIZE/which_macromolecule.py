@@ -189,7 +189,7 @@ def write_question(N: int, args) -> str:
 def load_molecules(macro_file=None):
 	if macro_file is None:
 		macro_file = 'macromolecules.yml'
-	macro_file = os.path.join(os.path.dirname(__file__), macro_file)
+	macro_file = os.path.join(_PUBCHEM_DIR, 'MACROMOLECULE_CATEGORIZE', macro_file)
 	with open(macro_file, 'r') as file:
 		macro_data = yaml.safe_load(file)
 	return macro_data

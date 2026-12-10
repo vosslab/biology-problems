@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import os
 import sys
 import yaml
 
@@ -24,7 +23,7 @@ def save_data(new_molecules_data_dict):
 
 
 def main():
-	filename = os.path.join(os.path.dirname(__file__), 'molecules.txt')
+	filename = bptools.get_repo_data_path('pubchem_molecule_lookup.txt')
 	new_molecules = pubchemlib.read_molecules_from_file(filename)
 
 	new_molecules_data_dict = {}

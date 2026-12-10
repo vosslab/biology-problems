@@ -58,9 +58,10 @@ Generated files are `bbq-*.txt` and should not be committed.
 - `data/pubchem_molecules_data.yml`: primary PubChem cache (repo data file).
 - `MACROMOLECULE_CATEGORIZE/macromolecules.yml`: source list for macromolecule types.
 - `TOOLS/molecules.yml`, `TOOLS/compounds.yml`: source lists for PubChem lookups.
-- `TOOLS/molecules.txt`: ad-hoc source list for molecule lookup tooling.
-- `amino_acid_distractors.yml`: shared alpha/distractor sets for the
-  alpha-amino-acid identification questions (used by both Python and PG).
+- [pubchem_molecule_lookup.txt](../../../data/pubchem_molecule_lookup.txt) supplies names for the
+  ad-hoc molecule lookup tool.
+- [amino_acid_distractors.yml](../../../data/amino_acid_distractors.yml) supplies choices for the
+  alpha-amino-acid identification generators.
 
 ## PubChem API and caching
 
@@ -128,10 +129,8 @@ These are intentional to reduce Blackboard HTML interference with RDKit output.
 
 ## Shared choice data (alpha amino acid question)
 
-The alpha-amino-acid identification question uses a shared YAML file with
-aligned distractor sets:
-
-- `amino_acid_distractors.yml`
+The alpha-amino-acid identification question reads aligned distractor sets from
+[amino_acid_distractors.yml](../../../data/amino_acid_distractors.yml).
 
 Each set defines an `alpha` name and at least three `distractors`. The Python
 generator (`alpha_amino_acid_identification.py`) reads it directly and can
@@ -144,7 +143,8 @@ When you update the YAML list, re-run the generator to refresh
 You can also generate an instructor review page:
 
 ```bash
-python3 problems/biochemistry-problems/PUBCHEM/generate_alpha_amino_acid_review_html.py
+source source_me.sh
+python3 problems/biochemistry-problems/PUBCHEM/AMINO_ACIDS/generate_alpha_amino_acid_review_html.py
 ```
 
 ## Known pitfalls (avoid these)

@@ -44,8 +44,8 @@ The generated question:
 **Only regenerate if**: You're adding/removing many molecules from the YAML files.
 
 ```bash
-cd /Users/vosslab/nsh/biology-problems/problems/biochemistry-problems/PUBCHEM
-python3 generate_macromolecule_id_pgml.py
+source source_me.sh
+python3 problems/biochemistry-problems/PUBCHEM/MACROMOLECULE_CATEGORIZE/generate_macromolecule_id_pgml.py
 ```
 
 The generator script was primarily a one-time data conversion tool.

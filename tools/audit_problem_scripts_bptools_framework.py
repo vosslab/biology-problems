@@ -18,17 +18,8 @@ BPT_TOOLS_IMPORT_RE = re.compile(r"^[ \t]*(import[ \t]+bptools\b|from[ \t]+bptoo
 
 
 def repo_root() -> Path:
-	try:
-		out = subprocess.check_output(
-			["git", "rev-parse", "--show-toplevel"],
-			text=True,
-			stderr=subprocess.DEVNULL,
-		).strip()
-		if out:
-			return Path(out)
-	except Exception:
-		pass
-	return Path(__file__).resolve().parents[1]
+	root = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+	return Path(root)
 
 
 def has_python_shebang(path: Path) -> bool:

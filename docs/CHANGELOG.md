@@ -15,8 +15,8 @@
 
 ### Fixes and Maintenance
 
-- Use consistent capitalization across choices in the English palindrome bank and
-  replace an offensive distractor with a common word.
+- Restore the English palindrome bank's intentional mixed capitalization, document it in the bank,
+  and remove one distractor.
 
 - Load the numbered-card bag and riddle train illustrations from `data/` using the shared
   `bptools.get_repo_data_path()` helper.
@@ -36,6 +36,20 @@
 - Draw polyploid scenarios randomly by default. Keep explicit deterministic modes for debugging.
 - Complete two-gene setup in `TetradMappingClass` and use it to generate the two-gene
   tetrad chain. Share classification labels and map-distance choices between the chains.
+- Move the horse coat artwork, pedigree examples, riddle bank, amino acid choices, and PubChem
+  lookup list to `data/`. Resolve the listed generator inputs and outputs through the shared
+  repository path helpers.
+- Remove the tree lookup module's import-time summary.
+- Resolve the local audit and index tools' checkout through Git. Set the pedigree probability
+  tool's import path in `source_me.sh`.
+- Resolve topic classifier paths through the Git root and load prompt YAML as package resources.
+  Read existing assignments from the sibling website's `task_files/` directory, including CSVs
+  with the website's `section` column.
+
+### Removals and Deprecations
+
+- Remove the unused top-level biochemistry `aminoacidlib.py` and its test. The carbohydrate
+  generators use `sugarlib.py` for sugar formulas and Fischer projections.
 
 ### Developer Tests and Notes
 

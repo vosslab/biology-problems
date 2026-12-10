@@ -34,7 +34,7 @@ def parse_args() -> argparse.Namespace:
 	parser.add_argument(
 		'-b', '--base-dir', dest='base_dir', type=str,
 		default=None,
-		help="Base directory containing results-*/ folders (default: script directory)",
+		help="Base directory containing results-*/ folders (default: topic_classifier/)",
 	)
 	parser.add_argument(
 		'-o', '--output', dest='output_xlsx', type=str,
@@ -794,12 +794,11 @@ def _to_bp_root(script: str) -> str:
 			- '{bp_root}/<subject>-problems/foo.py'
 			- '{bp_mcs}/<dir>/foo.yml' (alias for multiple_choice_statements)
 			- '{bp_match}/<dir>/foo.yml' (alias for matching_sets)
+			- '{bp_order}/<dir>/foo.yml' (alias for ordering)
 
 	Returns:
 		path with the leading prefix expanded to '{bp_root}/...'.
-		The two folder aliases bp_mcs and bp_match expand to the
-		canonical 'multiple_choice_statements' and 'matching_sets'
-		subdirectories under '{bp_root}'.
+		Folder aliases expand to their subdirectories under '{bp_root}'.
 	"""
 	# Strip leading './' for paths like './problems/foo.py'
 	clean = script.strip()
@@ -813,6 +812,9 @@ def _to_bp_root(script: str) -> str:
 	if clean.startswith("{bp_match}/"):
 		tail = clean[len("{bp_match}/"):]
 		return "{bp_root}/matching_sets/" + tail
+	if clean.startswith("{bp_order}/"):
+		tail = clean[len("{bp_order}/"):]
+		return "{bp_root}/ordering/" + tail
 	# Already normalized - return unchanged
 	if clean.startswith("{bp_root}/"):
 		return clean
@@ -959,11 +961,10 @@ def main():
 	"""Main entry point."""
 	args = parse_args()
 
-	# Default base directory is the script's own directory
 	if args.base_dir:
 		base_dir = args.base_dir
 	else:
-		base_dir = os.path.dirname(os.path.abspath(__file__))
+		base_dir = os.path.join(metadata_loader.get_repo_root(), "topic_classifier")
 
 	# Default output XLSX
 	if args.output_xlsx:

@@ -3,7 +3,8 @@
 Author relationships and visible observations in YAML. Both authored and procedural families pass
 the production flow in [PEDIGREE_PIPELINE.md](PEDIGREE_PIPELINE.md) and the biology rules in
 [PEDIGREE_BIOLOGY.md](PEDIGREE_BIOLOGY.md). Edit
-[authored_cases.yml](authored_cases.yml) for library demonstrations and regression fixtures.
+[pedigree_authored_cases.yml](../../../data/pedigree_authored_cases.yml) for library
+demonstrations and regression fixtures.
 Homework commands use randomly generated families exclusively.
 
 ## Small example

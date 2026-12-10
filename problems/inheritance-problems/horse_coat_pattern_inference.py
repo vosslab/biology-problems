@@ -121,7 +121,7 @@ def make_question_text(scenario: tuple) -> str:
 	known_parent, unknown_parent = scenario
 	profile = offspring_profile(known_parent, unknown_parent)
 	known_parent_labels = label_parent_genotype(known_parent)
-	image_path = Path(__file__).resolve().with_name("horse_coat_patterns.png")
+	image_path = Path(bptools.get_repo_data_path("horse_coat_patterns.png"))
 	try:
 		image_src = image_path.relative_to(Path.cwd().resolve()).as_posix()
 	except ValueError:

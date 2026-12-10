@@ -3,13 +3,9 @@
 
 import argparse
 import json
-import pathlib
-import sys
 
 import numpy
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]
-	/ 'problems' / 'inheritance-problems' / 'pedigrees'))
 import pedigree_lib.family as family_model
 import pedigree_lib.offspring_probability as offspring_probability
 
