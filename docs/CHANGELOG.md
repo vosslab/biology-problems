@@ -67,6 +67,8 @@
 
 ### Fixes and Maintenance
 
+- Enlarge the labels and genotype text in the metabolic epistasis Punnett-square choices.
+
 - Choose distinct topologies for tree-matching distractors and retain the requested choice count.
 
 - Clarify the three-gene unordered tetrad distance question and print its worked choices inline.

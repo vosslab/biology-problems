@@ -386,13 +386,16 @@ def dihybridAssignColorsModified(gene_id, color_set):
 
 #===================
 #===================
-def createDiHybridTable(letter1, letter2, assigned_colors, title=None):
+def createDiHybridTable(letter1, letter2, assigned_colors, title=None, *,
+		font_size_em: float | None = None):
 	letter1_upper = letter1.upper()
 	letter1_lower = letter1.lower()
 	letter2_upper = letter2.upper()
 	letter2_lower = letter2.lower()
 
-	table = '<table style="border: 1px solid black; border-collapse: collapse; color: black; background-color: white;">'
+	font_style = f' font-size: {font_size_em:g}em;' if font_size_em is not None else ''
+	table = ('<table style="border: 1px solid black; border-collapse: collapse; '
+		f'color: black; background-color: white;{font_style}">')
 	table += '<colgroup width="60"></colgroup> '
 	table += '<colgroup width="60"></colgroup> '
 	table += '<colgroup width="80"></colgroup> '

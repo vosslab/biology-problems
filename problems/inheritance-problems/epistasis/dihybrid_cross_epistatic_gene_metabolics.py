@@ -488,7 +488,7 @@ def gene_id_to_choice_html(gene_id: int, color_set: list, two_letters: list) -> 
 	assigned_colors = hybridcrosslib.dihybridAssignColorsModified(gene_id, color_set)
 
 	data_table = hybridcrosslib.createDiHybridTable(
-		two_letters[0], two_letters[1], assigned_colors
+		two_letters[0], two_letters[1], assigned_colors, font_size_em=1.25,
 	)
 
 	choice_html = f"<p>{phenotypes.capitalize()} phenotypes in a <b>{ratio} ratio</b>.</p>{data_table}"
