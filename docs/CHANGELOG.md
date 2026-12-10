@@ -4,6 +4,10 @@
 
 ### Additions and New Features
 
+- Create `chromosome_alterations_basic.yml` for the four introductory terms and
+  `chromosome_alterations_advanced.yml` for inversion and translocation subtypes.
+- Add three descriptions per term to the basic chromosome alteration bank.
+
 - Support five choices in `polyploid-monoploid_v_haploid.py` for A-E exams.
 
 - Extend `three_point_testcross_chain.py` with parental and double-crossover pairs,

@@ -1,0 +1,36 @@
+items to match per question: 4
+key description: chromosome alteration
+keys description: chromosome alterations
+value description: description
+values description: descriptions
+replacement_rules:
+  inversion: '<span style="color: #6C6C00;">inversion</span>'
+  translocation: '<span style="color: #D40000;">translocation</span>'
+  deletion: '<span style="color: #C80085;">deletion</span>'
+  duplication: '<span style="color: #CC0066;">duplication</span>'
+matching pairs:
+  inversion:
+  - a chromosome segment is flipped in place
+  - a stretch of DNA runs in the opposite direction at the same spot on a chromosome
+  - a segment breaks off and rejoins the same chromosome with its ends switched
+  - a group of neighboring genes appears in reverse order along the chromosome
+  - a chromosome with bands A-B-C-D now has bands A-C-B-D
+  translocation:
+  - a chromosome segment moves to a nonhomologous chromosome
+  - a piece of one chromosome becomes attached to a nonhomologous chromosome
+  - part of one chromosome arm joins a chromosome from a different pair
+  - two nonhomologous chromosomes swap pieces
+  - a piece breaks off chromosome 3 and joins chromosome 7
+  deletion:
+  - a chromosome segment is lost
+  - a chromosome is missing a stretch of DNA
+  - the tip of a chromosome breaks off and is lost
+  - after two breaks in a chromosome, the outer pieces join and the middle piece is lost
+  - a chromosome with bands A-B-C-D now has bands A-B-D
+  duplication:
+  - an extra copy of a chromosome segment is present
+  - a chromosome contains an extra copy of a stretch of DNA
+  - the same block of genes appears twice in a row on one chromosome
+  - a second copy of a DNA segment appears elsewhere on the same chromosome
+  - a chromosome with bands A-B-C-D now has bands A-B-C-C-D
+dbsubject: Genetics

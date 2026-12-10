@@ -1,0 +1,37 @@
+items to match per question: 5
+key description: type of inversion or translocation
+keys description: types of inversions and translocations
+value description: description
+values description: descriptions
+replacement_rules:
+  paracentric inversion: '<span style="color: #935D00;">paracentric inversion</span>'
+  pericentric inversion: '<span style="color: #6C6C00;">pericentric inversion</span>'
+  reciprocal translocation: '<span style="color: #D40000;">reciprocal translocation</span>'
+  non-reciprocal translocation: '<span style="color: #B74300;">non-reciprocal translocation</span>'
+  Robertsonian translocation: '<span style="color: #3B7600;">Robertsonian translocation</span>'
+matching pairs:
+  paracentric inversion:
+  - the reversed segment lies entirely within one chromosome arm
+  - the two breaks that flank the reversed segment are on the same side of the centromere
+  - a single crossover within the loop formed by a reversed segment produces one
+    chromatid with two centromeres and one fragment with none
+  pericentric inversion:
+  - the reversed segment spans the centromere
+  - the two breaks that flank the reversed segment are on opposite sides of the centromere
+  - a single crossover within the loop formed by a reversed segment produces two
+    recombinant chromatids that each have a centromere, a duplicated segment,
+    and a missing segment
+  reciprocal translocation:
+  - two nonhomologous chromosomes swap segments
+  - a segment from each chromosome is attached to the other nonhomologous chromosome
+  - chromosomes 9 and 22 exchange segments to form the Philadelphia chromosome and
+    its partner
+  non-reciprocal translocation:
+  - a segment from within one chromosome arm moves to a nonhomologous chromosome in a
+    one-way transfer
+  - one chromosome loses a segment from within an arm and a nonhomologous chromosome
+    gains it while keeping all of its original segments
+  Robertsonian translocation:
+  - the long arms of two acrocentric chromosomes fuse near their centromeres
+  - two acrocentric chromosomes form one chromosome carrying both long arms
+dbsubject: Genetics
