@@ -23,6 +23,10 @@ import bptools
 import hybridcrosslib
 
 red_x = '<span style="color: red;"><b>&#10005;</b></span>'
+PATHWAY_TABLE_START = (
+	'<table border="0" style="border: 0px solid white; border-collapse: collapse; '
+	'font-size: 20px; white-space: nowrap;">'
+)
 
 #===================
 #===================
@@ -38,11 +42,11 @@ def digenic_inheritance(color_set):
 	aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	table += '<tr>'
 	table += ' <td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Gene 1</td></tr>'
@@ -56,7 +60,7 @@ def digenic_inheritance(color_set):
 
 	table += '</td><td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Gene 2</td></tr>'
@@ -70,7 +74,7 @@ def digenic_inheritance(color_set):
 
 	table += '</td><td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Genes 1&plus;2</td></tr>'
@@ -123,7 +127,7 @@ def recessive_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	for i in range(5):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr>'
@@ -175,7 +179,7 @@ def dominant_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	for i in range(5):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td rowspan="2"></td><td align="center">Gene 1</td><td rowspan="2"></td></tr>'
@@ -235,7 +239,7 @@ def duplicate_recessive_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	for i in range(5):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr>'
@@ -286,11 +290,11 @@ def duplicate_interaction_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	table += '<tr>'
 	table += ' <td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Gene 1</td></tr>'
@@ -304,7 +308,7 @@ def duplicate_interaction_epistasis(color_set):
 
 	table += '</td><td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Gene 2</td></tr>'
@@ -318,7 +322,7 @@ def duplicate_interaction_epistasis(color_set):
 
 	table += '</td><td style="border: 1px solid black; vertical-align: bottom;" align="center">'
 
-	table += '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table += PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Genes 1&plus;2</td></tr>'
@@ -368,7 +372,7 @@ def duplicate_dominant_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td></td><td align="center">Gene 1</td><td></td></tr>'
@@ -410,7 +414,7 @@ def dominant_and_recessive_epistasis(color_set):
 	#aB_color = hybridcrosslib.color_translate.get(aB_color_raw, aB_color_raw)
 	ab_color = hybridcrosslib.color_translate.get(ab_color_raw, ab_color_raw)
 
-	table = '<table border="0" style="border: 0px solid white; border-collapse: collapse; ">'
+	table = PATHWAY_TABLE_START
 	for i in range(3):
 		table += '<colgroup width="60"></colgroup> '
 	table += '<tr><td rowspan="3"></td><td align="center">Gene 1</td></tr>'

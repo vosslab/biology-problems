@@ -85,19 +85,16 @@ colormap = {
 }
 
 #========================================
-def printChoice(nts, valuelist):
-	mystr = ''
-	# Iterate through the three nucleotides
-	for i in range(3):
-		# Get the first letter of the nucleotide to use as a key for the colormap
-		nt = nts[i][0]
-		# Fetch the corresponding color
+def printChoice(nts: list[str], valuelist: list[int]) -> str:
+	"""Format one answer with color-coded bases and fixed-width percentages."""
+	parts = []
+	for name, value in zip(nts, valuelist):
+		nt = name[0]
 		color = colormap[nt]
-		# Append the formatted string, color-coded and with full nucleotide names, abbreviations, and
-		# perhaps an em dash as a separator
-		mystr += f"<span style='color: {color};'>{nt2name[nts[i]]} ({nt}): {valuelist[i]:2d}%</span> &mdash; "
-	# Remove the trailing em dash and space
-	return mystr[:-9]
+		# Keep the padding visible after HTML whitespace normalization.
+		percent = f'{value:2d}'.replace(' ', '&thinsp;')
+		parts.append(f"<span style='color: {color};'>{nt2name[name]} ({nt}): {percent}%</span>")
+	return f"<code>{' &mdash; '.join(parts)}</code>"
 
 #========================================
 #========================================

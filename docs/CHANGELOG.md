@@ -67,6 +67,20 @@
 
 ### Fixes and Maintenance
 
+- Restore the illustrated phenotype keys in both testcross chains, size their labels for print,
+  and carry their allele colors into the two-point parental and recombinant choices. Remove the
+  conditional-frequency item from the two-point chain.
+
+- Restore the map-distance formula and matching instructions from the original tetrad worksheet.
+
+- Enlarge the labels in the metabolic epistasis pathway diagrams to match the answer tables.
+
+- Widen monohybrid Punnett-square cells and use purple and white genotype fills with Atkinson Mono.
+
+- Mark Chargaff answer choices as monospace in the generator and align their percentage columns.
+
+- Use thicker, darker grid lines in DNA sequence tables so nucleotide cells stay visible in print.
+
 - Enlarge the labels and genotype text in the metabolic epistasis Punnett-square choices.
 
 - Choose distinct topologies for tree-matching distractors and retain the requested choice count.

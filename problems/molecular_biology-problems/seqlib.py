@@ -3,16 +3,11 @@ import copy
 import random
 
 # Inline style presets for Blackboard-safe HTML
-TABLE_STYLE = "border-collapse: collapse; border: 1px solid #999;"
-INLINE_TABLE_STYLE = "border-collapse: collapse; border: 1px solid #999; display:inline-table;"
-CELL_STYLE = "border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; font-size: 12pt;"
-PRIME_CELL_STYLE = (
-	"border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; "
-	"font-size: 12pt;"
-)
-COMMA_CELL_STYLE = (
-	"border: 1px solid #999; padding: 2px 6px; text-align: center; font-family: monospace; "
-	"font-size: 12pt;"
+GRID_BORDER = "border: 2px solid #555;"
+TABLE_STYLE = f"border-collapse: collapse; {GRID_BORDER}"
+INLINE_TABLE_STYLE = f"{TABLE_STYLE} display:inline-table;"
+CELL_STYLE = (
+	f"{GRID_BORDER} padding: 2px 6px; text-align: center; font-family: monospace; font-size: 12pt;"
 )
 
 arbitrary_codes = {
@@ -107,28 +102,28 @@ def DNA_Table(top_sequence, bottom_sequence=None, left_primes=True, right_primes
 	#===========
 	table += ' <tr>'
 	if left_primes is True:
-		table += '<td style="{0}">5&prime;&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">5&prime;&ndash;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;</td>'.format(CELL_STYLE)
 	table += makeHtmlTDRow(top_sequence)
 	if right_primes is True:
-		table += '<td style="{0}">&ndash;3&prime;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;3&prime;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;</td>'.format(CELL_STYLE)
 	table += '</tr> '
 	#===========
 	if bottom_sequence is None:
 		bottom_sequence = complement(top_sequence)
 	table += ' <tr>'
 	if left_primes is True:
-		table += '<td style="{0}">3&prime;&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">3&prime;&ndash;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;</td>'.format(CELL_STYLE)
 	table += makeHtmlTDRow(bottom_sequence)
 	if right_primes is True:
-		table += '<td style="{0}">&ndash;5&prime;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;5&prime;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;</td>'.format(CELL_STYLE)
 	table += '</tr> '
 	#===========
 	table += '</table> '
@@ -141,15 +136,15 @@ def Single_Strand_Table(ss_sequence_str, fivetothree=True, separate=3):
 	table += '&nbsp;<table style="{0}"> '.format(INLINE_TABLE_STYLE)
 	table += ' <tr>'
 	if fivetothree is True:
-		table += '<td style="{0}">5&prime;&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">5&prime;&ndash;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">3&prime;&ndash;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">3&prime;&ndash;</td>'.format(CELL_STYLE)
 	ss_sequence_list = list(ss_sequence_str)
 	table += makeHtmlTDRow(ss_sequence_list, separate)
 	if fivetothree is True:
-		table += '<td style="{0}">&ndash;3&prime;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;3&prime;</td>'.format(CELL_STYLE)
 	else:
-		table += '<td style="{0}">&ndash;5&prime;</td>'.format(PRIME_CELL_STYLE)
+		table += '<td style="{0}">&ndash;5&prime;</td>'.format(CELL_STYLE)
 	table += '</tr> '
 	table += '</table> '
 	return table
@@ -188,7 +183,7 @@ def makeHtmlTDRow(sequence, separate=3):
 	#print(sequence)
 	for i in range(len(sequence)):
 		if i > 0 and i % separate == 0:
-			htmlrow += "<td style=\"{0}\">&nbsp;,&nbsp;</td> ".format(COMMA_CELL_STYLE)
+			htmlrow += "<td style=\"{0}\">&nbsp;,&nbsp;</td> ".format(CELL_STYLE)
 		nt = sequence[i]
 		htmlrow += "<td style=\"{2}\" {1}>&nbsp;{0}&nbsp;</td> ".format(
 			colorNucleotideForeground(nt),

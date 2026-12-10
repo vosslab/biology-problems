@@ -80,6 +80,8 @@ def make_chain() -> QuestionChain:
 		f'<p>Two haploid yeast strains, <code>{parent}</code> and <code>{other_parent}</code>, '
 		'were crossed. A plus sign marks a wildtype allele. Use only the named gene pair '
 		'when classifying each set. You can record classifications in the blank columns.</p>'
+		'<p>Map distance (cM) = (&frac12; &times; TT + 3 &times; NPD) &divide; total tetrads '
+		'&times; 100. TT and NPD are the numbers of tetrads in those classes.</p>'
 		+ tetradlib.make_progeny_html_table(tetrads, total, show_asci=False)
 	)
 	prompts = [f'Set {number}' for number in range(1, len(tetrads) + 1)]
@@ -97,7 +99,7 @@ def make_chain() -> QuestionChain:
 
 		stem = (
 			f'<p>For <strong>{pair}</strong>, match each tetrad set to its class. '
-			'Use all three letters, with repeats.</p>'
+			'Letters may repeat.</p>'
 		)
 		parts.append(MatchingPart(stem, prompts, CLASS_CHOICES, matches))
 		stem = f'<p>Which calculation gives the direct map distance for <strong>{pair}</strong>?</p>'

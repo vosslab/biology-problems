@@ -33,7 +33,9 @@ def get_phenotype_info(gene_letters_str, phenotype_dict, dark_colors=None) -> st
 		'connected with', 'analogous to', 'affiliated with', 'correlated with',)
 	illustrate_flies = organism == 'fruit fly'
 	if illustrate_flies:
-		phenotype_info_text += '<table role="presentation" style="border-collapse: separate; border-spacing: 0 4px; max-width: 720px; color: #202020; background: #ffffff;">'
+		phenotype_info_text += ('<table role="presentation" style="border-collapse: separate; '
+			'border-spacing: 0 4px; max-width: 720px; font-size: 18px; '
+			'color: #202020; background: #ffffff;">')
 	else:
 		phenotype_info_text += '<ul>'
 	if dark_colors is None:

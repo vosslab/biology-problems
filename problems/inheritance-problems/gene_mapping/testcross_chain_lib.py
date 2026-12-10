@@ -34,5 +34,6 @@ def setup_html(cross: gene_map_class_lib.GeneMappingClass) -> str:
 		'the allele combinations in the female gametes. A plus sign denotes a wildtype '
 		'allele, and a lowercase letter denotes a recessive allele.</p>'
 		+ cross.get_progeny_html_table()
+		+ cross.get_phenotype_info()
 	)
 	return setup

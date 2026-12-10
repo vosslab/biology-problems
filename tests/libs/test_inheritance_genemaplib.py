@@ -3,6 +3,7 @@ import random
 import string
 
 import lxml.etree
+import lxml.html
 
 from lib_test_utils import import_from_repo_path
 
@@ -27,6 +28,33 @@ def test_fly_gene_descriptions_use_question_colors_for_all_phenotypes():
 		assert len(set(heads)) == 1
 		wings = [lxml.etree.tostring(node.xpath('.//*[@data-part="wings"]')[0]) for node in portraits]
 		assert len(set(wings)) == 3
+
+
+def test_testcross_chains_keep_phenotype_keys_and_color_the_allele_choices():
+	"""Keep the standalone phenotype reference and key colored choices from the count table."""
+	for loci, name in ((2, 'two_point'), (3, 'three_point')):
+		generator = import_from_repo_path(
+			f'problems/inheritance-problems/gene_mapping/{name}_testcross_chain.py')
+		chain = generator.make_chain()
+		document = lxml.html.fragment_fromstring(chain.setup_html, create_parent=True)
+		portraits = document.xpath('//*[@data-phenotype]')
+		assert len(portraits) == loci
+		if loci == 3:
+			continue
+
+		assert len(chain.parts) == 4
+		count_rows = document.xpath('./table[1]/tr[td][not(th)]')
+		counts = {}
+		for row in count_rows:
+			cells = [''.join(cell.itertext()) for cell in row.xpath('./td')]
+			counts[''.join(cells[1:-1])] = int(cells[-1].replace(',', ''))
+		parental = set(sorted(counts, key=counts.get)[-2:])
+		for part, expected in zip(chain.parts[2:], (parental, set(counts) - parental)):
+			choices = [lxml.etree.fromstring(choice.encode()) for choice in part.choices_list]
+			assert {''.join(choices[index].itertext()) for index in part.answer_index_list} == expected
+			wildtype, = [choice for choice in choices if ''.join(choice.itertext()) == '++']
+			assert [node.get('style').split(';')[0] for node in wildtype] == [
+				'color: ' + portrait.get('data-gene-color') for portrait in portraits]
 
 
 def test_genemaplib_small_pure_helpers():

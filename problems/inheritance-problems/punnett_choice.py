@@ -12,6 +12,13 @@ import random
 import bptools
 
 
+GENOTYPE_COLORS = {
+	'AA': ('#4B326B', '#FFFFFF'),
+	'Aa': ('#C9B6E5', '#241633'),
+	'aa': ('#FAFAFA', '#241633'),
+}
+
+
 # genotypes are dominant first, because female / male are interchangable in this context
 PUNNETT_CONTEXTS = [
 	("AA x AA", "a cross of two different true-breeding purple flower plants?"),
@@ -92,13 +99,12 @@ def get_cell_html(geno: str) -> str:
 	Returns:
 		str: HTML string for one cell of the Punnett square.
 	"""
-	if geno == 'AA':
-		return '<td align="center" bgcolor="black"><span style="color: #f8f8f8; font-family: monospace;">AA</span></td>'
-	elif geno in ['Aa', 'aA']:
-		return '<td align="center" bgcolor="#777"><span style="color: #f8f8f8; font-family: monospace;">Aa</span></td>'
-	elif geno == 'aa':
-		return '<td align="center" bgcolor="#CCC"><span style="color: #080808; font-family: monospace;">aa</span></td>'
-	raise ValueError
+	if geno == 'aA':
+		geno = 'Aa'
+	if geno not in GENOTYPE_COLORS:
+		raise ValueError(f'Unknown Punnett genotype: {geno!r}')
+	background, text_color = GENOTYPE_COLORS[geno]
+	return f'<td style="background-color: {background}; color: {text_color};">{geno}</td>'
 
 #==========================
 def make_punnett_square_html(female_geno: str, male_geno: str) -> str:
@@ -117,18 +123,20 @@ def make_punnett_square_html(female_geno: str, male_geno: str) -> str:
 
 	html = (
 		'<table border="1" cellpadding="6" cellspacing="0" '
-		'style="margin: 2px; border: 2px solid #444; border-collapse: collapse; font-size: 18px;">'
+		'style="width: 126px; table-layout: fixed; margin: 2px; border: 2px solid #444; '
+		'border-collapse: collapse; color: #241633; background-color: #FFFFFF; text-align: center; '
+		'font-family: Atkinson Hyperlegible Mono, monospace; font-size: 18px;">'
 	)
 
 	# Header row: male alleles
 	html += '<tr><td></td>'
 	for allele in male_alleles:
-		html += f'<td align="center"><span style="font-family: monospace; font-weight: bold;">{allele}</span></td>'
+		html += f'<th scope="col">{allele}</th>'
 	html += '</tr>'
 
 	# Rows: female alleles
 	for fa in female_alleles:
-		html += f'<tr><td align="center"><span style="font-family: monospace; font-weight: bold;">{fa}</span></td>'
+		html += f'<tr><th scope="row">{fa}</th>'
 		for ma in male_alleles:
 			child_geno = ''.join(sorted([fa, ma]))
 			html += get_cell_html(child_geno)
