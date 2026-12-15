@@ -21,6 +21,8 @@
 
 ### Behavior or Interface Changes
 
+- Set ordered-tetrad distance choices at full text size, with selected ascus counts in bold
+  and the shared calculations in Dark gray.
 - Put the bold tetrad set label and count on one line beneath each ascus illustration.
 - Bold the colored gene letters in testcross and tetrad gene-order choices.
 - Use Extra dark tetrad-class colors and carry the worksheet's gene colors into gene-order choices.

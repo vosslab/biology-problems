@@ -3,6 +3,7 @@
 # Standard Library
 import math
 import random
+from fractions import Fraction
 
 # Local repo modules
 import bptools
@@ -242,21 +243,16 @@ def get_question_text(gene_letter):
 
 #=====================
 #=====================
-def values_to_text(values: tuple, total_count:int):
-	choice_text = '<sup>&half;&times;('
-	val_sum = 0
-	val_list = sorted(values)
-	for val in val_list:
-		choice_text += f'{val:,d} + '
-		val_sum += val
-	choice_text = choice_text[:-3]
-	choice_text += f')</sup>/<sub>{total_count:,d}</sub> = '
-	choice_text += f'<sup>&half;&times;{val_sum:,d}</sup>/<sub>{total_count:,d}</sub> = '
-	float_val = val_sum/float(total_count)/2
-	choice_text += f'{float_val:.4f} = '
-	choice_text += f'{float_val*100:.2f} cM<br/>'
-
-	return choice_text
+def values_to_text(values: list[int], total_count: int) -> str:
+	"""Show the selected ascus counts and convert the result to centimorgans."""
+	counts = ' + '.join(f'{count:,d}' for count in sorted(values))
+	weight = bptools.colorHTMLText('&frac12; &times;', '666666')
+	scale = bptools.colorHTMLText(f'&divide; {total_count:,d} &times; 100', '666666')
+	distance = Fraction(50 * sum(values), total_count)
+	rounded = round(distance, 2)
+	result = f'{float(rounded):.2f}'.rstrip('0').rstrip('.')
+	relation = '=' if distance == rounded else '&asymp;'
+	return f'{weight} <strong>({counts})</strong> {scale} {relation} {result} cM'
 
 #=====================
 #=====================
