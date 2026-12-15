@@ -3,6 +3,11 @@
 Choose colors from [COLOR_PALETTE.md](COLOR_PALETTE.md) and use these assignments for the local
 materials named below. Reuse each assignment in related figures, labels, tables, and explanations.
 
+## Gene-tree taxa
+
+Use the same label colors on tree leaves and matching distance-matrix headers. Use Extra light
+fills, with White tints for taxa that share a hue family. Pair each fill with dark text.
+
 ## Chromosome alterations
 
 Use the full alteration names in questions and explanations. Color the name for the alteration
@@ -17,27 +22,28 @@ type and use the chromosome fills to identify the source material.
 
 ## Cytogenetic notation and chromosome counts
 
-Follow the Lecture 10 colors for chromosome addresses, karyotype fields, and whole-chromosome
-gains and losses. Use the chromosome alteration colors above for rearrangement names. Keep the
-rearrangement codes in the notation neutral so students read the code to identify the alteration.
+Use Extra dark shades of the Lecture 10 hues for chromosome addresses, karyotype fields, and
+whole-chromosome gains and losses. Use Extra dark shades of the chromosome alteration hues for
+rearrangement names. Keep the rearrangement codes in the notation neutral so students read the
+code to identify the alteration.
 
 | Meaning | Text |
 | --- | --- |
-| Chromosome in an address or total chromosomes in a karyotype | Red Dark |
-| Chromosome arm or sex chromosome complement | Dark orange Dark |
-| Cytoband region | Green Dark |
-| Cytoband band | Blue Dark |
-| Sub-band and subdivision | Purple Dark |
-| Extra chromosome | Blue Dark |
-| Missing chromosome | Red Dark |
-| Mosaic sample counts or the label Cell I in a cell comparison | Teal Dark |
+| Chromosome in an address or total chromosomes in a karyotype | Red Extra dark |
+| Chromosome arm or sex chromosome complement | Dark orange Extra dark |
+| Cytoband region | Green Extra dark |
+| Cytoband band | Blue Extra dark |
+| Sub-band and subdivision | Purple Extra dark |
+| Extra chromosome | Blue Extra dark |
+| Missing chromosome | Red Extra dark |
+| Mosaic sample counts or the label Cell I in a cell comparison | Teal Extra dark |
 | Label Cell II in a cell comparison | Purple Extra dark |
 | Shared chromosome and arm in band comparisons or reference chromosome counts | Dark gray |
 
 Keep the numeric portion of an address together when the question asks students to identify its
 parts. In band-order questions use the region, band, and sub-band colors for the varying digits.
-Use the same field colors across answer choices and keep the labels and numbers visible.
-In mosaic descriptions with sample counts, emphasize those counts in the prose.
+Use the same field colors across answer choices. Color prose counts and their units together,
+including chromosome counts and mosaic sample counts.
 
 ## Inversion meiosis questions
 

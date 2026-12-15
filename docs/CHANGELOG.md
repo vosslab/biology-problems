@@ -21,13 +21,19 @@
 
 ### Behavior or Interface Changes
 
+- Use Extra dark accents in cytogenetics questions and color count phrases with their units.
+- Lighten gene-tree leaf labels and matching distance-matrix header fills. Darken three label
+  text colors and verify that all 26 pairs reach at least 5.74:1 contrast.
 - Use Lecture 10 and repository palette accents in cytogenetics banks for cytobands, karyotype
   fields, rearrangement names, and chromosome counts. Keep shared comparison values subdued.
 - Use the whole-number distance scenarios for testcross chains. Show the multiplication for
   the expected double-crossover count within the interference question.
 - Set the paired degrees-of-freedom and critical-value answers in monospace with an italic
   conjunction in the regular question font.
-- Widen the phenotype cards in three-point testcross setups to reduce text wrapping.
+- Let phenotype cards fill the space beside the progeny table in three-point testcross setups
+  and stack the panels in narrow containers.
+- Reduce the Fun Points locomotive illustration to 75% of its previous size.
+- Connect the smoke to the locomotive chimney and trim the riddle artwork's canvas.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

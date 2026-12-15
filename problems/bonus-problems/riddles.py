@@ -26,10 +26,10 @@ def render_riddle_svg(question: str) -> str:
 	for verse_line in question.split('\n'):
 		lines.extend(textwrap.wrap(verse_line, width=36, break_on_hyphens=False) or [''])
 	bubble_height = max(148, 48 + 24 * len(lines))
-	height = max(244, bubble_height + 32)
 	bottom = 16 + bubble_height
 	xml.etree.ElementTree.register_namespace('', SVG_NAMESPACE)
 	root, elements = xml.etree.ElementTree.XMLID(ART_FILE.read_text())
+	height = max(int(root.attrib['height'].removesuffix('px')), bubble_height + 32)
 	root.set('height', f'{height}px')
 	root.set('viewBox', f'0 0 780 {height}')
 	elements['background'].set('height', str(height))

@@ -58,14 +58,14 @@ base_font_colors = {
 	'j': '#49361d', # tan 20%
 	'k': '#424d57', # slate gray 30%
 	'l': '#990033', # pink 30%
-	'm': '#408000', # lime
+	'm': '#264d00', # lime
 	'n': '#3d3d5c', # dull purple
 	'o': '#600080', # pink purple
 	'p': '#802200', # redish
 	'q': '#0e5850', # turquoise
 	'r': '#6c1414', # fire brick
-	's': '#875e12', # wheat
-	't': '#008040', # sea green
+	's': '#603c00', # wheat
+	't': '#004d3e', # sea green
 	'u': '#990099', # pure magenta
 	'v': '#805300', # orange
 	'w': '#4d4d00', # pure yellow 15%
@@ -74,33 +74,34 @@ base_font_colors = {
 	'z': '#590099', # indigo
 }
 
+# Palette Extra light fills, with White tints to distinguish labels in the same hue family.
 base_background_colors = {
-	'a': '#ffc6b3', # red 85%
-	'b': '#b3c6ff', # pure blue 85%
-	'c': '#ffebb3', # golden yellow 85%
-	'd': '#ffd0b3', # brown 85%
-	'e': '#80cfff', # sky blue 85%
-	'f': '#ffb3b3', # pure red 85%
-	'g': '#99ffff', # pure cyan 80%
-	'h': '#b3ffb3', # pure green 85%
-	'i': '#d9b3ff', # purple 85%
-	'j': '#e9dbc8', # tan 85%
-	'k': '#d3d9de', # slate gray 85%
-	'l': '#ffb3cc', # pink 30%
-	'm': '#d9ffb3', # lime
-	'n': '#d1d1e0', # dull purple
-	'o': '#ecb3ff', # pink purple
-	'p': '#ffc7b3', # redish
-	'q': '#bdf5ef', # turquoise
-	'r': '#f3bebe', # fire brick
-	's': '#f6e1bc', # wheat
-	't': '#b3ffd9', # sea green
-	'u': '#ffb3ff', # pure magenta
-	'v': '#ffe4b3', # orange
-	'w': '#ffffb3', # pure yellow 85%
-	'x': '#f6bcf6', # violet
-	'y': '#eed1c3', # sienna
-	'z': '#dfb3ff', # indigo
+	'a': '#ffdfcc', # dark orange
+	'b': '#ccd9ff', # blue
+	'c': '#fff1d9', # gold
+	'd': '#ffe7d9', # brown
+	'e': '#ceebfd', # sky blue
+	'f': '#ffcccc', # red
+	'g': '#ccffff', # cyan
+	'h': '#ccffcc', # green
+	'i': '#efd1fa', # purple
+	'j': '#fff6e6', # tan
+	'k': '#eeeeee', # gray
+	'l': '#ffcce6', # pink
+	'm': '#e6ffcc', # lime
+	'n': '#e6ecff', # dull purple
+	'o': '#f3dcfb', # pink purple
+	'p': '#ffefe6', # redish
+	'q': '#d9ffff', # turquoise
+	'r': '#ffd9d9', # fire brick
+	's': '#ffeed2', # wheat
+	't': '#ccfff5', # sea green
+	'u': '#ffd9f2', # pure magenta
+	'v': '#ffeccc', # orange
+	'w': '#ffffcc', # yellow
+	'x': '#ffe6f6', # violet
+	'y': '#ffe3d2', # sienna
+	'z': '#f7e8fc', # indigo
 }
 
 class GeneTreeOutput(object):

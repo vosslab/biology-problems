@@ -17,11 +17,11 @@ def question_data(haploid: int, whole_sets: int, change: int) -> tuple[str, list
 	polyploid = f"{set_count} complete chromosome sets ({whole_sets * haploid} total)"
 	cells = [aneuploid, polyploid]
 	random.shuffle(cells)
-	reference_count = cyto_notation_lib.color_text(diploid, cyto_notation_lib.REFERENCE_COLOR)
-	cell_one = cyto_notation_lib.color_text("Cell I", "#00775F")
-	cell_two = cyto_notation_lib.color_text("Cell II", "#460A5C")
+	reference_count = cyto_notation_lib.color_text(f"{diploid} chromosomes", cyto_notation_lib.REFERENCE_COLOR)
+	cell_one = cyto_notation_lib.color_text("Cell I", cyto_notation_lib.SAMPLE_COUNT_COLOR)
+	cell_two = cyto_notation_lib.color_text("Cell II", cyto_notation_lib.SUBBAND_COLOR)
 	stem = (
-		f"<p>A diploid species has {reference_count} chromosomes. "
+		f"<p>A diploid species has {reference_count}. "
 		f"{cell_one} has {cells[0]}. {cell_two} has {cells[1]}. Which cells are aneuploid?</p>"
 	)
 	# The distractors swap the cells, classify both alike, or classify neither as aneuploid.

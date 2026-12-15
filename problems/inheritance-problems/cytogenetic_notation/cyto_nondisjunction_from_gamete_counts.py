@@ -13,9 +13,9 @@ def question_data(haploid: int, meiosis_i: bool) -> tuple[str, list[str], str]:
 	middle_counts = (haploid - 1, haploid + 1) if meiosis_i else (haploid, haploid)
 	low, first, second, high = [cyto_notation_lib.gamete_count_html(count, haploid)
 		for count in (haploid - 1, *middle_counts, haploid + 1)]
-	diploid = cyto_notation_lib.color_text(2 * haploid, cyto_notation_lib.REFERENCE_COLOR)
+	diploid = cyto_notation_lib.color_text(f"{2 * haploid} chromosomes", cyto_notation_lib.REFERENCE_COLOR)
 	stem = (
-		f"<p>During meiosis in a diploid cell with {diploid} chromosomes, one nondisjunction event "
+		f"<p>During meiosis in a diploid cell with {diploid}, one nondisjunction event "
 		f"produces gametes with {low}, {first}, {second}, and {high} chromosomes. "
 		"What failed to separate?</p>"
 	)

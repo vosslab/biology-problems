@@ -88,7 +88,8 @@ def test_disorder_choices_exclude_equivalent_mosaic_and_keep_distinct_complement
 	assert "one X chromosome and two Y chromosomes" in disorders.describe("47,XYY")
 	styled = disorders.describe(reversed_target, styled=True)
 	assert visible_text(styled) == description
-	assert html.fragment_fromstring(styled, create_parent=True).xpath('.//span/text()') == ['8 of 20', '12 of 20']
+	assert html.fragment_fromstring(styled, create_parent=True).xpath('.//span/text()') == [
+		'8 of 20 cells', '12 of 20 cells']
 	assert visible_text(cyto_notation_lib.karyotype_html(reversed_target)) == reversed_target
 
 
@@ -99,6 +100,14 @@ def test_translocation_retains_the_chromosome_breakpoint_pairings() -> None:
 	assert disorders.describe("46,XX,t(22;9)(q11.2;q34)") == description
 	assert disorders.describe("46,XX,t(9;22)(q11.2;q34)") != description
 	assert "between Xp21 and 1q32" in disorders.describe("46,X,t(X;1)(p21;q32)")
+
+
+def test_colored_karyotype_description_keeps_chromosome_counts_with_units() -> None:
+	cells = cyto_notation_lib.parse_karyotype("46,XX,del(5)(p15.2)")
+	description = cyto_notation_lib.describe_karyotype(cells, styled=True)
+	spans = html.fragment_fromstring(description, create_parent=True).xpath('.//span/text()')
+	assert spans == ["46 chromosomes", "two X chromosomes", "deletion"]
+	assert visible_text(description) == cyto_notation_lib.describe_karyotype(cells)
 
 
 def test_parse_inversion_with_a_sex_chromosome_breakpoint() -> None:

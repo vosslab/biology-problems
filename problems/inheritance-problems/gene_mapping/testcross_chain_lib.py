@@ -51,7 +51,7 @@ def setup_html(cross: gene_map_class_lib.GeneMappingClass) -> str:
 	phenotypes = cross.get_phenotype_info()
 	if cross.num_genes_int == 3:
 		return (setup + '<div style="display: flex; flex-wrap: wrap; align-items: flex-start; '
-			'max-width: 880px; gap: 16px;">'
-			+ '<div style="flex: 1 1 365px; min-width: 0;">' + phenotypes + '</div>'
-			+ '<div>' + counts + '</div></div>')
+			'max-inline-size: 880px; gap: 16px;">'
+			+ '<div style="flex: 1 1 365px; min-inline-size: 0;">' + phenotypes + '</div>'
+			+ '<div style="max-inline-size: 100%;">' + counts + '</div></div>')
 	return setup + counts + phenotypes
