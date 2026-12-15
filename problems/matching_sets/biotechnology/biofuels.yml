@@ -3,7 +3,6 @@ key description: biofuel type
 keys description: biofuel types
 value description: description
 values description: descriptions
-question override: <p>Match each biofuel type with its description.</p>
 source: LECT06/djot/set4_chapter_13.djot, talking points 14-17
 learning_objective: Recognize the sources and production challenges of four types of biofuel.
 matching pairs:

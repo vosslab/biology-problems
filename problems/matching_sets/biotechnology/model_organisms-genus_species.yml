@@ -29,7 +29,6 @@ key description: scientific name
 keys description: scientific names
 value description: common name or group
 values description: common names or groups
-question override: Match each model organism to its familiar common name or broad biological group.
 
 matching pairs:
   Lambda phage:

@@ -1,9 +1,8 @@
 items to match per question: 5
 key description: potency of stem cells
 keys description: potencies of stem cells
-value description: description
-values description: descriptions
-question override: <p>Match each term with the range of cells a stem cell can make.</p>
+value description: description of a range of cell types
+values description: descriptions of ranges of cell types
 matching pairs:
   unipotent:
   - can make just one kind of cell, as some stem cells in the outer layer of skin do

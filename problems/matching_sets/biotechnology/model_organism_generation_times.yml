@@ -16,7 +16,6 @@ key description: model organism
 keys description: model organisms
 value description: approximate generation time
 values description: approximate generation times
-question override: Match each model organism to its approximate generation time.
 
 matching pairs:
   Escherichia coli:

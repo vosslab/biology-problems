@@ -12,6 +12,8 @@ import pprint
 import random
 import argparse
 
+import lxml.html
+
 import bptools
 from qti_package_maker.assessment_items import item_bank
 from qti_package_maker.engines.bbq_text_upload import read_package as bbq_read_package
@@ -32,11 +34,9 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 
 	list_of_complete_questions = []
 
-	#MAT TAB question text TAB answer text TAB matching text TAB answer two text TAB matching two text
-	#"Match each of the following <keys> with their corresponding <values>"
 	if yaml_data.get("question override") is None:
-		question = ("<p>Match each of the following {0} with their corresponding {1}.</p>".format(
-			yaml_data['keys description'], yaml_data['values description']))
+		question = (f"<p>For each numbered {yaml_data['value description']}, "
+			f"select the matching {yaml_data['key description']}.</p>")
 	else:
 		question = yaml_data.get("question override")
 	unused_choices = yaml_data.get('unused choices') or []
@@ -48,7 +48,6 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 		question += '<p><i>Note:</i> Some choices remain unused.</p>'
 	question = bptools.applyReplacementRulesToText(question, yaml_data.get('replacement_rules'))
 	print("")
-	#print("question", question)
 	global N
 
 	if num_choices is None:
@@ -61,10 +60,10 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 
 	exclude_pair_set = {tuple(sorted((a, b))) for a, b in exclude_pairs_list}
 
-	def _is_allowed(answers_list) -> bool:
+	def _is_allowed(keys: list[str]) -> bool:
 		if len(exclude_pair_set) == 0:
 			return True
-		answer_set = set(answers_list)
+		answer_set = set(keys)
 		for a, b in exclude_pair_set:
 			if a in answer_set and b in answer_set:
 				return False
@@ -75,36 +74,39 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 	while len(list_of_complete_questions) < QUESTIONS_PER_RUN and attempts < max_attempts:
 		attempts += 1
 		comb = tuple(sorted(random.sample(all_keys, num_choices)))
-		answers_list = list(comb)
-		if _is_allowed(answers_list) is False:
+		keys = list(comb)
+		if _is_allowed(keys) is False:
 			continue
-		random.shuffle(answers_list)
-		matching_list = []
-		for key in answers_list:
-			if isinstance(key, list):
-				key = random.choice(key)
+		random.shuffle(keys)
+		values = []
+		for key in keys:
 			value = matching_pairs_dict[key]
 			if isinstance(value, list):
 				value = random.choice(value)
-			matching_list.append(value)
-		matching_list.extend(unused_choices)
+			values.append(value)
+		prompts = bptools.applyReplacementRulesToList(values, yaml_data.get('replacement_rules'))
+		# Identical numbered prompts paired with different keys would have ambiguous answers.
+		if len({_visible_text(prompt) for prompt in prompts}) != len(prompts):
+			continue
+		choices = bptools.applyReplacementRulesToList(keys + unused_choices, yaml_data.get('replacement_rules'))
 		N += 1
-		answers_list = bptools.applyReplacementRulesToList(answers_list, yaml_data.get('replacement_rules'))
-		#answers_list = bptools.append_clear_font_space_to_list(answers_list)
-		matching_list = bptools.applyReplacementRulesToList(matching_list, yaml_data.get('replacement_rules'))
-		#matching_list = bptools.append_clear_font_space_to_list(matching_list)
-		complete_question = bptools.formatBB_MAT_Question(N, question, answers_list, matching_list)
+		complete_question = bptools.formatBB_YMATCH_Question(N, question, prompts, choices)
 		list_of_complete_questions.append(complete_question)
 
 	print('Generated {0} scenarios this run (attempts: {1})'.format(len(list_of_complete_questions), attempts))
 
-	# list_of_complete_questions = bptools.applyReplacementRulesToList(
-	#     list_of_complete_questions, yaml_data.get('replacement_rules'),
-	# )
 	return list_of_complete_questions
 
 #=======================
 #=======================
+def _visible_text(text: str) -> str:
+	fragment = lxml.html.fragment_fromstring(text, create_parent=True)
+	# Use content to distinguish diagram prompts with identical captions.
+	if fragment.xpath('.//img | .//svg | .//table | .//math'):
+		return text
+	return ' '.join(fragment.text_content().split())
+
+
 def parse_arguments():
 	parser = argparse.ArgumentParser(description='Process some integers.')
 	parser.add_argument('-f', '-y', '--file', metavar='<file>', type=str, dest='input_yaml_file',

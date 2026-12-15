@@ -1,11 +1,10 @@
 topic: clinical trial phases
 learning_objective: Match each trial phase with its main question.
 items to match per question: 5
-question override: Match each clinical trial phase with its main purpose.
 key description: clinical-trial phase
 keys description: clinical-trial phases
-value description: description
-values description: descriptions
+value description: description of a trial purpose
+values description: descriptions of trial purposes
 matching pairs:
   Phase 0:
   - uses a very small dose to see how the body handles the drug before regular dose studies

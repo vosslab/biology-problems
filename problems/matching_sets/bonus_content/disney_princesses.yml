@@ -11,8 +11,6 @@ key description: official Disney Princess character
 keys description: official Disney Princess characters
 value description: plot clue
 values description: plot clues
-question override: >-
-  <p>Bonus: Match each of the following official Disney Princess characters with their corresponding plot clues.</p>
 
 matching pairs:
   Snow White:

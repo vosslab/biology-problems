@@ -44,13 +44,11 @@
 - Widen the Fun Points speech bubble and reduce the space around its text and illustration.
 - Give the riddle bubble more of the canvas by reducing the locomotive and narrowing its column.
 - Crop mental-rotation SVGs to a shared canvas sized to the projected cubes.
-- Let matching banks use their keys as choices and use that orientation for Disney movie titles.
-- Make YAML matching keys the choices by default, with an explicit reverse orientation for
-  banks whose values are short or intentionally shared answers.
-- Document short keys and longer descriptions in the matching authoring guide and warn
-  when a key is longer than a description in the default orientation.
-- Restore the December 10 YMATCH generator and its key-to-prompt orientation.
-- Use the standard YMATCH directions for the Disney movie bank.
+- Use YAML values as numbered prompts and keys as lettered choices by default in YMATCH.
+  Keep automatic color on the keys and skip draws with duplicate numbered prompts.
+- Use generated matching directions wherever the key and value labels cover the instructions,
+  including the Disney Princess and MCU Avengers banks.
+- Use keys and values for YAML authoring and clarify how they map to the Disney print layout.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance
@@ -59,6 +57,9 @@
   REJECT and bold green FAIL to REJECT.
 - State the short dihybrid exam's null hypothesis as an expected 9:3:3:1 ratio in the table's
   phenotype order.
+- Let `gene_tree_matches_plus.py` use an explicit `-c/--num-choices` count with any difficulty preset.
+- Apply automatic color to YMATCH's lettered choices while preserving authored styling on its
+  numbered prompts.
 
 ## 2026-12-15
 

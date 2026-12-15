@@ -1,7 +1,7 @@
 #YAML file for Matching Questions
 
 items to match per question: 4
-# Use short keys and list their description variants below each key.
+# Use short keys and list their values below each key.
 
 
 #both singular and plural

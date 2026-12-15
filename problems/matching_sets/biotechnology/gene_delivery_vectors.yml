@@ -7,7 +7,6 @@ key description: gene-delivery vector
 keys description: gene-delivery vectors
 value description: description
 values description: descriptions
-question override: <p>Match each carrier with its description.</p>
 matching pairs:
   adenoviral vector:
   - delivers double-stranded DNA and can make cells produce a lot of protein for a short time

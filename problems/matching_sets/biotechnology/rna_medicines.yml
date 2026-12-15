@@ -5,9 +5,8 @@ source: 'LECT10 Set #5 Djot: set5_gene_therapy_05_08.djot, topic 8; set5_gene_th
 items to match per question: 5
 key description: nucleic-acid medicine
 keys description: nucleic-acid medicines
-value description: description
-values description: descriptions
-question override: <p>Match each nucleic acid medicine with what it does.</p>
+value description: description of a medicine function
+values description: descriptions of medicine functions
 matching pairs:
   mRNA:
   - gives cells a message they can read to make a protein

@@ -14,7 +14,6 @@ key description: historical biotechnology period
 keys description: historical biotechnology periods
 value description: milestone from that period
 values description: milestones from those periods
-question override: Match each biotechnology period to a milestone first developed during that period.
 
 matching pairs:
   Ancient times (before 1800):

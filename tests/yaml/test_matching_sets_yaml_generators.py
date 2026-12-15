@@ -1,5 +1,6 @@
 
 import random
+import re
 
 import bptools
 from lib_test_utils import import_from_repo_path
@@ -11,7 +12,7 @@ def test_yaml_make_match_sets_permuteMatchingPairs_exclude_pairs_and_replacement
 	def fake_format(N, question_text, answers_list, matching_list):
 		return f"MAT\t{N}\t{question_text}\t{answers_list}\t{matching_list}\n"
 
-	monkeypatch.setattr(bptools, "formatBB_MAT_Question", fake_format)
+	monkeypatch.setattr(bptools, "formatBB_YMATCH_Question", fake_format)
 	random.seed(0)
 
 	yaml_data = {
@@ -21,7 +22,9 @@ def test_yaml_make_match_sets_permuteMatchingPairs_exclude_pairs_and_replacement
 			"C": "gamma",
 		},
 		"keys description": "letters",
+		"key description": "letter",
 		"values description": "words",
+		"value description": "word",
 		"items to match per question": 2,
 		"exclude pairs": [("A", "B")],
 		"replacement_rules": {
@@ -41,16 +44,23 @@ def test_yaml_make_match_sets_permuteMatchingPairs_exclude_pairs_and_replacement
 	assert all("alpha" not in q for q in questions)
 
 
-def test_yaml_matching_auto_colors_keys_and_preserves_descriptions():
+def test_yaml_matching_uses_values_as_prompts_and_colors_key_choices():
 	module = import_from_repo_path('matching_sets/yaml_match_to_bbq.py')
 	bank = {
 		'keys description': 'titles',
+		'key description': 'title',
 		'values description': 'clues',
+		'value description': 'clue',
 		'matching pairs': {'Movie A': ['First clue'], 'Movie B': ['<em>Second clue</em>']},
 	}
 	item = module.permuteMatchingPairs(bank, num_choices=2)[0]
-	assert all('color:' in prompt for prompt in item.prompts_list)
-	assert set(item.choices_list) == {'First clue', '<em>Second clue</em>'}
+	assert 'For each numbered clue, select the matching title.' in item.question_text
+	assert set(item.prompts_list) == {'First clue', '<em>Second clue</em>'}
+	assert all('color:' in choice for choice in item.choices_list)
+	assert {prompt: re.sub(r'<[^>]+>', '', choice)
+		for prompt, choice in zip(item.prompts_list, item.choices_list, strict=True)} == {
+			'First clue': 'Movie A', '<em>Second clue</em>': 'Movie B',
+		}
 
 
 def test_yaml_make_which_one_multiple_choice_makeQuestions2_nonflip_and_flip(monkeypatch):

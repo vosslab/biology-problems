@@ -3,7 +3,6 @@ key description: site
 keys description: sites
 value description: remediation category
 values description: remediation categories
-question override: <p>Match each site with its remediation category from the talking points.</p>
 source: LECT06/djot/set4_chapter_12.djot, talking points 4-9
 learning_objective: Recognize the type of pollution associated with each site in the slides.
 matching pairs:

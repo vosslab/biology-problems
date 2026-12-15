@@ -8,8 +8,6 @@ key description: MCU Avenger
 keys description: MCU Avengers
 value description: cryptic clue
 values description: cryptic clues
-question override: >-
-  <p>Bonus: Match each of the following MCU Avengers with their corresponding cryptic clues.</p>
 
 matching pairs:
   Thor:

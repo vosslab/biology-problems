@@ -289,12 +289,7 @@ def _validate_matching_sets_yaml(yaml_path, doc):
 				)
 			)
 		else:
-			correct_choices = set()
-			for value in matching_pairs.values():
-				if isinstance(value, str):
-					correct_choices.add(value)
-				elif isinstance(value, list):
-					correct_choices.update(item for item in value if isinstance(item, str))
+			correct_choices = set(matching_pairs)
 			seen_unused = set()
 			for idx, item in enumerate(unused_choices, start=1):
 				if not isinstance(item, str) or item.strip() == "":

@@ -5,9 +5,8 @@ source: 'LECT10 Set #5 Djot: set5_cancer.djot, topics 30-31 and 33 (CAR Recognit
 items to match per question: 4
 key description: cancer treatment
 keys description: cancer treatments
-value description: description
-values description: descriptions
-question override: <p>Match each cancer treatment with how it works.</p>
+value description: description of a treatment mechanism
+values description: descriptions of treatment mechanisms
 matching pairs:
   CAR-T cells:
   - are T cells given a new receptor that recognizes a marker on tumor cells

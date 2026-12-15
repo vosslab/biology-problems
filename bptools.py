@@ -1242,42 +1242,51 @@ def formatBB_MA_Question(N: int, question_text: str, choices_list, answers_list,
 	return item_cls
 
 #=====================
+def _has_existing_color_markup(text: str | None) -> bool:
+	if text is None:
+		return False
+	return re.search(r'color\s*[:=]', str(text), flags=re.IGNORECASE) is not None
+
+def _color_matching_labels(labels: list) -> list[str]:
+	labels = [str(label) for label in labels]
+	if any(_has_existing_color_markup(p) for p in labels):
+		return labels
+
+	unique_sorted = sorted(set(labels), key=lambda s: s.casefold())
+	if len(unique_sorted) == 0:
+		return labels
+
+	from qti_package_maker.common import color_wheel
+	palette = list(color_wheel.dark_color_wheel.values())
+
+	# Use qti_package_maker's color-wheel selection logic, but make it deterministic
+	# by seeding from the label set (so the same label set gets the same colors).
+	seed_material = "\n".join(unique_sorted).encode("utf-8", errors="replace")
+	seed = zlib.crc32(seed_material) & 0xFFFFFFFF
+	random_state = random.getstate()
+	random.seed(seed)
+	try:
+		indices = color_wheel.get_indices_for_color_wheel(len(unique_sorted), len(palette))
+	finally:
+		random.setstate(random_state)
+
+	colors = [palette[i] for i in indices]
+	color_map = {label: colors[i] for i, label in enumerate(unique_sorted)}
+	return [colorHTMLText(label, color_map[label]) for label in labels]
+
 def formatBB_MAT_Question(N: int, question_text: str, prompts_list, choices_list):
-	def _has_existing_color_markup(text: str) -> bool:
-		if text is None:
-			return False
-		return re.search(r'color\s*[:=]', str(text), flags=re.IGNORECASE) is not None
+	return _format_matching_item(N, question_text, _color_matching_labels(prompts_list), choices_list)
 
-	def _maybe_color_prompts_deterministic(prompts_list_in):
-		prompts_text = [str(p) for p in prompts_list_in]
-		if any(_has_existing_color_markup(p) for p in prompts_text):
-			return prompts_text
 
-		unique_sorted = sorted(set(prompts_text), key=lambda s: s.casefold())
-		if len(unique_sorted) == 0:
-			return prompts_text
+def formatBB_YMATCH_Question(N: int, question_text: str, prompts_list: list,
+		choices_list: list) -> item_types.MATCH:
+	"""Keep authored styling on numbered prompts and color the lettered choices."""
+	return _format_matching_item(N, question_text, prompts_list, _color_matching_labels(choices_list))
 
-		from qti_package_maker.common import color_wheel
-		palette = list(color_wheel.dark_color_wheel.values())
 
-		# Use qti_package_maker's color-wheel selection logic, but make it deterministic
-		# by seeding from the prompt set (so the same prompt set gets the same colors).
-		seed_material = "\n".join(unique_sorted).encode("utf-8", errors="replace")
-		seed = zlib.crc32(seed_material) & 0xFFFFFFFF
-		random_state = random.getstate()
-		random.seed(seed)
-		try:
-			indices = color_wheel.get_indices_for_color_wheel(len(unique_sorted), len(palette))
-		finally:
-			random.setstate(random_state)
-
-		colors = [palette[i] for i in indices]
-		color_map = {prompt: colors[i] for i, prompt in enumerate(unique_sorted)}
-		return [colorHTMLText(p, color_map[p]) for p in prompts_text]
-
-	# deal with item classes
-	colored_prompts_list = _maybe_color_prompts_deterministic(prompts_list)
-	item_cls = item_types.MATCH(question_text, colored_prompts_list, choices_list)
+def _format_matching_item(N: int, question_text: str, prompts_list: list,
+		choices_list: list) -> item_types.MATCH:
+	item_cls = item_types.MATCH(question_text, prompts_list, choices_list)
 	item_cls.item_number = N
 	item_cls._validate()
 	# get format

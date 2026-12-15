@@ -44,28 +44,27 @@ If your goal is to test conceptual claims, misconception discrimination, or "whi
 Each YAML file defines:
 
 - A set of **keys** (short terms or titles)
-- A set of **descriptions**, stored as YAML values. Each question draws one description per key.
+- A list of **values** for each key (definitions, clues, or other matching text).
 - Optional rules that control wording, formatting, and "do not place these together" exclusions
 
 ### Required Top-Level Keys
 
-- `matching pairs`: a mapping from each key to its list of descriptions
+- `matching pairs`: a mapping from each key to its list of values
 - `key description` and `keys description`: singular and plural phrases for the key side
 - `value description` and `values description`: singular and plural phrases for the value side
 
 ## qti_package_maker Terminology (MATCH items)
 
-Internally, a matching question is represented as:
+YMATCH emits the two sides in this order:
 
-- `prompts_list`: the YAML keys, printed as numbered prompts.
-- `choices_list`: the selected descriptions, printed as lettered choices.
+- `prompts_list`: the selected YAML values, shown as numbered prompts.
+- `choices_list`: the YAML keys, shown as lettered choices in print and in newly generated practice questions.
 
-The Genetics Final's Disney bonus uses the movie-title keys as lettered choices and the
-plot descriptions as numbered prompts.
+The Genetics Final's Disney bonus uses movie titles as keys and plot clues as values.
 
 ## Deterministic Key Colors
 
-YMATCH automatically colors the YAML keys. Descriptions retain formatting supplied by the
+YMATCH automatically colors the YAML keys. Values retain formatting supplied by the
 author.
 
 - The same set of keys receives the same colors across draws.
@@ -74,7 +73,9 @@ author.
 ### Common Optional Top-Level Keys
 
 - `items to match per question`: how many key/value pairs appear in each matching question (default is `5` in the scripts)
-- `question override`: HTML/text that replaces the default question prompt
+- `question override`: HTML/text for essential instructions the key and value labels cannot
+  express. Prefer the default directions. Keep custom directions independent of the positions
+  of numbered prompts and lettered choices if the bank also generates PGML.
 - `replacement_rules`: a mapping of literal substring replacements (often used for coloring or consistent formatting)
 - `exclude pairs`: a list of 2-item lists like `[key_a, key_b]` to prevent those two keys from appearing in the same question. `null` means no exclusions. `exclude_pairs` is accepted as the same field. The list must be shorter than the list of keys. Do not add an exclude pair for every wording of one choice.
 - `distractor only`: Latin-style wrong answers used only by the which-one multiple-choice generators. These strings are never matching keys and never correct answers. They are ignored when the question is flipped to ask for a meaning. `null` means none.
@@ -104,9 +105,10 @@ matching pairs:
 Notes:
 
 - Each key must map to a YAML list (even if you only have one value).
-- For each generated question, the generator draws **one** description from each selected key's list.
-- Keep the key no longer than **each** of its descriptions:
-  `len(key) <= len(description)`. Count visible characters after stripping HTML markup,
+- For each generated question, the generator draws **one** value from each selected key's list.
+- YMATCH draws distinct values for the numbered prompts so that each has a single correct match.
+- Keep the key no longer than **each** of its values.
+  Use `len(key) <= len(value)` for visible characters after stripping HTML markup,
   decoding entities, and normalizing whitespace. The YAML checker warns about longer keys.
 - Values may contain HTML (for example `<sub>`, `<strong>`, `<p>`) and/or HTML entities (for example `&Delta;`).
 

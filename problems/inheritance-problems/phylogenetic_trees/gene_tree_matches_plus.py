@@ -338,7 +338,7 @@ def parse_arguments():
 		`num_choices`, and `question_type`.
 	"""
 	parser = bptools.make_arg_parser(description="Generate phylogenetic tree matching questions.")
-	parser = bptools.add_choice_args(parser, default=5)
+	parser = bptools.add_choice_args(parser, default=None)
 	parser = bptools.add_hint_args(parser)
 	parser = bptools.add_question_format_args(
 		parser,
@@ -379,20 +379,20 @@ def parse_arguments():
 
 	args = parser.parse_args()
 
+	if args.num_choices is None:
+		args.num_choices = {"medium": 6, "rigorous": 8}.get(args.difficulty, 5)
+
 	if args.difficulty == "easy":
-		args.num_choices = 5
 		if args.mode == "same":
 			args.num_leaves = 5
 		elif args.mode == "different":
 			args.num_leaves = 6
 	elif args.difficulty == "medium":
-		args.num_choices = 6
 		if args.mode == "same":
 			args.num_leaves = 6
 		elif args.mode == "different":
 			args.num_leaves = 7
 	elif args.difficulty == "rigorous":
-		args.num_choices = 8
 		args.num_leaves = 8
 
 	if args.num_leaves < 3:

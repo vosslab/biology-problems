@@ -16,7 +16,6 @@ key description: model-organism research concept
 keys description: model-organism research concepts
 value description: description
 values description: descriptions
-question override: Match each model-organism research concept to the correct description.
 
 matching pairs:
   Core purpose:

@@ -5,9 +5,8 @@ source: 'LECT10 Set #5 Djot: set5_stem_cells.djot, topics 25 and 27 (Different S
 items to match per question: 3
 key description: stem-cell source
 keys description: stem-cell sources
-value description: description
-values description: descriptions
-question override: <p>Match each type of stem cell with its source.</p>
+value description: description of a cell source
+values description: descriptions of cell sources
 matching pairs:
   embryonic stem cells:
   - come from the inner cell mass of an early embryo

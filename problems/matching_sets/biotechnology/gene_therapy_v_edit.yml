@@ -1,8 +1,8 @@
 items to match per question: 2
 key description: genetic treatment strategy
 keys description: genetic treatment strategies
-value description: description
-values description: descriptions
+value description: description of a treatment approach
+values description: descriptions of treatment approaches
 replacement_rules:
   # Original color rules retained for restoration:
   #   enzyme: '<span style="color: #935d00;">enzyme</span>' #LIGHT ORANGE
@@ -12,7 +12,6 @@ replacement_rules:
   #   treatment: '<span style="color: #076dad;">treatment</span>' #SKY BLUE
   gene addition: '<span style="color: #d40000;">gene&nbsp;addition</span>'
   genome editing: '<span style="color: #b74300;">genome&nbsp;editing</span>'
-question override: <p>Match each treatment approach with what it does.</p>
 matching pairs:
   gene addition:
   - giving airway cells a working copy of CFTR while leaving the old copy in place

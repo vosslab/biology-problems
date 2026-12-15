@@ -7,7 +7,6 @@ key description: genome-editing tool
 keys description: genome-editing tools
 value description: description
 values description: descriptions
-question override: <p>Match each gene-editing tool with its description.</p>
 matching pairs:
   zinc-finger nuclease (ZFN):
   - uses a group of small protein fingers to bind DNA and an enzyme to cut it

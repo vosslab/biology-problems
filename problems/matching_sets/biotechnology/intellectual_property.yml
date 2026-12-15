@@ -1,11 +1,10 @@
 topic: intellectual property and licensing
 learning_objective: Match trademark, copyleft, copyright, and patent to what each one does.
 items to match per question: 4
-question override: Match each term with the right or rule it describes.
 key description: term for intellectual property or licensing
 keys description: terms for intellectual property or licensing
-value description: description
-values description: descriptions
+value description: description of a right or rule
+values description: descriptions of rights or rules
 matching pairs:
   Trademark:
   - protects the brand name on a test kit so buyers can tell who made it

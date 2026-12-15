@@ -1,5 +1,9 @@
 """Keep the requested size of a gene-tree bank with repeated candidate topologies."""
 
+import sys
+
+import pytest
+
 import lib_test_utils
 
 
@@ -50,3 +54,17 @@ def test_same_tree_choices_fill_after_filtering_equivalent_topologies(monkeypatc
 	assert item is not None
 	assert len(set(item.choices_list)) == 4
 	assert item.choices_list.count(item.answer_text) == 1
+
+
+@pytest.mark.parametrize('flags, count', [
+	(['--medium'], 6),
+	(['--medium', '-c', '4'], 4),
+	(['--num-choices', '4', '--medium'], 4),
+])
+def test_medium_gene_tree_preset_respects_explicit_choice_count(monkeypatch, flags, count) -> None:
+	generator = lib_test_utils.import_from_repo_path(
+		'problems/inheritance-problems/phylogenetic_trees/gene_tree_matches_plus.py')
+	monkeypatch.setattr(sys, 'argv', ['gene_tree_matches_plus.py', *flags])
+	args = generator.parse_arguments()
+	assert args.num_choices == count
+	assert args.num_leaves == 6
