@@ -2,6 +2,7 @@
 
 import re
 import copy
+import random
 import numpy
 from collections import defaultdict
 
@@ -103,6 +104,46 @@ base_background_colors = {
 	'y': '#ffe3d2', # sienna
 	'z': '#f7e8fc', # indigo
 }
+
+# Pairs with similar leaf labels, sorted by taxon letter within each pair.
+EXCLUDED_TAXON_PAIRS = frozenset({
+	'ad', 'ap', 'av', 'ay', 'dp', 'dy', 'py',  # peach and adjacent gold
+	'bn',  # blue and periwinkle
+	'cj', 'cs', 'cv', 'js', 'jv', 'sv',  # gold and tan
+	'fr',  # red
+	'gq', 'gt', 'qt',  # teal and cyan
+	'hm',  # green
+	'io', 'oz', 'xz',  # pale purple and lavender
+	'lu', 'ux',  # pink and magenta
+})
+
+
+def sample_taxa(num_leaves: int, *, clear: bool = False) -> list[str]:
+	"""Draw an alphabetized set of taxa whose labels are distinct within the question."""
+	# Keep the existing clear-letter restriction used by the distance-matrix questions.
+	ambiguous_letters = 'giloqsuvz' if clear else ''
+	eligible = [taxon for taxon in fake_animals if taxon not in ambiguous_letters]
+	if not 0 <= num_leaves <= len(eligible):
+		raise ValueError(f'Invalid leaf count: {num_leaves}.')
+	random.shuffle(eligible)
+
+	def choose(candidates: list[str], remaining: int) -> list[str] | None:
+		if remaining == 0:
+			return []
+		for index in range(len(candidates) - remaining + 1):
+			taxon = candidates[index]
+			compatible = [other for other in candidates[index + 1:]
+				if ''.join(sorted((taxon, other))) not in EXCLUDED_TAXON_PAIRS]
+			tail = choose(compatible, remaining - 1)
+			if tail is not None:
+				return [taxon, *tail]
+		return None
+
+	taxa = choose(eligible, num_leaves)
+	if taxa is None:
+		raise ValueError(f'Could not choose {num_leaves} taxa with distinct label colors.')
+	return sorted(taxa)
+
 
 class GeneTreeOutput(object):
 	#==================================
@@ -449,7 +490,6 @@ class GeneTreeOutput(object):
 #====================================================================
 #====================================================================
 if __name__ == '__main__':
-	import random
 	import tl_definitions
 	all_tree_codes = list(tl_definitions.code_library.values())
 	tree_code = random.choice(all_tree_codes)

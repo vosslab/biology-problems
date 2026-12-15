@@ -21,6 +21,7 @@
 
 ### Behavior or Interface Changes
 
+- Exclude pairs of taxa with similar label colors from the same gene-tree question.
 - Match the recessive-phenotype heading size to the card text and reduce the gap below it.
 - Use Extra dark accents in cytogenetics questions and color count phrases with their units.
 - Lighten gene-tree leaf labels and matching distance-matrix header fills. Darken three label
@@ -35,6 +36,9 @@
   and stack the panels in narrow containers.
 - Reduce the Fun Points locomotive illustration to 75% of its previous size.
 - Connect the smoke to the locomotive chimney and trim the riddle artwork's canvas.
+- Widen the Fun Points speech bubble and reduce the space around its text and illustration.
+- Give the riddle bubble more of the canvas by reducing the locomotive and narrowing its column.
+- Crop mental-rotation SVGs to a shared canvas sized to the projected cubes.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

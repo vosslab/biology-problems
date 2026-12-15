@@ -7,6 +7,7 @@ bptools.allow_no_click_div = False
 bptools.allow_insert_hidden_terms = False
 
 from treelib import tl_lookup
+from treelib import tl_output
 
 debug = False
 DISTRACTOR_SAMPLE_SIZE = 1024
@@ -288,8 +289,7 @@ def write_question(N, args):
 	"""
 	if args.question_type != 'mc':
 		raise ValueError("Only multiple-choice format is supported.")
-	# Generate a sorted list of gene letters based on the number of leaves
-	sorted_taxa = sorted(bptools.generate_gene_letters(args.num_leaves))
+	sorted_taxa = tl_output.sample_taxa(args.num_leaves)
 
 	# Select one taxa order directly without constructing every permutation.
 	ordered_taxa = get_random_taxa_order(sorted_taxa)

@@ -3,6 +3,29 @@
 import lib_test_utils
 
 
+def test_taxon_sampler_excludes_similar_leaf_colors() -> None:
+	output = lib_test_utils.import_from_repo_path(
+		'problems/inheritance-problems/phylogenetic_trees/treelib/tl_output.py')
+	assert 'dy' in output.EXCLUDED_TAXON_PAIRS
+	assert 'sw' not in output.EXCLUDED_TAXON_PAIRS
+	for clear in (False, True):
+		for leaf_count in range(3, 9):
+			taxa = output.sample_taxa(leaf_count, clear=clear)
+			assert taxa == sorted(set(taxa)) and len(taxa) == leaf_count
+			assert all(not set(pair).issubset(taxa) for pair in output.EXCLUDED_TAXON_PAIRS)
+			if clear:
+				assert set(taxa).isdisjoint('giloqsuvz')
+
+
+def test_taxon_sampler_tries_another_leaf_when_pair_exclusions_block_the_first(monkeypatch) -> None:
+	output = lib_test_utils.import_from_repo_path(
+		'problems/inheritance-problems/phylogenetic_trees/treelib/tl_output.py')
+	monkeypatch.setattr(output, 'fake_animals', {key: output.fake_animals[key] for key in 'abw'})
+	monkeypatch.setattr(output, 'EXCLUDED_TAXON_PAIRS', frozenset({'ab', 'aw'}))
+	monkeypatch.setattr(output.random, 'shuffle', lambda candidates: None)
+	assert output.sample_taxa(2) == ['b', 'w']
+
+
 def test_same_tree_choices_fill_after_filtering_equivalent_topologies(monkeypatch) -> None:
 	generator = lib_test_utils.import_from_repo_path(
 		'problems/inheritance-problems/phylogenetic_trees/gene_tree_matches_plus.py')

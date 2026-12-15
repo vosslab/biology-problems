@@ -24,26 +24,26 @@ def render_riddle_svg(question: str) -> str:
 	"""Set the YAML riddle as editable speech, preserving verse and growing the bubble."""
 	lines = []
 	for verse_line in question.split('\n'):
-		lines.extend(textwrap.wrap(verse_line, width=36, break_on_hyphens=False) or [''])
-	bubble_height = max(148, 48 + 24 * len(lines))
-	bottom = 16 + bubble_height
+		lines.extend(textwrap.wrap(verse_line, width=46, break_on_hyphens=False) or [''])
+	bubble_height = max(112, 30 + 24 * len(lines))
+	bottom = 8 + bubble_height
 	xml.etree.ElementTree.register_namespace('', SVG_NAMESPACE)
 	root, elements = xml.etree.ElementTree.XMLID(ART_FILE.read_text())
-	height = max(int(root.attrib['height'].removesuffix('px')), bubble_height + 32)
+	height = max(int(root.attrib['height'].removesuffix('px')), bottom + 8)
 	root.set('height', f'{height}px')
 	root.set('viewBox', f'0 0 780 {height}')
 	elements['background'].set('height', str(height))
 	elements['train-description'].text = 'A sinister bottle-green steam locomotive asks: ' + question
-	elements['speech-bubble'].set('d', f'M346 16 H744 Q766 16 766 38 V{bottom - 22} '
-		f'Q766 {bottom} 744 {bottom} H346 Q324 {bottom} 324 {bottom - 22} '
-		'V134 L254 145 L324 103 V38 Q324 16 346 16 Z')
+	elements['speech-bubble'].set('d', f'M220 8 H752 Q774 8 774 30 V{bottom - 22} '
+		f'Q774 {bottom} 752 {bottom} H220 Q198 {bottom} 198 {bottom - 22} '
+		'V94 L151 97 L198 62 V30 Q198 8 220 8 Z')
 	text_group = elements['riddle-text']
 	for child in list(text_group):
 		text_group.remove(child)
-	first_baseline = 16 + (bubble_height - 24 * len(lines)) // 2 + 18
+	first_baseline = 8 + (bubble_height - 24 * len(lines)) // 2 + 18
 	for index, line in enumerate(lines):
 		label = xml.etree.ElementTree.SubElement(text_group, f'{{{SVG_NAMESPACE}}}text',
-			{'x': '348', 'y': str(first_baseline + 24 * index)})
+			{'x': '222', 'y': str(first_baseline + 24 * index)})
 		label.text = line
 	return xml.etree.ElementTree.tostring(root, encoding='unicode')
 

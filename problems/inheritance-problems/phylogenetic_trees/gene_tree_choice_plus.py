@@ -14,6 +14,7 @@ bptools.allow_insert_hidden_terms = False
 
 from treelib import tl_tools
 from treelib import tl_lookup
+from treelib import tl_output
 
 debug = True
 
@@ -444,10 +445,7 @@ def make_question(N: int, num_leaves: int, num_choices: int, include_hint=False)
 	"""
 	# Initialize the GeneTree object for tree generation and manipulation
 
-	# Generate taxa names (letters) with "clear" letters (excluding ambiguous ones like 'o' or 'i')
-	taxa_letters_str = bptools.generate_gene_letters(num_leaves, clear=True)
-	# Sort the taxa letters alphabetically
-	sorted_taxa = sorted(taxa_letters_str)
+	sorted_taxa = tl_output.sample_taxa(num_leaves, clear=True)
 
 	#===========================================
 	# FIND A PARTICULAR ORDER FOR THE TAXA

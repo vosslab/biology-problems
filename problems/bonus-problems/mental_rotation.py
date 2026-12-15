@@ -179,17 +179,20 @@ def render_svgs(reference: tuple, objects: list) -> list:
 	all_objects = [reference] + objects
 	bounds = [projected_bounds(cubes) for cubes in all_objects]
 	scale = min(28, *(min(194 / (x1-x0), 140 / (y1-y0)) for x0, y0, x1, y1 in bounds))
+	# Keep the same tight canvas for every object so they print at one scale.
+	width = math.ceil(max(x1 - x0 for x0, _, x1, _ in bounds) * scale) + 4
+	height = math.ceil(max(y1 - y0 for _, y0, _, y1 in bounds) * scale) + 4
 	panels = []
 	for index, cubes in enumerate(all_objects):
 		label = 'Reference' if index == 0 else 'Candidate'
-		panel = '<svg xmlns="http://www.w3.org/2000/svg" width="220px" height="180px" '
-		panel += 'viewBox="0 0 220 180" role="img" aria-labelledby="title description">'
+		panel = f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}px" height="{height}px" '
+		panel += f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">'
 		panel += f'<title id="title">{label} cube object</title>'
 		panel += '<desc id="description">Equal cubes in orthographic isometric projection with grayscale faces.</desc>'
 		if index == 0:
 			panel += '<metadata>' + json.dumps({'cubes': all_objects}) + '</metadata>'
-		panel += '<rect width="220" height="180" fill="#fff"/>'
-		panel += render_object(cubes, 'cube-object', (110, 90), scale)
+		panel += f'<rect width="{width}" height="{height}" fill="#fff"/>'
+		panel += render_object(cubes, 'cube-object', (width / 2, height / 2), scale)
 		panels.append(panel + '</svg>')
 	return panels
 

@@ -7,6 +7,8 @@ materials named below. Reuse each assignment in related figures, labels, tables,
 
 Use the same label colors on tree leaves and matching distance-matrix headers. Use Extra light
 fills, with White tints for taxa that share a hue family. Pair each fill with dark text.
+Exclude pairs whose label colors are too similar to appear in the same question. Keep each
+selected taxon's colors consistent across the reference tree and choices.
 
 ## Chromosome alterations
 
