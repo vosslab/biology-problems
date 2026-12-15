@@ -15,7 +15,9 @@ def make_chain() -> bpq_chains.writer.QuestionChain:
 	mapping = tetrad_map_class_lib.TetradMappingClass(2, debug=False)
 	mapping.setup_question()
 	tetrads = mapping.progeny_tetrads_count_dict
-	tetrad_chain_lib.vary_parental_count(tetrads, mapping.tetrads_by_class['pd'])
+	distance = mapping.distances_dict[(1, 2)]
+	if not tetrad_chain_lib.vary_parental_count(tetrads, mapping.tetrads_by_class['pd'], [distance]):
+		raise ValueError('Could not draw a fractional two-gene tetrad distance')
 	total = sum(tetrads.values())
 	first, second = mapping.parental_genotypes_tuple
 	setup = (

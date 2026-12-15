@@ -22,13 +22,15 @@ PD, NPD, TT = range(len(CLASS_CODES))
 def draw_counts(genes: str, parent: str) -> dict:
 	"""Draw a usable six-set table from the usual moderate interval range."""
 	order = genemaplib.get_random_gene_order(genes)
+	parental_tetrad = tetradlib.make_ditype_from_genotype_str(parent, genes)
 	triplets = [sorted(values) for values in genemaplib.get_all_distance_triplets(msg=False)]
 	pool = [values for values in triplets if values[1] <= 24 and len(set(values)) == 3]
 	random.shuffle(pool)
 	for distances in pool:
 		total = genemaplib.get_general_progeny_size(distances) * 3
 		counts = tetradlib.generate_progeny_counts(parent, order, distances, total, genes)
-		if tetradlib.check_if_progeny_counts_are_valid(counts):
+		if (tetradlib.check_if_progeny_counts_are_valid(counts)
+				and tetrad_chain_lib.vary_parental_count(counts, parental_tetrad, distances)):
 			return counts
 	raise ValueError('Could not draw a usable three-gene tetrad table')
 
@@ -62,7 +64,6 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 	parent = random.choice(genemaplib.generate_genotypes(genes))
 	tetrads = draw_counts(genes, parent)
 	parental_tetrad = tetradlib.make_ditype_from_genotype_str(parent, genes)
-	tetrad_chain_lib.vary_parental_count(tetrads, parental_tetrad)
 	other_parent = genemaplib.invert_genotype(parent, genes)
 	total = sum(tetrads.values())
 	locus_pairs = list(itertools.combinations(range(len(genes)), 2))

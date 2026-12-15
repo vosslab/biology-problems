@@ -83,13 +83,13 @@ def test_tetrad_chain_distance_choices_vary_counts_in_the_supplied_equation() ->
 		document = lxml.html.fragment_fromstring(choice, create_parent=True)
 		tt_text, npd_text = document.xpath('.//strong/text()')
 		prefix = f'(\u00bd \u00d7 {tt_text} + 3 \u00d7 {npd_text}) \u00f7 5,454 \u00d7 100 \u2248 '
-		match = re.fullmatch(re.escape(prefix) + r'(\d+\.\d{2}) cM', document.text_content())
+		match = re.fullmatch(re.escape(prefix) + r'(\d+\.\d) cM', document.text_content())
 		assert match is not None
 		tt, npd = (tuple(int(count.replace(',', '')) for count in re.findall(r'[\d,]+', term))
 			for term in (tt_text, npd_text))
 		assert set(tt + npd) <= worksheet_counts
 		inputs.add((tt, npd))
-		assert float(match[1]) == pytest.approx((sum(tt) / 2 + 3 * sum(npd)) / 5454 * 100, abs=0.005)
+		assert float(match[1]) == pytest.approx((sum(tt) / 2 + 3 * sum(npd)) / 5454 * 100, abs=0.05)
 		if choice == answer:
 			assert tt_text == '(1,176 + 1,710)'
 			assert npd_text == '(27 + 120)'

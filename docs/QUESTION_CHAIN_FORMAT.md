@@ -65,8 +65,8 @@ The generator defaults to four genes. The Genetics Final task passes `-g 6`.
 Use `-e` or `--short-exam` on chain generators that offer a short exam.
 Generators enable this option by passing `short_exam_help` to `make_chain_parser()`.
 
-Both fly testcross chains and both tetrad chains use fractional distance answers.
-Fly testcross choices show map distances in cM to one decimal place. Tetrad choices use two.
+Both fly testcross chains and both tetrad chains use fractional distance answers and show
+map distances in cM to one decimal place.
 
 The short exam from `three_gene_tetrad_chain.py` has 10 questions.
 The worksheet fills in the tetrad classes for two gene pairs and asks students to classify the

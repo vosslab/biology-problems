@@ -2,10 +2,10 @@
 
 # Standard Library
 import random
+from fractions import Fraction
 
 # Local Repo Modules
 import bptools
-import tetrad_solver_lib
 import tetradlib
 
 
@@ -21,11 +21,17 @@ DISTANCE_FORMULA = (
 
 
 #============================================
-def vary_parental_count(tetrads: dict[tuple, int], parental_tetrad: tuple) -> None:
-	"""Vary the total while retaining the order of the pairwise distances."""
+def vary_parental_count(tetrads: dict[tuple, int], parental_tetrad: tuple, distances: list[int]) -> bool:
+	"""Vary the total so the displayed distances have nonzero tenths digits."""
 	total = sum(tetrads.values())
-	# Adding 0.5% to 1% to PD shifts the whole-number estimates off integer values.
-	tetrads[parental_tetrad] += random.randint((total + 199) // 200, total // 100)
+	# Adding only parental tetrads changes the denominator equally for all pairs.
+	additions = list(range((total + 199) // 200, total // 25 + 1))
+	random.shuffle(additions)
+	for extra in additions:
+		if all(round(Fraction(distance * total, total + extra), 1).denominator != 1 for distance in distances):
+			tetrads[parental_tetrad] += extra
+			return True
+	return False
 
 
 #============================================
@@ -54,12 +60,12 @@ def distance_choices(tt_sets: list[int], npd_sets: list[int], pd_sets: list[int]
 
 	options = {}
 	for tt, npd in count_pairs:
-		distance = tetrad_solver_lib.calculate_distance_from_counts(sum(tt), sum(npd), total)
-		rounded = round(distance, 2)
+		distance = Fraction(50 * sum(tt) + 300 * sum(npd), total)
+		rounded = round(distance, 1)
 		numerator = (f'&frac12; &times; <strong>{format_set_counts(tt)}</strong> '
 			f'+ 3 &times; <strong>{format_set_counts(npd)}</strong>')
 		formula = bptools.colorHTMLText(f'({numerator}) &divide; {total:,} &times; 100', '666666')
-		choice = f'{formula} &asymp; {rounded:.2f} cM'
+		choice = f'{formula} &asymp; {float(rounded):.1f} cM'
 		options.setdefault(rounded, choice)
 	correct, *wrong = options
 	selected = sorted(random.sample(wrong, min(3, len(wrong))) + [correct])

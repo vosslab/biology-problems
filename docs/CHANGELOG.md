@@ -21,6 +21,7 @@
 
 ### Behavior or Interface Changes
 
+- Show tetrad chain map distances to one decimal place and keep the correct choices fractional.
 - Set ordered-tetrad distance choices at full text size, with selected ascus counts in bold
   and the shared calculations in Dark gray.
 - Put the bold tetrad set label and count on one line beneath each ascus illustration.

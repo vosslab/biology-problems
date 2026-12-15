@@ -139,15 +139,15 @@ def test_interference_choices_keep_one_denominator_when_rounded_results_coincide
 	assert all(choice.xpath('.//span[@style="color: #666666;"]/text()') == ['20,472'] for choice in choices)
 
 
-@pytest.mark.parametrize(('script', 'kwargs', 'distance_count', 'precision'), [
-	('two_point_testcross_chain', {}, 1, 1),
-	('three_point_testcross_chain', {}, 3, 1),
-	('three_point_testcross_chain', {'short_exam': True}, 1, 1),
-	('two_gene_tetrad_chain', {}, 1, 2),
-	('three_gene_tetrad_chain', {}, 3, 2),
-	('three_gene_tetrad_chain', {'short_exam': True}, 3, 2),
+@pytest.mark.parametrize(('script', 'kwargs', 'distance_count'), [
+	('two_point_testcross_chain', {}, 1),
+	('three_point_testcross_chain', {}, 3),
+	('three_point_testcross_chain', {'short_exam': True}, 1),
+	('two_gene_tetrad_chain', {}, 1),
+	('three_gene_tetrad_chain', {}, 3),
+	('three_gene_tetrad_chain', {'short_exam': True}, 3),
 ])
-def test_gene_mapping_chains_use_fractional_keys_and_uniform_precision(script, kwargs, distance_count, precision):
+def test_gene_mapping_chains_use_fractional_keys_and_uniform_precision(script, kwargs, distance_count):
 	generator = import_from_repo_path(f'problems/inheritance-problems/gene_mapping/{script}.py')
 	distance_items = [part for part in generator.make_chain(**kwargs).parts if hasattr(part, 'answer_text')
 		and part.answer_text.endswith(' cM') and 'map distance' in part.question_text]
@@ -157,7 +157,7 @@ def test_gene_mapping_chains_use_fractional_keys_and_uniform_precision(script, k
 		for choice in item.choices_list:
 			calculation = lxml.html.fragment_fromstring(choice, create_parent=True).text_content()
 			assert '\u2248' in calculation
-			result = re.search(rf'\d+\.(\d{{{precision}}}) cM$', calculation)
+			result = re.search(r'\d+\.(\d) cM$', calculation)
 			assert result is not None
 			distances.add(result[0])
 			if choice == item.answer_text:
