@@ -5,6 +5,7 @@ import argparse
 import itertools
 from fractions import Fraction
 
+import lxml.html
 import pytest
 import lib_test_utils
 
@@ -66,6 +67,26 @@ def test_two_trait_scenarios_require_both_traits_and_match_gamete_counts():
 	assert len(pools) > 1
 	assert all(scenarios and all(s[-1] == probability for s in scenarios)
 		for probability, scenarios in pools.items())
+
+
+def test_two_trait_question_names_parents_in_family_clues(monkeypatch):
+	module = lib_test_utils.import_from_repo_path(
+		"problems/inheritance-problems/dominant_and_X-linked_recessive_variations.py")
+	monkeypatch.setattr(module.cross_table, 'choose_student_names', lambda count: ['Adam', 'Nicole'])
+	monkeypatch.setattr(module, 'generate_scenario',
+		lambda: (('Aa', 'Aa'), ('XAY', 'XAXa'), 'only_xlr', 'sons', Fraction(1, 8)))
+	monkeypatch.setattr(module, 'random', random.Random(0))
+	item = module.write_question(1, argparse.Namespace())
+	document = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
+	assert document.xpath('.//span[@style="color: #043e62;"]/text()') == ['Adam (\u2642)', 'sons']
+	assert document.xpath('.//span[@style="color: #660033;"]/text()') == ['Nicole (\u2640)']
+	stem = document.text_content()
+	assert "Nicole's father has" in stem
+	assert "Nicole's mother has" in stem
+	paragraphs = document.xpath('./p')
+	assert all('The disorder affects' in paragraph.text_content() for paragraph in paragraphs[:2])
+	assert document.xpath('./p/em')[0].text_content().startswith('Reminder: ')
+	assert item.answer_text == '1/8, 12.5%'
 
 
 @pytest.mark.parametrize("female, male, daughter_fraction", [

@@ -6,6 +6,7 @@ import itertools
 from fractions import Fraction
 
 import bptools
+import cross_table
 import disorderlib
 
 
@@ -38,13 +39,8 @@ GROUP_TYPES = ('sons', 'daughters', 'children')
 
 XLR_COLOR = '#603c00'
 AD_COLOR = '#460a5c'
-MALE_COLOR = '076dad'
-FEMALE_COLOR = 'cc0066'
-
-MAN = bptools.colorHTMLText('man (&male;)', MALE_COLOR)
-WOMAN = bptools.colorHTMLText('woman (&female;)', FEMALE_COLOR)
-FATHER = bptools.colorHTMLText('father (&male;)', MALE_COLOR)
-MOTHER = bptools.colorHTMLText('mother (&female;)', FEMALE_COLOR)
+MALE_COLOR = '043e62'
+FEMALE_COLOR = '660033'
 
 
 #=====================
@@ -97,50 +93,48 @@ def probability_for_event(event, group, ad_genotypes, xlr_genotypes):
 
 
 #=====================
-def ad_person_sentence(role, genotype, disorder_short_name, unaffected_phenotype):
+def ad_person_sentence(name, genotype, disorder_short_name, unaffected_phenotype):
 	if genotype == 'Aa':
-		parent = random.choice((FATHER, MOTHER))
+		parent = random.choice(('father', 'mother'))
 		sentence = (
-			f'The {role} has {disorder_short_name}. '
-			f'The {parent} of the {role} has {unaffected_phenotype}.'
+			f'{name} has {disorder_short_name}. '
+			f"{name}'s {parent} has {unaffected_phenotype}."
 		)
 	else:
-		sentence = f'The {role} has {unaffected_phenotype}.'
+		sentence = f'{name} has {unaffected_phenotype}.'
 	return sentence
 
 
 #=====================
-def ad_story(ad_genotypes, disorder_short_name, unaffected_phenotype):
-	man_genotype, woman_genotype = ad_genotypes
-	story = ' '.join([
-		ad_person_sentence(MAN, man_genotype, disorder_short_name, unaffected_phenotype),
-		ad_person_sentence(WOMAN, woman_genotype, disorder_short_name, unaffected_phenotype),
-	])
+def ad_story(names, ad_genotypes, disorder_short_name, unaffected_phenotype):
+	story = ' '.join(ad_person_sentence(name, genotype, disorder_short_name, unaffected_phenotype)
+		for name, genotype in zip(names, ad_genotypes, strict=True))
 	return story
 
 
 #=====================
-def xlr_story(xlr_genotypes, disorder_short_name, unaffected_phenotype):
+def xlr_story(names, xlr_genotypes, disorder_short_name, unaffected_phenotype):
+	man_name, woman_name = names
 	man_genotype, woman_genotype = xlr_genotypes
 	lines = []
 	if man_genotype == 'XaY':
-		lines.append(f'The {MAN} has {disorder_short_name}.')
+		lines.append(f'{man_name} has {disorder_short_name}.')
 	else:
-		lines.append(f'The {MAN} has {unaffected_phenotype}.')
+		lines.append(f'{man_name} has {unaffected_phenotype}.')
 	if woman_genotype == 'XAXa':
 		# Her phenotype and affected father let students infer her carrier genotype.
 		lines.append(
-			f'The {WOMAN} has {unaffected_phenotype}. '
-			f'The {FATHER} of the {WOMAN} has {disorder_short_name}.'
+			f'{woman_name} has {unaffected_phenotype}. '
+			f"{woman_name}'s father has {disorder_short_name}."
 		)
 	elif woman_genotype == 'XaXa':
 		lines.append(
-			f'The {WOMAN} has {disorder_short_name}; her father has {disorder_short_name} as well.'
+			f"{woman_name} and {woman_name}'s father both have {disorder_short_name}."
 		)
 	else:
 		# Phenotype alone cannot distinguish a carrier from a non-carrier.
 		lines.append(
-			f'The {WOMAN} has {unaffected_phenotype}. '
+			f'{woman_name} has {unaffected_phenotype}. '
 			f'Genetic testing shows she is not a carrier for {disorder_short_name}.'
 		)
 	story = ' '.join(lines)
@@ -163,9 +157,9 @@ def event_phrase(event, xlr_short_name, ad_short_name, xlr_unaffected, ad_unaffe
 #=====================
 def group_phrase(group):
 	if group == 'sons':
-		return bptools.colorHTMLText('sons (&male;)', MALE_COLOR)
+		return bptools.colorHTMLText('sons', MALE_COLOR)
 	if group == 'daughters':
-		return bptools.colorHTMLText('daughters (&female;)', FEMALE_COLOR)
+		return bptools.colorHTMLText('daughters', FEMALE_COLOR)
 	sons = bptools.colorHTMLText('sons', MALE_COLOR)
 	daughters = bptools.colorHTMLText('daughters', FEMALE_COLOR)
 	return f'children ({sons} and {daughters} equally likely)'
@@ -213,6 +207,9 @@ def write_question(N, args):
 	AD_unaffected = AD_disorder_dict['unaffected phenotype']
 
 	ad_genotypes, xlr_genotypes, event, group, prob = generate_scenario()
+	names = cross_table.choose_student_names(2)
+	man = bptools.colorHTMLText(f'{names[0]} (&male;)', MALE_COLOR)
+	woman = bptools.colorHTMLText(f'{names[1]} (&female;)', FEMALE_COLOR)
 
 	# Keep background details neutral, with a small gap before the family scenario.
 	background_text = '<p style="margin: 0;">'
@@ -220,12 +217,11 @@ def write_question(N, args):
 	background_text += '<p style="margin: 0 0 0.75em;">'
 	background_text += color_description_heading(AD_description, AD_COLOR) + '</p>'
 
-	# Group the family facts by disease and give the final question its own paragraph.
 	paragraph_start = '<p style="margin: 0 0 0.75em;">'
 	question_text = background_text + paragraph_start
-	question_text += f'A {MAN} and a {WOMAN} are planning a family. '
-	question_text += xlr_story(xlr_genotypes, XLR_short_name, XLR_unaffected) + '</p>'
-	question_text += paragraph_start + ad_story(ad_genotypes, AD_short_name, AD_unaffected) + '</p>'
+	question_text += f'{man} and {woman} are planning a family. '
+	question_text += xlr_story(names, xlr_genotypes, XLR_short_name, XLR_unaffected) + '</p>'
+	question_text += paragraph_start + ad_story(names, ad_genotypes, AD_short_name, AD_unaffected) + '</p>'
 	question_text += (
 		f'<p style="margin: 0;"><em>Reminder: {XLR_short_name} is {XLR_disorder_dict["type"]} '
 		f'and {AD_short_name} is {AD_disorder_dict["type"]}.</em></p>'

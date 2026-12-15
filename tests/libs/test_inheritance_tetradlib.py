@@ -81,7 +81,13 @@ def test_tetrad_chain_distance_choices_vary_counts_in_the_supplied_equation() ->
 	inputs = set()
 	for choice in choices:
 		document = lxml.html.fragment_fromstring(choice, create_parent=True)
-		tt_text, npd_text = document.xpath('.//strong/text()')
+		tt_operand, npd_operand = document.xpath('./strong/span')
+		tt_text, npd_text = tt_operand.text_content(), npd_operand.text_content()
+		assert tt_operand.get('style') == 'color: #460a5c;'
+		assert npd_operand.get('style') == 'color: #004f00;'
+		assert document.xpath('./span[@style="color: #666666;"]/text()') == [
+			'(\u00bd \u00d7', '+ 3 \u00d7', ') \u00f7 5,454 \u00d7 100',
+		]
 		prefix = f'(\u00bd \u00d7 {tt_text} + 3 \u00d7 {npd_text}) \u00f7 5,454 \u00d7 100 \u2248 '
 		match = re.fullmatch(re.escape(prefix) + r'(\d+\.\d) cM', document.text_content())
 		assert match is not None

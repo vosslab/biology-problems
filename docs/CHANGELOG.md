@@ -21,6 +21,9 @@
 
 ### Behavior or Interface Changes
 
+- Use student names in the two-trait family clues and Extra dark colors for the parental
+  and offspring sex labels.
+- Use Extra dark tetrad class colors for bold worksheet counts and Dark gray for fixed equation terms.
 - Show tetrad chain map distances to one decimal place and keep the correct choices fractional.
 - Set ordered-tetrad distance choices at full text size, with selected ascus counts in bold
   and the shared calculations in Dark gray.

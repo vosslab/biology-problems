@@ -58,14 +58,18 @@ def distance_choices(tt_sets: list[int], npd_sets: list[int], pd_sets: list[int]
 	if len(npd_sets) > 1:
 		count_pairs.extend((tt_sets, npd_sets[:i] + npd_sets[i+1:]) for i in range(len(npd_sets)))
 
+	tt_coefficient = bptools.colorHTMLText('(&frac12; &times;', '666666')
+	npd_coefficient = bptools.colorHTMLText('+ 3 &times;', '666666')
+	scale = bptools.colorHTMLText(f') &divide; {total:,} &times; 100', '666666')
 	options = {}
 	for tt, npd in count_pairs:
 		distance = Fraction(50 * sum(tt) + 300 * sum(npd), total)
 		rounded = round(distance, 1)
-		numerator = (f'&frac12; &times; <strong>{format_set_counts(tt)}</strong> '
-			f'+ 3 &times; <strong>{format_set_counts(npd)}</strong>')
-		formula = bptools.colorHTMLText(f'({numerator}) &divide; {total:,} &times; 100', '666666')
-		choice = f'{formula} &asymp; {float(rounded):.1f} cM'
+		tt_text = bptools.colorHTMLText(format_set_counts(tt), tetradlib.CLASS_COLORS['TT'])
+		npd_text = bptools.colorHTMLText(format_set_counts(npd), tetradlib.CLASS_COLORS['NPD'])
+		choice = (f'{tt_coefficient} <strong>{tt_text}</strong> '
+			f'{npd_coefficient} <strong>{npd_text}</strong>{scale} '
+			f'&asymp; {float(rounded):.1f} cM')
 		options.setdefault(rounded, choice)
 	correct, *wrong = options
 	selected = sorted(random.sample(wrong, min(3, len(wrong))) + [correct])
