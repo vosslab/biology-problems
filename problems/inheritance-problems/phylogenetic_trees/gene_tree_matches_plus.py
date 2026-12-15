@@ -379,21 +379,25 @@ def parse_arguments():
 
 	args = parser.parse_args()
 
-	if args.num_choices is None:
-		args.num_choices = {"medium": 6, "rigorous": 8}.get(args.difficulty, 5)
-
 	if args.difficulty == "easy":
 		if args.mode == "same":
 			args.num_leaves = 5
 		elif args.mode == "different":
 			args.num_leaves = 6
 	elif args.difficulty == "medium":
+		if args.num_choices is None:
+			args.num_choices = 6
 		if args.mode == "same":
 			args.num_leaves = 6
 		elif args.mode == "different":
 			args.num_leaves = 7
 	elif args.difficulty == "rigorous":
+		if args.num_choices is None:
+			args.num_choices = 8
 		args.num_leaves = 8
+
+	if args.num_choices is None:
+		args.num_choices = 5
 
 	if args.num_leaves < 3:
 		raise ValueError("Program requires a minimum of three (3) leaves to work")
