@@ -1,6 +1,9 @@
 import os
 import sys
 
+import lxml.html
+import pytest
+
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SEQ_DIR = os.path.join(ROOT_DIR, 'problems', 'molecular_biology-problems')
 if SEQ_DIR not in sys.path:
@@ -58,6 +61,27 @@ def test_num_choices_cli_default_and_option(monkeypatch):
 
 	monkeypatch.setattr(sys, 'argv', ['complementary_sequences.py', '--mc'])
 	assert complementary_sequences.parse_arguments().num_choices == 5
+
+
+@pytest.mark.parametrize(('flag', 'aligned'), [('--aligned', True), ('--not-aligned', False)])
+def test_prime_mc_alignment_controls_display_and_key(monkeypatch, flag, aligned):
+	sequence = 'ACGTCAGTA'
+	monkeypatch.setattr(seqlib, 'makeSequence', lambda seqlen: sequence)
+	monkeypatch.setattr(sys, 'argv', ['complementary_sequences.py', '--prime', flag])
+	args = complementary_sequences.parse_arguments()
+	question = complementary_sequences.write_question(1, args)
+
+	def read_strand(markup):
+		document = lxml.html.fragment_fromstring(markup, create_parent=True)
+		cells = [cell.strip() for cell in document.xpath('.//table/tr/td//text()') if cell.strip()]
+		return cells[0][0], ''.join(cells[1:-1]).replace(',', '')
+
+	question_prime, displayed_sequence = read_strand(question.question_text)
+	answer_prime, answer_sequence = read_strand(question.answer_text)
+	assert {read_strand(choice)[0] for choice in question.choices_list} == {answer_prime}
+	assert (question_prime != answer_prime) == aligned
+	expected = displayed_sequence.translate(str.maketrans('ACGT', 'TGCA'))
+	assert answer_sequence == (expected if aligned else expected[::-1])
 
 
 if __name__ == '__main__':

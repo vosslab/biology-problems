@@ -48,7 +48,7 @@ def write_question(number: int, args: argparse.Namespace) -> object:
 		chromosome2.fragment1, chromosome2.fragment2)
 	for fragment, color in zip(fragments, colors):
 		fragment.rgb_color = f'#{color}'
-	candidates, answer = lettertranslib.make_choices(chromosome1, chromosome2)
+	candidates, answer = lettertranslib.make_choices(chromosome1, chromosome2, args.num_choices)
 	choices = [visuallib.format_gamete_choice('', [draw_chromosome(candidate)])
 		for candidate in candidates]
 	answer_text = choices[candidates.index(answer)]

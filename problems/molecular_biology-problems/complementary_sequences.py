@@ -142,11 +142,14 @@ def prime_fib_answers(answer_seq):
 
 #============================
 #============================
-def write_prime_fib_question(N, seqlen):
+def write_prime_fib_question(N, seqlen, alignment_mode=None):
 	#============================
 	question_seq = seqlib.makeSequence(seqlen)
 	answer_seq = prime_answer_sequence(question_seq)
-	if random.randint(1,2) == 1:
+	if alignment_mode is None:
+		alignment_mode = random.choice(('aligned', 'not-aligned'))
+	# Fill-in-the-blank answers are always written 5' to 3'.
+	if alignment_mode == 'not-aligned':
 		question_table = seqlib.Single_Strand_Table(question_seq, fivetothree=True)
 	else:
 		question_table = seqlib.Single_Strand_Table(seqlib.flip(question_seq), fivetothree=False)
@@ -167,22 +170,16 @@ def write_prime_fib_question(N, seqlen):
 #============================
 #============================
 #============================
-def write_prime_mc_question(N, seqlen, num_choices=5):
+def write_prime_mc_question(N, seqlen, num_choices=5, alignment_mode=None):
 	#============================
 	question_seq = seqlib.makeSequence(seqlen)
-	#sequence will be 5' -> 3'
-	if random.randint(1,2) == 1:
-		question_table = seqlib.Single_Strand_Table(question_seq)
-	else:
-		question_table = seqlib.Single_Strand_Table(seqlib.flip(question_seq), fivetothree=False)
+	question_fivetothree = random.choice((True, False))
+	display_question = question_seq if question_fivetothree else seqlib.flip(question_seq)
+	question_table = seqlib.Single_Strand_Table(display_question, question_fivetothree)
 
-	#sequence will be 5' -> 3'
-	#answer_seq = seqlib.complement(question_seq)
-
-	if random.randint(1,2) == 1:
-		choice_fivetothree = True
-	else:
-		choice_fivetothree = False
+	if alignment_mode is None:
+		alignment_mode = random.choice(('aligned', 'not-aligned'))
+	choice_fivetothree = not question_fivetothree if alignment_mode == 'aligned' else question_fivetothree
 
 	answer_seq = prime_answer_sequence(question_seq)
 	if choice_fivetothree is True:
@@ -231,7 +228,7 @@ def write_prime_mc_question(N, seqlen, num_choices=5):
 #============================
 #============================
 #============================
-def choose_question(N, seqlen, question_type, direction_mode, num_choices=5):
+def choose_question(N, seqlen, question_type, direction_mode, num_choices=5, alignment_mode=None):
 	if direction_mode == "directionless":
 		if question_type == 'fib':
 			return write_directionless_fib_question(N, seqlen)
@@ -239,9 +236,9 @@ def choose_question(N, seqlen, question_type, direction_mode, num_choices=5):
 			return write_directionless_mc_question(N, seqlen, num_choices)
 	elif direction_mode == "prime":
 		if question_type == 'fib':
-			return write_prime_fib_question(N, seqlen)
+			return write_prime_fib_question(N, seqlen, alignment_mode)
 		elif question_type == 'mc':
-			return write_prime_mc_question(N, seqlen, num_choices)
+			return write_prime_mc_question(N, seqlen, num_choices, alignment_mode)
 	print(f"question_type={question_type}")
 	print(f"direction_mode={direction_mode}")
 	raise ValueError("Invalid direction_mode or question_type.")
@@ -251,7 +248,7 @@ def choose_question(N, seqlen, question_type, direction_mode, num_choices=5):
 #============================
 def write_question(N, args):
 	return choose_question(
-		N, args.seqlen, args.question_type, args.direction_mode, args.num_choices)
+		N, args.seqlen, args.question_type, args.direction_mode, args.num_choices, args.alignment_mode)
 
 #============================
 #============================
@@ -275,11 +272,18 @@ def parse_arguments():
 	direction_group.add_argument('--prime', dest='direction_mode', action='store_const',
 		const='prime', help="Set the sequence direction to 'prime' for 5' and 3' ends.")
 	parser.set_defaults(direction_mode='directionless')
+	alignment_group = parser.add_mutually_exclusive_group()
+	alignment_group.add_argument('-a', '--aligned', dest='alignment_mode', action='store_const',
+		const='aligned', help='Show the prompt and answer in opposite directions (requires --prime).')
+	alignment_group.add_argument('-u', '--not-aligned', dest='alignment_mode', action='store_const',
+		const='not-aligned', help='Show the prompt and answer in the same direction (requires --prime).')
 
 	parser.add_argument('-s', '--seqlen', dest='seqlen', type=int, default=9,
 		help='Set the length of the sequence. Default is 9.')
 
 	args = parser.parse_args()
+	if args.alignment_mode is not None and args.direction_mode != 'prime':
+		parser.error('--aligned and --not-aligned require --prime')
 	if args.question_type == 'mc' and args.num_choices < 2:
 		parser.error('--num-choices must be at least 2 for multiple-choice questions')
 	return args
@@ -292,7 +296,7 @@ def main():
 	if args.seqlen > 18:
 		raise ValueError(f"Sequence length too long: {args.seqlen}")
 
-	outfile = bptools.make_outfile(args.question_type, args.direction_mode)
+	outfile = bptools.make_outfile(args.question_type, args.direction_mode, args.alignment_mode)
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
 #============================

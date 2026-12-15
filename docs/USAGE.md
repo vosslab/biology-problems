@@ -169,7 +169,7 @@ Students interpret the chromosome map and test results to determine the order.
 
 [letter_translocation_visual.py](../problems/inheritance-problems/chromosome_visuals/letter_translocation_visual.py)
 is a parallel version of the original colored-letter translocation question. It places gene
-sequences inside shaded chromosome rods and asks which of five products cannot result from
+sequences inside shaded chromosome rods and asks which product cannot result from
 the marked breaks. Original chromosomes have solid gray telomere caps and break arrows.
 Caps travel with their original fragment ends when a fragment reverses in an answer;
 the diagrams retain the gene sequences and exchange junctions without centromeres.
@@ -180,7 +180,7 @@ gene letters, with rounded outer ends like the deletion-map chromosomes.
 
 ```bash
 source source_me.sh
-python3 problems/inheritance-problems/chromosome_visuals/letter_translocation_visual.py -d 5 -B -I --selftest
+python3 problems/inheritance-problems/chromosome_visuals/letter_translocation_visual.py -d 5 -c 4 -B -I --selftest
 ```
 
 Run [letter_translocation_color.py](../problems/inheritance-problems/chromosome_visuals/letter_translocation_color.py)
@@ -188,6 +188,7 @@ for the colored-letter bank. Both generators share fragment construction, choice
 size controls:
 `-n/--min-chromosome-size` (default 7) and `-f/--min-fragment-size` (default 3).
 Both require at least three genes per fragment.
+Set `-c/--num-choices` to a total of two to five choices. The default is five.
 All choices contain fragments from both originals, so color alone does not identify the answer.
 
 ## Inversion meiosis
@@ -270,6 +271,20 @@ such as `H I centromere J K break O`. These descriptions also survive PNG image 
 Output filenames end in `matching`, `which_one`, or `which_one-flipped`; `--mc --always-two`
 adds a `two_chromosomes` suffix. All formats draw fresh scenarios and share the same
 chromosome renderer. The existing text-based chromosome-alterations YAML bank is separate.
+
+## Complementary DNA sequences
+
+[complementary_sequences.py](../problems/molecular_biology-problems/complementary_sequences.py)
+can fix the displayed strand directions for multiple-choice and fill-in-the-blank questions.
+Use `--aligned` (`-a`) to display opposite directions so paired bases line up. Use
+`--not-aligned` (`-u`) to display the same direction so students must reverse the complement.
+Both flags require `--prime` and add the alignment mode to the output filename.
+Use `--prime` by itself for a random orientation on each question.
+
+```bash
+source source_me.sh
+python3 problems/molecular_biology-problems/complementary_sequences.py --prime --not-aligned -d 5
+```
 
 ## Genetic code translation
 

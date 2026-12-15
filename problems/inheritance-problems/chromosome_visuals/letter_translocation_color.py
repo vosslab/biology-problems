@@ -75,7 +75,7 @@ def get_question_text(chromosome1: lettertranslib.Chromosome,
 def write_question(number: int, args: argparse.Namespace) -> object:
 	chromosome1, chromosome2 = lettertranslib.make_chromosomes(
 		args.min_chromosome_size, args.min_fragment_size)
-	candidates, answer = lettertranslib.make_choices(chromosome1, chromosome2)
+	candidates, answer = lettertranslib.make_choices(chromosome1, chromosome2, args.num_choices)
 	choices = [format_chromosome(candidate) for candidate in candidates]
 	answer_text = choices[candidates.index(answer)]
 	question = bptools.formatBB_MC_Question(

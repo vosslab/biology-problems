@@ -148,13 +148,13 @@ def make_possible_translocations(chromosome1: Chromosome,
 
 
 def make_choices(chromosome1: Chromosome,
-		chromosome2: Chromosome) -> tuple[list[Chromosome], Chromosome]:
-	"""Return four valid products and one cross-source orientation error."""
-	choices = make_possible_translocations(chromosome1, chromosome2)
-	first_fragment = random.choice((chromosome1.fragment1, chromosome1.fragment2))
-	second_fragment = random.choice((chromosome2.fragment1, chromosome2.fragment2))
+		chromosome2: Chromosome, num_choices: int = 5) -> tuple[list[Chromosome], Chromosome]:
+	"""Return one orientation error and a sample of valid products."""
+	products = make_possible_translocations(chromosome1, chromosome2)
+	choices = random.sample(products, num_choices - 1)
+	valid_product = random.choice(choices)
 	first_reversed, second_reversed = random.choice(((False, True), (True, False), (True, True)))
-	answer = Chromosome(first_fragment, second_fragment,
+	answer = Chromosome(valid_product.fragment1, valid_product.fragment2,
 		telomere_A_improper=first_reversed, telomere_B_improper=second_reversed)
 	choices.append(answer)
 	random.shuffle(choices)
@@ -162,14 +162,17 @@ def make_choices(chromosome1: Chromosome,
 
 
 def parse_arguments() -> argparse.Namespace:
-	"""Parse the common letter-translocation size controls."""
+	"""Parse the common letter-translocation choice and size controls."""
 	parser = bptools.make_arg_parser(description='Generate letter translocation questions.')
+	bptools.add_choice_args(parser, default=5)
 	parser.add_argument('-n', '--min-size', '--min-chromosome-size', type=int, default=7, metavar='N',
 		dest='min_chromosome_size', help='Minimum genes per chromosome (default: 7, maximum: 9).')
 	parser.add_argument('-f', '--min-fragment-size', type=int, default=3, metavar='N',
 		dest='min_fragment_size', help='Minimum genes per fragment (default: 3). A chromosome '
 			'must fit two fragments at these minima.')
 	args = parser.parse_args()
+	if not 2 <= args.num_choices <= 5:
+		parser.error('--num-choices must be between 2 and 5')
 	try:
 		validate_dimensions(args.min_chromosome_size, args.min_fragment_size)
 	except ValueError as error:

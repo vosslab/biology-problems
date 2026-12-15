@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-04
+
+### Additions and New Features
+
+- Support `-c/--num-choices` in both letter translocation generators. Choose two to five
+  options per question, with five by default.
+- Add `--aligned` and `--not-aligned` to `complementary_sequences.py` for fixed strand
+  orientations in prime-labeled multiple-choice and fill-in-the-blank questions.
+
 ## 2026-12-10
 
 ### Additions and New Features
