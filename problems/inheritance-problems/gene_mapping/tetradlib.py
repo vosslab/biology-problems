@@ -15,6 +15,7 @@ import genemap_art.asci as asci
 debug = True
 
 light_colors, dark_colors = bptools.light_and_dark_color_wheel(3)
+CLASS_COLORS = {'PD': '935d00', 'NPD': '007a00', 'TT': 'a719db'}
 
 #===========================================================
 #===========================================================
@@ -140,7 +141,12 @@ def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
 			table += _make_genotype_box(genotype, colors, pale_colors) + '</td>'
 		for i, j in pairs:
 			pair = gene_letters[i] + gene_letters[j]
-			label = html.escape(pair_classes[pair][row_index]) if pair in pair_classes else '&#160;'
+			label = '&#160;'
+			if pair in pair_classes:
+				class_code = pair_classes[pair][row_index]
+				label = html.escape(class_code)
+				if class_code in CLASS_COLORS:
+					label = bptools.colorHTMLText(label, CLASS_COLORS[class_code])
 			table += f'<td data-pair="{pair}" {pair_cell}>{label}</td>'
 		table += f'<td {count}>{tetrad_count:,d}</td></tr>'
 	label_span = 1 + 4 + len(pairs)

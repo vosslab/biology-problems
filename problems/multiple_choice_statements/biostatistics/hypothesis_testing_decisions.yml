@@ -20,7 +20,7 @@ replacement_rules:
   # EEEEEEEE: '<span style="color: #3b7600;">EEEEEEEE</span>'
   teststat: '<span style="color: #00775f;">test statistic</span>'
   # nullhyp: '<span style="color: #49358c;">null hypothesis, H<sub>0</sub></span>'
-  nullhyp: '<strong>null hypothesis, </strong><strong><span style="color: #49358c;">H<sub>0</sub></span></strong>'
+  nullhyp: '<strong>null hypothesis, </strong><strong><span style="color: #460a5c;">H<sub>0</sub></span></strong>'
   # IIIIIIII: '<span style="color: #076dad;">IIIIIIII</span>'
   critval: '<span style="color: #003fff;">critical value</span>'
   # KKKKKKKK: '<span style="color: #0067cc;">KKKKKKKK</span>'

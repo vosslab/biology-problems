@@ -43,11 +43,23 @@ where it crosses highlighted rows. Preserve the timing of classification and res
 For reproduction, older examples use fills `#8FFF8F`, `#D6FFAD`, `#FF8F8F`, `#8FABFF`, and
 `#DC9AF4`, in table order. The covered gene column keeps its neutral fill.
 
-## Chi-square terms and decisions
+## Tetrad classes
 
-Use these text colors for highlighted terms, decision words, and the total statistic in
-chi-square generators. Use the same term colors in the chi-square matching bank. Keep
-highlighted decision words bold in conclusion choices.
+Use the Lecture 09 class colors for classification labels, supplied worksheet classes,
+formula symbols, and substituted counts. Use Dark gray for the surrounding calculation.
+
+| Class | Text |
+| --- | --- |
+| Parental ditype (PD) | Light orange Dark |
+| Nonparental ditype (NPD) | Green Dark |
+| Tetratype (TT) | Purple Dark |
+
+## Hypothesis testing and chi-square terms
+
+Use these text colors in the [hypothesis testing terms bank](../problems/matching_sets/biostatistics/hypothesis_testing_terms.yml),
+[chi-square terms bank](../problems/matching_sets/biostatistics/chi-square_terms.yml), and
+[hypothesis testing decisions bank](../problems/multiple_choice_statements/biostatistics/hypothesis_testing_decisions.yml),
+and when highlighting the same terms in generators.
 
 | Meaning | Text |
 | --- | --- |
@@ -58,8 +70,6 @@ highlighted decision words bold in conclusion choices.
 | Critical value | Blue Dark |
 | Chi-square statistic | Teal Dark |
 | p-value | Magenta Dark |
-| REJECT | Red Dark |
-| FAIL to REJECT | Green Dark |
 
 ## Procedure sequences
 

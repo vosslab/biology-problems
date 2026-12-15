@@ -7,19 +7,15 @@ import bptools
 from scipy.stats.distributions import chi2
 
 # Keep the term labels in sync with the chi-square matching bank and repository palette.
-STATISTIC_COLOR = '00775f'
 CRITICAL_VALUE_COLOR = '003fff'
-FAIL_TO_REJECT_COLOR = '007a00'
 
 NULL_HYPOTHESIS_LABEL = bptools.colorHTMLText('null hypothesis (H<sub>0</sub>)', '460a5c')
 ALTERNATIVE_HYPOTHESIS_LABEL = bptools.colorHTMLText('alternative hypothesis (H<sub>a</sub>)', 'b74300')
 SIGNIFICANCE_LABEL = bptools.colorHTMLText('level of significance (&alpha;)', 'a719db')
 DEGREES_OF_FREEDOM_LABEL = bptools.colorHTMLText('degrees of freedom', '6c6c00')
 CRITICAL_VALUE_LABEL = bptools.colorHTMLText('critical value', CRITICAL_VALUE_COLOR)
-STATISTIC_LABEL = bptools.colorHTMLText('chi-square statistic (&chi;<sup>2</sup>)', STATISTIC_COLOR)
+STATISTIC_LABEL = bptools.colorHTMLText('chi-square statistic (&chi;<sup>2</sup>)', '00775f')
 P_VALUE_LABEL = bptools.colorHTMLText('p-value', 'c80085')
-REJECT_LABEL = bptools.colorHTMLText('<strong>REJECT</strong>', 'd40000')
-FAIL_TO_REJECT_LABEL = bptools.colorHTMLText('<strong>FAIL to REJECT</strong>', FAIL_TO_REJECT_COLOR)
 
 #===============
 #===============
@@ -236,7 +232,7 @@ def render_table(headers: list, rows: list, title: str = None, *,
 			f'text-align: left; font-style: italic; background: #ffffff;">N = {float(sample_size):g}</td>'
 		)
 		text += (
-			f'<td style="{style} color: #{STATISTIC_COLOR}; background: #ccfff5; font-weight: bold;">'
+			f'<td style="{style} color: #935d00; background: #f4efe6; font-weight: bold;">'
 			f'&chi;<sup>2</sup> = {value}</td></tr></tfoot>'
 		)
 	text += '</table>'

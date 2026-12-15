@@ -22,27 +22,28 @@ def row_calculations(observed: int, expected: int, sample_size: int) -> tuple:
 	"""Return the row contribution and formula followed by common calculation errors."""
 	difference = observed - expected
 	squared = difference ** 2
-	subtraction = f'{observed}&ndash;{expected}'
-	square_expression = f'({subtraction})<sup>2</sup>'
+	subtraction = bptools.colorHTMLText(f'{observed:,} &minus; {expected:,}', '666666')
+	square_expression = f'({subtraction})<sup><strong>2</strong></sup>'
+	abs_expression = f'<strong>|</strong>{subtraction}<strong>|</strong>'
 	return (
-		(squared / expected, f'{square_expression}&divide;{expected}'),
+		(squared / expected, f'{square_expression} &divide; <strong>{expected:,}</strong>'),
 		# Divide by the observed count.
-		(squared / observed, f'{square_expression}&divide;{observed}'),
+		(squared / observed, f'{square_expression} &divide; <strong>{observed:,}</strong>'),
 		# Use the absolute difference instead of squaring.
-		(abs(difference) / expected, f'|{subtraction}|&divide;{expected}'),
+		(abs(difference) / expected, f'{abs_expression} &divide; <strong>{expected:,}</strong>'),
 		# Omit the denominator.
 		(squared, square_expression),
 		# Divide by the whole sample size.
-		(squared / sample_size, f'{square_expression}&divide;{sample_size}'),
+		(squared / sample_size, f'{square_expression} &divide; <strong>{sample_size:,}</strong>'),
 	)
 
 
 #============================================
 def sum_terms(terms: list[float], divisor: int = 1) -> tuple[float, str]:
 	"""Show rounded row terms while calculating from full precision."""
-	expression = '+'.join(f'{term:.{DECIMAL_PLACES}f}' for term in terms)
+	expression = ' + '.join(f'{term:.{DECIMAL_PLACES}f}' for term in terms)
 	if divisor != 1:
-		expression = f'({expression})&divide;{divisor}'
+		expression = f'({expression}) &divide; {divisor}'
 	return sum(terms) / divisor, expression
 
 
@@ -100,7 +101,7 @@ def setup_tables(observed: list, expected: list, statistic: float | None = None)
 #============================================
 def numeric_answers(calculations: tuple) -> tuple[list[str], str]:
 	"""Show the work and order the choices by their results."""
-	choices = {value: f'<code>{expression} &asymp; {value:.{DECIMAL_PLACES}f}</code>'
+	choices = {value: f'{expression} &asymp; {value:.{DECIMAL_PLACES}f}'
 		for value, expression in calculations}
 	return [choices[value] for value in sorted(choices)], choices[calculations[0][0]]
 
@@ -166,10 +167,12 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 	questions.append((f'Which interval contains the {chisquarelib.P_VALUE_LABEL}?',
 		intervals, intervals[interval_index]))
 	if short_exam:
+		reject = bptools.colorHTMLText('<strong>REJECT</strong>', 'e60000')
+		fail_to_reject = bptools.colorHTMLText('<strong>FAIL to REJECT</strong>', '008000')
 		decisions = [
 			f'The chi-square statistic (&chi;<sup>2</sup>) is {comparison} than the {critical}, '
 			f'so we {action} the {null_hypothesis}.'
-			for action in (chisquarelib.REJECT_LABEL, chisquarelib.FAIL_TO_REJECT_LABEL)
+			for action in (reject, fail_to_reject)
 			for comparison in ('greater', 'less')
 		]
 		decision = decisions[0 if statistic > critical_value else 3]

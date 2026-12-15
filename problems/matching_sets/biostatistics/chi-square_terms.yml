@@ -17,6 +17,7 @@ replacement_rules:
   losa: '<span style="color: #a719db;">level of significance (&alpha;)</span>'
   # critval: '<span style="color: #4424D6;">critical value</span>' #VIOLET BLUE
   critval: '<span style="color: #003fff;">critical value</span>'
+  # nullhyp: '<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>'
   nullhyp: '<span style="color: #460a5c;">null hypothesis (H<sub>0</sub>)</span>'
   althyp: '<span style="color: #b74300;">alternative hypothesis (H<sub>a</sub>)</span>'
   # dof: '<span style="color: #687f19;">degrees of freedom</span>' #OLIVE

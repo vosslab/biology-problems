@@ -1,8 +1,10 @@
 
+import fractions
 import random
 import string
 
 import lxml.etree
+import lxml.html
 
 from lib_test_utils import import_from_repo_path
 
@@ -105,6 +107,15 @@ def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_larg
 	frequency, = [part for part in short.parts if 'gives the largest' in part.question_text]
 	assert frequency.answer_text.endswith('30.8%')
 	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
-	interference = short.parts[-1]
-	assert ' &divide; 29.82)' in interference.answer_text
-	assert interference.answer_text.endswith('26.22%')
+	interference = lxml.html.fragment_fromstring(short.parts[-1].answer_text, create_parent=True)
+	assert interference.xpath('.//span[@style="color: #666666;"]/text()') == ['30']
+	assert interference.text_content().endswith('26.7%')
+
+
+def test_interference_choices_keep_one_denominator_when_rounded_results_coincide():
+	generator = import_from_repo_path(
+		'problems/inheritance-problems/gene_mapping/three_point_testcross_chain.py')
+	item = generator.interference_question(1, 13648, fractions.Fraction(20472), 6808, 39020)
+	choices = [lxml.html.fragment_fromstring(choice, create_parent=True) for choice in item.choices_list]
+	assert len(choices) == 4
+	assert all(choice.xpath('.//span[@style="color: #666666;"]/text()') == ['20,472'] for choice in choices)

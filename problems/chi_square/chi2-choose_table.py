@@ -36,9 +36,11 @@ tables_list = [
 ]
 
 
+REJECT_LABEL = bptools.colorHTMLText('<strong>REJECT</strong>', 'e60000')
+FAIL_TO_REJECT_LABEL = bptools.colorHTMLText('<strong>FAIL to REJECT</strong>', '009900')
 choices_list = [
 	f'{table} with &chi;&sup2; = XXXX is correct and we {decision} the {chisquarelib.NULL_HYPOTHESIS_LABEL}'
-	for decision in (chisquarelib.REJECT_LABEL, chisquarelib.FAIL_TO_REJECT_LABEL)
+	for decision in (REJECT_LABEL, FAIL_TO_REJECT_LABEL)
 	for table in tables_list
 ]
 

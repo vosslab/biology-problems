@@ -34,10 +34,14 @@
 - Emphasize the changing counts and weights in gene-mapping chain calculations while retaining
   their worked steps and results. Show the expected double-crossover count as a number in
   interference choices.
-- Document chi-square term colors in the repository palette and use its purple, red, and green
-  shades for the null hypothesis and conclusion decisions.
-- Share the matching bank's standardized term colors across the chi-square generators and
-  use the statistic color for worksheet totals.
+- Document the hypothesis-testing and chi-square term colors in the repository palette. Use
+  Purple Extra dark for the null hypothesis across the three banks and the shared generator label.
+- Share the matching bank's term colors across the chi-square generators and preserve the existing
+  conclusion decision colors and worksheet accents.
+- Use Dark gray for fixed parts of testcross and tetrad calculations. Show a whole expected
+  double-crossover count and one decimal place for interference. Reuse the Lecture 09 tetrad class
+  colors in classification labels and distance calculations.
+- Space and emphasize the operators and divisors in dihybrid chi-square calculation choices.
 
 ## 2026-12-10
 

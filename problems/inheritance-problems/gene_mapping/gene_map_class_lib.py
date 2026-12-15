@@ -996,8 +996,9 @@ class GeneMappingClass:
 
 		total_str = f'{self.progeny_count_int:,d}'
 		if emphasize_counts:
-			choice_text = f'<strong>{numerator_str}</strong> &divide; {total_str} = '
-			choice_text += f'{val_sum:,d} &divide; {total_str} = '
+			denominator = bptools.colorHTMLText(f'&divide; {total_str}', '666666')
+			choice_text = f'<strong>{numerator_str}</strong> {denominator} = '
+			choice_text += f'{val_sum:,d} {denominator} = '
 		else:
 			choice_text = f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
 			choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{total_str}</sub> = '

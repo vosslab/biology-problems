@@ -14,7 +14,7 @@ replacement_rules:
   dof: '<span style="color: #6c6c00;">degrees of freedom</span>' #DARK YELLOW
   # EEEEEEEE: '<span style="color: #3b7600;">EEEEEEEE</span>' #LIME GREEN
   teststat: '<span style="color: #00775f;">test statistic</span>' #TEAL
-  nullhyp: '<span style="color: #49358c;">null hypothesis, H<sub>0</sub></span>' #DARK INDIGO
+  nullhyp: '<span style="color: #460a5c;">null hypothesis, H<sub>0</sub></span>' # PURPLE EXTRA DARK
   # IIIIIIII: '<span style="color: #076dad;">IIIIIIII</span>' #SKY BLUE
   critval: '<span style="color: #003fff;">critical value</span>' #BLUE
   # KKKKKKKK: '<span style="color: #0067cc;">KKKKKKKK</span>' #NAVY

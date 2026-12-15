@@ -19,12 +19,13 @@ COMPARISONS = (
 	'<span style="color: darkblue; font-weight: bold;">GREATER than</span>',
 	'<span style="color: Indigo; font-weight: bold;">LESS than</span>',
 )
-ACCEPT_LABEL = bptools.colorHTMLText('<strong>ACCEPT</strong>', chisquarelib.FAIL_TO_REJECT_COLOR)
+REJECT_LABEL = '<span style="color: darkred; font-weight: bold;">REJECT</span>'
+ACCEPT_LABEL = '<span style="color: darkgreen; font-weight: bold;">ACCEPT</span>'
 choices = [
 	f'the {chisquarelib.STATISTIC_LABEL} is {comparison} the critical value and we '
 	f'{decision} the {chisquarelib.NULL_HYPOTHESIS_LABEL}'
 	for comparison in COMPARISONS
-	for decision in (chisquarelib.REJECT_LABEL, ACCEPT_LABEL)
+	for decision in (REJECT_LABEL, ACCEPT_LABEL)
 ]
 
 letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
