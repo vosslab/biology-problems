@@ -46,6 +46,7 @@ def test_write_complete_chains_in_order(
 	assert "\u03b1" in output_text
 	result = json.loads(output_text)
 	assert result["schema_version"] == 1
+	assert all(chain["choice_font"] == "Atkinson Hyperlegible Next" for chain in result["chains"])
 	assert [chain["setup_html"] for chain in result["chains"]] == [
 		f"<p>Draw {number}: \u03b1</p>" for number in range(1, expected_count + 1)
 	]
@@ -121,8 +122,21 @@ def test_generator_options_share_chain_count_flags(monkeypatch: pytest.MonkeyPat
 	part = bptools.formatBB_MC_Question(1, "Which one?", ["first", "second"], "first")
 
 	def make_chain() -> writer.QuestionChain:
-		return writer.QuestionChain(f"Cross with {args.num_genes} genes", [part, part])
+		return writer.QuestionChain(
+			f"Cross with {args.num_genes} genes", [part, part], choice_font="IBM Plex Sans Condensed")
 
 	writer.collect_and_write_chains(make_chain, args=args)
 	result = json.loads((tmp_path / "bpq-example-chains.json").read_text(encoding="utf-8"))
 	assert [chain["setup_html"] for chain in result["chains"]] == ["Cross with 6 genes"]
+	assert result["chains"][0]["choice_font"] == "IBM Plex Sans Condensed"
+
+
+#============================================
+def test_short_exam_option_is_opt_in() -> None:
+	with pytest.raises(SystemExit) as error:
+		writer.make_chain_parser().parse_args(["--short-exam"])
+	assert error.value.code == 2
+	parser = writer.make_chain_parser(short_exam_help="Generate a short exam.")
+	assert not parser.parse_args([]).short_exam
+	assert parser.parse_args(["-e"]).short_exam
+	assert parser.parse_args(["--short-exam"]).short_exam

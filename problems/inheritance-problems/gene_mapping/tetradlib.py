@@ -2,6 +2,7 @@
 # Standard Library Imports
 import sys
 import copy
+import html
 import math
 import random
 
@@ -109,7 +110,7 @@ def _make_locus_header(gene_letters: str, colors: tuple) -> str:
 #===========================================================
 #===========================================================
 def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
-		progeny_size: int) -> str:
+		progeny_size: int, pair_classes: dict[str, list[str]]) -> str:
 	num_genes = len(gene_letters)
 	pairs = [(i, j) for i in range(num_genes) for j in range(i + 1, num_genes)]
 	pale_colors = tuple(_pale_color(color) for color in colors)
@@ -137,8 +138,10 @@ def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
 		for genotype in tetrad_tuple:
 			table += f'<td {spore_cell}>'
 			table += _make_genotype_box(genotype, colors, pale_colors) + '</td>'
-		for pair in pairs:
-				table += f'<td data-pair="{gene_letters[pair[0]]}{gene_letters[pair[1]]}" {pair_cell}>&#160;</td>'
+		for i, j in pairs:
+			pair = gene_letters[i] + gene_letters[j]
+			label = html.escape(pair_classes[pair][row_index]) if pair in pair_classes else '&#160;'
+			table += f'<td data-pair="{pair}" {pair_cell}>{label}</td>'
 		table += f'<td {count}>{tetrad_count:,d}</td></tr>'
 	label_span = 1 + 4 + len(pairs)
 	table += f'<tr><th scope="row" colspan="{label_span}" {count}>TOTAL =</th><td {count}>{progeny_size:,d}</td></tr>'
@@ -148,8 +151,9 @@ def _make_calculation_table(rows: list, gene_letters: str, colors: tuple,
 #===========================================================
 #===========================================================
 def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
-		dark_colors: list | None = None, *, show_asci: bool = True, asci_side_by_side: bool = False) -> str:
-	"""Render the worksheet with a separate ascus panel above it or to its left."""
+		dark_colors: list | None = None, *, show_asci: bool = True, asci_side_by_side: bool = False,
+		pair_classes: dict[str, list[str]] | None = None) -> str:
+	"""Render the worksheet, optionally filling pair columns in sorted tetrad order."""
 	list_of_tetrads = sorted(progeny_tetrads_count_dict)
 	genotypes = [genotype for tetrad in list_of_tetrads for genotype in tetrad]
 	gene_letters = ''.join(next(allele for allele in locus if allele != '+')
@@ -159,7 +163,7 @@ def make_progeny_html_table(progeny_tetrads_count_dict: dict, progeny_size: int,
 	colors = tuple('#' + color for color in dark_colors)
 	rows = [(index + 1, tetrad, progeny_tetrads_count_dict[tetrad])
 		for index, tetrad in enumerate(list_of_tetrads)]
-	table = _make_calculation_table(rows, gene_letters, colors, progeny_size)
+	table = _make_calculation_table(rows, gene_letters, colors, progeny_size, pair_classes or {})
 	if show_asci:
 		panel = _make_visual_panel(rows, gene_letters, colors, compact=asci_side_by_side)
 		if asci_side_by_side:

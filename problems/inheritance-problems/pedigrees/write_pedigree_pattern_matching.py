@@ -5,7 +5,7 @@ import pedigree_lib.cli as cli
 
 
 def main() -> None:
-	args = cli.parse_arguments()
+	args = cli.parse_arguments(matching=True)
 	cli.run(args, question_format='match')
 
 

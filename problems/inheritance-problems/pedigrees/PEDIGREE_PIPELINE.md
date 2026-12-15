@@ -28,7 +28,10 @@ python3 problems/inheritance-problems/pedigrees/write_pattern_to_pedigree.py -d 
 
 - `write_pedigree_to_pattern.py`: one pedigree, select its inheritance pattern.
 - `write_pattern_to_pedigree.py`: a named pattern, select the corresponding pedigree.
-- `write_pedigree_pattern_matching.py`: match pedigrees to all five inheritance patterns.
+- `write_pedigree_pattern_matching.py`: match pedigrees to their inheritance patterns.
+  Set `-c` / `--num-choices` to two through five pairs, where five is the default. With
+  `--autosomal` or `--sex-linked`, the maximum and default are two or three, respectively.
+  Banks with fewer pairs include a count suffix such as `4_choices`.
 - All commands use randomly generated families, freshly constructed or reused from the local bank.
 - `-A` / `--autosomal` provides a warm-up using only autosomal dominant and autosomal recessive.
   Identification offers two pattern choices; selection and matching use two pedigrees. Exports add
@@ -68,13 +71,13 @@ biology, teaching, affected-count tails, geometry, difficulty, and format-specif
 records preserve original genotypes and recompute layout. Older records without genotypes are
 ineligible; the normal shortage-generation path replenishes the bank.
 
-Identification prepares 20 candidates per requested question; selection and matching prepare 100
-per question, or 40 with `--autosomal`. Cached entries are filtered to the offered inheritance modes
-before ranking, and fresh generation samples only those modes. The bank remains shared.
+Identification prepares 20 candidates per requested question. Selection and matching prepare 20
+candidates per choice or matching pair. Cached entries are filtered to the eligible inheritance
+modes before ranking, and fresh generation samples only those modes. The bank remains shared.
 `-x` caps exports and does not reduce this pool target. If the initial sample does not
 contain complete comparable sets, the pipeline asks the bank for additional random batches before
-fresh generation. It adds batches up to ten times. Selection and matching assemble complete groups
-across all offered modes with shared depth and founding-family count; incomplete groups are unused.
+fresh generation. It adds batches up to ten times. Selection and matching assemble groups with
+distinct modes, shared depth, and a shared founding-family count. Incomplete groups are unused.
 The highest-ranked eligible entries are used. Choices and selected questions are shuffled before
 normal bptools export. Collector retries use unused reserve scenarios. Requests larger than the
 available complete scenarios fail explicitly.

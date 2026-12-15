@@ -175,12 +175,12 @@ CALCULATION_HEADERS = ["Category", "Expected", "Observed", "Calculation", "Stati
 
 
 def render_table(headers: list, rows: list, title: str = None, *,
-		color: str | None = None, footer: tuple | None = None) -> str:
+		color: str | None = None, footer: tuple | None = None, footer_decimals: int = 3) -> str:
 	"""Render supplied cells verbatim, including intentional errors and blank work.
 
 	An optional dark #RRGGBB color accents the caption and tints the column headings.
 	Choose a dark color-wheel accent when none is supplied.
-	An optional (sample size, statistic) footer summarizes calculation tables.
+	An optional (sample size, statistic) footer summarizes calculation tables with the given precision.
 	"""
 	style = "padding: 6px 8px; border-bottom: 1px solid #b8b8b8; text-align: right;"
 	caption_style = "text-align: left; font-weight: bold; padding: 6px;"
@@ -214,7 +214,7 @@ def render_table(headers: list, rows: list, title: str = None, *,
 	text += '</tbody>'
 	if footer is not None:
 		sample_size, statistic = footer
-		value = "__" if statistic == "__" else f"{float(statistic):.3f}"
+		value = "__" if statistic == "__" else f"{float(statistic):.{footer_decimals}f}"
 		text += '<tfoot><tr>'
 		text += (
 			f'<td colspan="{len(headers) - 1}" style="{style} '

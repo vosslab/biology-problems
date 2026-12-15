@@ -11,6 +11,10 @@ Import `QuestionChain`, `MatchingPart`, and `collect_and_write_chains` from
 choice and multiple answer. For matching, supply the prompts, a shared choice bank, and one
 zero-based choice index per prompt. Reuse an index when the same choice answers multiple prompts.
 
+The default choice font is Atkinson Hyperlegible Next. Pass `choice_font` to `QuestionChain`
+when a generator needs a different family for its answer choices. Use `<code>` for genotypes,
+sequences, and other text that needs fixed-width alignment.
+
 `bptools.formatBB_MA_Question` requires at least three choices and defaults to at least two
 correct answers and at least one distractor. The JSON contract accepts one or more distinct
 correct indices and a minimum of two choices.
@@ -58,11 +62,30 @@ replaces that file.
 Pass `-g 5` or `--num-genes 5` to `multigene_cross_counts_chain.py` for a five-gene worksheet.
 The generator defaults to four genes. The Genetics Final task passes `-g 6`.
 
+Use `-e` or `--short-exam` on chain generators that offer a short exam.
+Generators enable this option by passing `short_exam_help` to `make_chain_parser()`.
+
+The short exam from `three_gene_tetrad_chain.py` has 10 questions.
+The worksheet fills in the tetrad classes for two gene pairs and asks students to classify the
+six sets for the remaining pair, calculate all three distances, and identify the full gene order.
+The default worksheet asks for all 18 classifications and has 22 questions.
+
+The default `three_point_testcross_chain.py` worksheet is the 11-question quiz. The eight-question
+exam supplies the two shorter recombination frequencies for the interference calculation.
+Students identify recombinant pairs for all three gene pairs, calculate the largest frequency,
+and answer one question on the observed double-crossover count.
+
+The `dihybrid_chi_square_chain.py` short exam has five questions. Students
+choose the null hypothesis, calculate one row contribution, find the degrees of freedom and
+critical value together, select the p-value interval, and draw the conclusion. The table supplies
+the total chi-square statistic. The default quiz has eight questions.
+
 ## Read the artifact
 
 The UTF-8 JSON root object has `schema_version` set to `1` and an ordered array named `chains`.
 Each chain object carries nonblank `setup_html` and an ordered `parts` array of at least two parts.
-The setup may contain prose, tables, or images.
+The setup may contain prose, tables, or images. The `choice_font` field gives the font family
+for choice text across the chain.
 
 | Part field | Meaning |
 | --- | --- |
@@ -72,5 +95,5 @@ The setup may contain prose, tables, or images.
 | `answer_indices` | Zero-based positions in `choices_html`. MC has one index. MA has one or more distinct indices. MATCH has one index per prompt, in prompt order, and may repeat an index. |
 | `prompts_html` | MATCH only. At least two nonblank HTML prompts in display order. |
 
-The exam task importer requests one chain per selected CSV row. Use `generator_format=chain`
-on that row and leave `group_size` blank.
+The exam task importer detects chain JSON from the output file and imports one complete chain
+per selected CSV row.

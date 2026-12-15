@@ -2,6 +2,10 @@
 from lib_test_utils import import_from_repo_path
 
 import lxml.etree
+import lxml.html
+import pytest
+
+from bpq_chains.writer import MatchingPart
 
 
 def test_ascus_table_preserves_genotypes_counts_and_gene_colors() -> None:
@@ -63,3 +67,21 @@ def test_two_gene_distance_skips_ambiguous_parental_counts() -> None:
 	counts = generator.construct_progeny_counts(20, 1200)
 	assert sum(counts.values()) == 1200
 	assert (counts['tt'] / 2 + 3 * counts['npd']) * 100 / 1200 == 20
+
+
+@pytest.mark.parametrize(('short_exam', 'question_count'), [(False, 22), (True, 10)])
+def test_three_gene_chain_scores_only_blank_classification_columns(short_exam, question_count) -> None:
+	generator = import_from_repo_path(
+		'problems/inheritance-problems/gene_mapping/three_gene_tetrad_chain.py')
+	chain = generator.make_chain(short_exam=short_exam)
+	worksheet = lxml.html.fragment_fromstring(chain.setup_html, create_parent=True)
+	blank_cells = [cell for cell in worksheet.xpath('.//td[@data-pair]') if not cell.text_content().strip()]
+	blank_pairs = {cell.get('data-pair').upper() for cell in blank_cells}
+	matching = [part for part in chain.parts if isinstance(part, MatchingPart)]
+	letters = [part.stem_html.split('<strong>')[1].split('</strong>')[0] for part in matching]
+	assert {pair.replace('&ndash;', '') for pair in letters} == blank_pairs
+	graded_assignments = sum(len(part.prompts_html) for part in matching)
+	assert graded_assignments == len(blank_cells)
+	assert graded_assignments + len(chain.parts) - len(matching) == question_count
+	assert 'Which gene order fits the data?' in chain.parts[-1].question_text
+	assert len(chain.parts[-1].choices_list) == 3

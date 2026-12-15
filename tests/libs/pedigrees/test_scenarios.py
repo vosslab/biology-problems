@@ -31,6 +31,12 @@ def test_sets_use_best_eligible_mode_entries_once_and_skip_incomplete_groups(que
 	assert len({id(case) for group in result for case in group}) == 10
 
 
+def test_matching_assembles_requested_subset_of_ranked_patterns() -> None:
+	cases = questions.matching_set(random.Random(351))
+	assert scenarios.assemble(cases[:3], 'match', num_choices=4) == []
+	assert scenarios.assemble(cases, 'match', num_choices=4) == [tuple(cases[:4])]
+
+
 def test_writer_consumes_next_scenario_when_collector_retries_same_number(monkeypatch) -> None:
 	first, second = questions.matching_set(random.Random(351))[:2]
 	captured = []

@@ -8,6 +8,30 @@
   options per question, with five by default.
 - Add `--aligned` and `--not-aligned` to `complementary_sequences.py` for fixed strand
   orientations in prime-labeled multiple-choice and fill-in-the-blank questions.
+- Add `-c/--num-choices` to `write_pedigree_pattern_matching.py` to set the number of pairs
+  per question within the selected inheritance patterns.
+- Add `--short-exam` to `three_gene_tetrad_chain.py` for a 10-question worksheet with two
+  classification columns filled in. Ask for a full gene order in both worksheet modes.
+- Add `--short-exam` to `three_point_testcross_chain.py` for an eight-question exam that supplies
+  the two shorter recombination frequencies and asks students to calculate the largest. Keep the
+  11-question quiz as the default.
+- Add `--short-exam` to `dihybrid_chi_square_chain.py` for a five-question exam with a filled-in
+  statistic, a combined degrees-of-freedom and critical-value question, and four conclusion choices.
+- Define `-e/--short-exam` in the shared parser for chain generators that offer an exam mode.
+
+### Fixes and Maintenance
+
+- Write out the four chi-square conclusion choices in the short dihybrid exam, with bold red
+  REJECT and bold green FAIL to REJECT.
+- State the short dihybrid exam's null hypothesis as an expected 9:3:3:1 ratio in the table's
+  phenotype order.
+
+## 2026-12-15
+
+### Behavior or Interface Changes
+
+- Write the chain's choice font into chain JSON, with Atkinson Hyperlegible Next
+  as the default for generators.
 
 ## 2026-12-10
 

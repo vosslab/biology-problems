@@ -29,6 +29,7 @@ class QuestionChain:
 
 	setup_html: str
 	parts: collections.abc.Sequence[item_types.MC | item_types.MA | MatchingPart]
+	choice_font: str = "Atkinson Hyperlegible Next"
 
 
 #============================================
@@ -40,8 +41,9 @@ def _positive_int(value: str) -> int:
 
 
 #============================================
-def make_chain_parser(description: str = "Generate complete BPQ question chains.") -> argparse.ArgumentParser:
-	"""Build the common chain CLI so generators can add their own options."""
+def make_chain_parser(description: str = "Generate complete BPQ question chains.", *,
+		short_exam_help: str | None = None) -> argparse.ArgumentParser:
+	"""Build the shared chain CLI and enable short exam mode when its help is supplied."""
 	parser = argparse.ArgumentParser(description=description)
 	parser.add_argument(
 		"-d", "--duplicates", "--duplicate-runs", dest="duplicates", type=_positive_int,
@@ -51,6 +53,8 @@ def make_chain_parser(description: str = "Generate complete BPQ question chains.
 		"-x", "--max-questions", dest="max_questions", type=_positive_int,
 		help="Cap the number of complete chains.",
 	)
+	if short_exam_help is not None:
+		parser.add_argument("-e", "--short-exam", action="store_true", help=short_exam_help)
 	return parser
 
 
@@ -115,13 +119,15 @@ def _encode_chain(chain: QuestionChain, number: int) -> dict:
 	if not isinstance(chain, QuestionChain):
 		raise ValueError(f"{location}: expected a QuestionChain object")
 	_require_html(chain.setup_html, "setup_html", location)
+	if not isinstance(chain.choice_font, str) or not chain.choice_font.strip():
+		raise ValueError(f"{location}: choice_font must be a nonblank font family")
 	if not isinstance(chain.parts, collections.abc.Sequence) or len(chain.parts) < 2:
 		raise ValueError(f"{location}: parts must contain at least two questions")
 	parts = [
 		_encode_part(part, f"{location}, part {position}")
 		for position, part in enumerate(chain.parts, start=1)
 	]
-	encoded = {"setup_html": chain.setup_html, "parts": parts}
+	encoded = {"setup_html": chain.setup_html, "choice_font": chain.choice_font.strip(), "parts": parts}
 	return encoded
 
 

@@ -32,7 +32,7 @@ AFFECTED_COLORS = {
 
 
 #============================================
-def parse_arguments() -> argparse.Namespace:
+def parse_arguments(*, matching: bool = False) -> argparse.Namespace:
 	"""Parse the shared pedigree command options.
 
 	Returns:
@@ -41,6 +41,9 @@ def parse_arguments() -> argparse.Namespace:
 	parser = bptools.make_arg_parser(description='Generate pedigree inheritance homework. '
 		'Difficulty combines family size, branching, and tracing depth; '
 		'all levels use the same inheritance-evidence checks.')
+	parser.set_defaults(num_choices=None)
+	if matching:
+		bptools.add_choice_args(parser, default=None)
 	patterns = parser.add_mutually_exclusive_group()
 	patterns.add_argument('-A', '--autosomal', action='store_true',
 		help='Use only autosomal dominant and autosomal recessive patterns (two choices).')
@@ -70,7 +73,22 @@ def parse_arguments() -> argparse.Namespace:
 		help='Use a 60-100-person family spanning 6-7 generations; only supported by write_pedigree_to_pattern.py.')
 	parser.set_defaults(difficulty='easy')
 	args = parser.parse_args()
+	if args.num_choices is not None:
+		max_choices = len(_allowed_modes(args))
+		if not 2 <= args.num_choices <= max_choices:
+			parser.error(f'--num-choices must be at least 2 and at most {max_choices} '
+				'for the selected inheritance patterns')
 	return args
+
+
+#============================================
+def _allowed_modes(args: argparse.Namespace) -> tuple[str, ...]:
+	"""Return the inheritance patterns eligible for the selected scope."""
+	if args.autosomal:
+		return inheritance.AUTOSOMAL_MODES
+	if args.sex_linked:
+		return tuple(mode for mode in inheritance.MODES if mode not in inheritance.AUTOSOMAL_MODES)
+	return inheritance.MODES
 
 
 #============================================
@@ -160,23 +178,20 @@ def run(args: argparse.Namespace, question_format: str) -> None:
 	rng = random.Random(args.seed)
 	# bptools/QTI own final choice obfuscation; seed their legacy RNG for byte reproducibility.
 	random.seed(args.seed)
-	modes = inheritance.MODES
-	if args.autosomal:
-		modes = inheritance.AUTOSOMAL_MODES
-	elif args.sex_linked:
-		modes = tuple(mode for mode in modes if mode not in inheritance.AUTOSOMAL_MODES)
+	modes = _allowed_modes(args)
+	num_choices = args.num_choices if args.num_choices is not None else len(modes)
 	requested = args.duplicates
 	if args.max_questions is not None:
 		requested = min(requested, args.max_questions)
 	prepared = []
 	if requested > 0:
 		started = time.perf_counter()
-		pedigrees_per_question = len(modes) if question_format in ('select', 'match') else 1
+		pedigrees_per_question = num_choices if question_format in ('select', 'match') else 1
 		pool_size = 20 * args.duplicates * pedigrees_per_question
 		print(f'Preparing {pool_size:,} valid pedigree candidates...')
 		prepared = scenarios.build(rng, args.difficulty, question_format,
 			pool_size=pool_size, minimum_scenarios=requested, cache_path=cache.path_for_level(args.difficulty),
-			use_cache=args.cache_mode != 'fresh', modes=modes)
+			use_cache=args.cache_mode != 'fresh', modes=modes, num_choices=num_choices)
 		elapsed = time.perf_counter() - started
 		print(f'Prepared {len(prepared)} complete {question_format} scenarios in {elapsed:.2f} seconds.')
 		if requested > len(prepared):
@@ -194,4 +209,6 @@ def run(args: argparse.Namespace, question_format: str) -> None:
 		outfile_parts.append('autosomal')
 	elif args.sex_linked:
 		outfile_parts.append('sex_linked')
+	if num_choices < len(modes):
+		outfile_parts.append(f'{num_choices}_choices')
 	bptools.collect_and_write_questions(writer, args, bptools.make_outfile(*outfile_parts))

@@ -119,10 +119,11 @@ def comparable_key(case: questions.AcceptedCase) -> tuple[int, int]:
 
 #============================================
 def assemble(pool: list[questions.AcceptedCase], question_format: str,
-		modes: tuple[str, ...] = inheritance.MODES) -> list[tuple]:
+		modes: tuple[str, ...] = inheritance.MODES, *, num_choices: int | None = None) -> list[tuple]:
 	"""Consume eligible entries in supplied order, without reusing a pool entry.
 
-	Selection and matching each require every offered mode with comparable depth/founders.
+	Selection and matching require distinct modes with comparable depth and founding families.
+	When fewer choices are requested, take the highest-ranked available distinct modes.
 	Incomplete groups remain unused rather than relaxing those requirements.
 	"""
 	pool = [case for case in pool if case.assessment.answer in modes]
@@ -130,6 +131,8 @@ def assemble(pool: list[questions.AcceptedCase], question_format: str,
 		return [(case,) for case in pool]
 	if question_format not in ('select', 'match'):
 		raise ValueError(f'Unknown question format: {question_format}')
+	if num_choices is None:
+		num_choices = len(modes)
 	groups = collections.defaultdict(lambda: collections.defaultdict(collections.deque))
 	for index, case in enumerate(pool):
 		groups[comparable_key(case)][case.assessment.answer].append(index)
@@ -139,9 +142,12 @@ def assemble(pool: list[questions.AcceptedCase], question_format: str,
 		if index in used:
 			continue
 		group = groups[comparable_key(case)]
-		if not all(group[mode] for mode in modes):
+		available = [group[mode] for mode in modes if group[mode]]
+		if len(available) < num_choices:
 			continue
-		indices = [group[mode].popleft() for mode in modes]
+		if len(available) > num_choices:
+			available.sort(key=lambda queue: queue[0])
+		indices = [queue.popleft() for queue in available[:num_choices]]
 		used.update(indices)
 		result.append(tuple(pool[i] for i in indices))
 	return result
@@ -151,7 +157,7 @@ def assemble(pool: list[questions.AcceptedCase], question_format: str,
 def build(rng: random.Random, level: str, question_format: str,
 		pool_size: int = 5000, minimum_scenarios: int = 1,
 		cache_path: pathlib.Path | None = None, use_cache: bool = False,
-		modes: tuple[str, ...] = inheritance.MODES) -> list[tuple]:
+		modes: tuple[str, ...] = inheritance.MODES, *, num_choices: int | None = None) -> list[tuple]:
 	"""Build ranked scenarios, extending incomplete random pools in bounded batches."""
 	if question_format not in ('identify', 'select', 'match'):
 		raise ValueError(f'Unknown question format: {question_format}')
@@ -166,7 +172,7 @@ def build(rng: random.Random, level: str, question_format: str,
 			pool.extend(cached_pool)
 			print(f'Loaded {len(pool):,} eligible {level} pedigrees from {cache_path}')
 			ranked_pool = ranking.rank(pool)
-			result = assemble(ranked_pool, question_format, modes)
+			result = assemble(ranked_pool, question_format, modes, num_choices=num_choices)
 			if len(pool) >= pool_size and len(result) >= minimum_scenarios:
 				return result
 	known = {cache.record_key(cache.encode(case)) for case in pool}
@@ -191,7 +197,7 @@ def build(rng: random.Random, level: str, question_format: str,
 				print(f'Added {added:,} pedigrees to {cache_path}')
 			pool.extend(batch_pool)
 		ranked_pool = ranking.rank(pool)
-		result = assemble(ranked_pool, question_format, modes)
+		result = assemble(ranked_pool, question_format, modes, num_choices=num_choices)
 		if len(pool) >= pool_size and len(result) >= minimum_scenarios:
 			break
 	if len(pool) < pool_size or len(result) < minimum_scenarios:

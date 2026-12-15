@@ -79,3 +79,30 @@ def test_three_point_distractors_prefer_single_genotype_swaps():
 	choices = mapping.add_combinations(4, used, 3, preferred)
 	assert len(choices) == 3
 	assert all(len(set(combo) & preferred) == 3 for combo in used if set(combo) != preferred)
+
+
+def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_largest(monkeypatch):
+	generator = import_from_repo_path(
+		'problems/inheritance-problems/gene_mapping/three_point_testcross_chain.py')
+	mapping_type = generator.gene_map_class_lib.GeneMappingClass
+	cross = mapping_type.__new__(mapping_type)
+	cross.gene_letters_str = 'abc'
+	cross.gene_order_str = 'acb'
+	cross.parental_genotypes_tuple = ('+++', 'abc')
+	cross.genotype_counts = {'+++': 330, 'abc': 340, 'a++': 57, '+bc': 63,
+		'+b+': 91, 'a+c': 97, '++c': 8, 'ab+': 14}
+	cross.progeny_count_int = 1000
+	cross.dark_colors = ['000000'] * 3
+	cross.light_colors = ['ffffff'] * 3
+	monkeypatch.setattr(generator.testcross_chain_lib, 'draw_cross', lambda num_genes: cross)
+	monkeypatch.setattr(generator.testcross_chain_lib, 'setup_html', lambda cross: '<p>Testcross.</p>')
+
+	short = generator.make_chain(short_exam=True)
+	assert len(generator.make_chain().parts) == 11
+	assert len(short.parts) == 8
+	assert '14.20% and 21.00%' in short.setup_html
+	assert sum('Choose two answers.' in part.question_text for part in short.parts) == 3
+	frequency, = [part for part in short.parts if 'gives the largest' in part.question_text]
+	assert frequency.answer_text.endswith('30.8%')
+	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
+	assert '22/(1,000 &times; 0.142 &times; 0.21)' in short.parts[-1].answer_text

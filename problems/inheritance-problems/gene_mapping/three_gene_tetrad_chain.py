@@ -7,7 +7,7 @@ from collections import Counter
 
 import bptools
 
-from bpq_chains.writer import MatchingPart, QuestionChain, collect_and_write_chains
+from bpq_chains.writer import MatchingPart, QuestionChain, collect_and_write_chains, make_chain_parser
 
 import genemaplib
 import tetrad_chain_lib
@@ -15,7 +15,8 @@ import tetrad_solver_lib
 import tetradlib
 
 
-PD, NPD, TT = range(len(tetrad_chain_lib.CLASS_CHOICES))
+CLASS_CODES = ('PD', 'NPD', 'TT')
+PD, NPD, TT = range(len(CLASS_CODES))
 
 
 def draw_counts(genes: str, parent: str) -> dict:
@@ -43,15 +44,18 @@ def classify_tetrad(tetrad: tuple, loci: tuple, parental_phase: tuple) -> int:
 
 #============================================
 def gene_order_question(number: int, distances: dict[str, float]) -> bptools.item_types.MC:
-	"""Key the middle gene from the three distances on the worksheet."""
+	"""Offer one full order per possible arrangement, accounting for reversal."""
 	genes = sorted(set(''.join(distances)))
-	order = tetrad_solver_lib.get_gene_order_from_distances(distances)
-	stem = '<p>Based on the three map distances, which gene is in the middle?</p>'
-	return bptools.formatBB_MC_Question(number, stem, genes, order[1].upper())
+	order = tetrad_solver_lib.get_gene_order_from_distances(distances).upper()
+	orders = {''.join(letters): ' &ndash; '.join(letters)
+		for letters in itertools.permutations(genes) if letters[0] < letters[-1]}
+	answer = orders[min(order, order[::-1])]
+	stem = '<p>Which gene order fits the data?</p>'
+	return bptools.formatBB_MC_Question(number, stem, list(orders.values()), answer)
 
 
 #============================================
-def make_chain() -> QuestionChain:
+def make_chain(short_exam: bool = False) -> QuestionChain:
 	"""Share one table across the matching and distance items for all three pairs."""
 	genes = genemaplib.get_gene_letters(3)
 	parent = random.choice(genemaplib.generate_genotypes(genes))
@@ -59,17 +63,14 @@ def make_chain() -> QuestionChain:
 	parental_tetrad = tetradlib.make_ditype_from_genotype_str(parent, genes)
 	other_parent = genemaplib.invert_genotype(parent, genes)
 	total = sum(tetrads.values())
-	setup = (
-		f'<p>Two haploid yeast strains, <code>{parent}</code> and <code>{other_parent}</code>, '
-		'were crossed. A plus sign marks a wildtype allele. Use only the named gene pair '
-		'when classifying each set. You can record classifications in the blank columns.</p>'
-		+ tetrad_chain_lib.DISTANCE_FORMULA
-		+ tetradlib.make_progeny_html_table(tetrads, total, asci_side_by_side=True)
-	)
+	locus_pairs = list(itertools.combinations(range(len(genes)), 2))
+	if short_exam:
+		random.shuffle(locus_pairs)
+	preclassified = {}
 	prompts = [f'Set {number}' for number in range(1, len(tetrads) + 1)]
 	parts = []
 	distances = {}
-	for loci in itertools.combinations(range(len(genes)), 2):
+	for index, loci in enumerate(locus_pairs):
 		gene_pair = ''.join(genes[index].upper() for index in loci)
 		pair = '&ndash;'.join(gene_pair)
 		projected = tetrad_solver_lib.get_pair_genotypes_from_tetrad(parental_tetrad, loci)
@@ -81,16 +82,29 @@ def make_chain() -> QuestionChain:
 			matches.append(classification)
 			counts[classification] += count
 
-		stem = (
-			f'<p>For <strong>{pair}</strong>, match each tetrad set to its class. '
-			'Letters may repeat.</p>'
-		)
-		parts.append(MatchingPart(stem, prompts, tetrad_chain_lib.CLASS_CHOICES, matches))
+		if short_exam and index > 0:
+			preclassified[gene_pair.lower()] = [CLASS_CODES[match] for match in matches]
+		else:
+			stem = f'<p>For <strong>{pair}</strong>, match each tetrad set to its class. Letters may repeat.</p>'
+			parts.append(MatchingPart(stem, prompts, tetrad_chain_lib.CLASS_CHOICES, matches))
 		stem = f'<p>Which calculation gives the direct map distance for <strong>{pair}</strong>?</p>'
 		choices, answer = tetrad_chain_lib.distance_choices(counts[TT], counts[NPD], total)
 		parts.append(bptools.formatBB_MC_Question(len(parts) + 1, stem, choices, answer))
 		distances[gene_pair] = tetrad_solver_lib.calculate_distance_from_counts(counts[TT], counts[NPD], total)
 
+	instructions = (
+		'Use only the named gene pair when classifying each set. You can record classifications '
+		'in the blank columns.'
+	)
+	if short_exam:
+		instructions = 'Classify each set for the gene pair with the blank column.'
+	setup = (
+		f'<p>Two haploid yeast strains, <code>{parent}</code> and <code>{other_parent}</code>, '
+		f'were crossed. A plus sign marks a wildtype allele. {instructions}</p>'
+		+ tetrad_chain_lib.DISTANCE_FORMULA
+		+ tetradlib.make_progeny_html_table(tetrads, total, asci_side_by_side=True,
+			pair_classes=preclassified)
+	)
 	parts.append(gene_order_question(len(parts) + 1, distances))
 	chain = QuestionChain(setup, parts)
 	return chain
@@ -98,7 +112,11 @@ def make_chain() -> QuestionChain:
 
 def main() -> None:
 	"""Write the native chain bank."""
-	collect_and_write_chains(make_chain)
+	parser = make_chain_parser(description=__doc__,
+		short_exam_help='Generate the 10-question exam with two filled-in gene-pair columns '
+		'(default: 22-question quiz).')
+	args = parser.parse_args()
+	collect_and_write_chains(lambda: make_chain(args.short_exam), args=args)
 
 
 if __name__ == '__main__':

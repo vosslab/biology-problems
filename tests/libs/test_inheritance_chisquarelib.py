@@ -1,5 +1,9 @@
 
 import random
+from html import unescape
+
+import lxml.html
+import pytest
 
 from lib_test_utils import import_from_repo_path
 
@@ -56,3 +60,35 @@ def test_reference_table_supports_requested_degrees_and_tail_probability():
 	assert '11.07' in text
 	assert '0.05' in text
 	assert 'probability in the right tail' in text
+
+
+@pytest.mark.parametrize(('observed', 'answer_index'), [([101, 23, 24, 12], 3), ([65, 42, 37, 16], 0)])
+def test_dihybrid_short_exam_uses_the_prefilled_statistic_for_its_conclusion(monkeypatch, observed, answer_index):
+	generator = import_from_repo_path('problems/chi_square/dihybrid_chi_square_chain.py')
+	expected = [90, 30, 30, 10]
+	rows = [generator.row_calculations(obs, exp, sum(observed))
+		for obs, exp in zip(observed, expected, strict=True)]
+	total = sum((obs - exp) ** 2 / exp for obs, exp in zip(observed, expected, strict=True))
+	monkeypatch.setattr(generator, 'draw_exercise', lambda: (observed, expected, rows, ((total, 'sum'),)))
+	chain = generator.make_chain(short_exam=True)
+	assert len(chain.parts) == 5
+	assert len(chain.parts[0].choices_list) == 3
+	assert chain.parts[0].answer_text == (
+		'The expected offspring phenotype ratio is 9:3:3:1 in the order shown in the table.')
+	worksheet = lxml.html.fragment_fromstring(chain.setup_html, create_parent=True)
+	assert worksheet.xpath('.//tfoot/tr/td[last()]')[0].text_content() == unescape(f'&chi;2 = {total:.2f}')
+	assert chain.parts[2].answer_text == '<code>3 and 7.81</code>'
+	conclusion = chain.parts[-1]
+	choices = [lxml.html.fragment_fromstring(choice, create_parent=True)
+		for choice in conclusion.choices_list]
+	prefix = 'The chi-square statistic (&chi;2) is '
+	expected_labels = [
+		f'{prefix}greater than the critical value, so we REJECT the null hypothesis (H0).',
+		f'{prefix}less than the critical value, so we REJECT the null hypothesis (H0).',
+		f'{prefix}greater than the critical value, so we FAIL to REJECT the null hypothesis (H0).',
+		f'{prefix}less than the critical value, so we FAIL to REJECT the null hypothesis (H0).',
+	]
+	assert [choice.text_content() for choice in choices] == [unescape(label) for label in expected_labels]
+	actions = [choice.xpath('.//span[strong]/@style') for choice in choices]
+	assert actions == [['color: #e60000;']] * 2 + [['color: #008000;']] * 2
+	assert conclusion.answer_index == answer_index

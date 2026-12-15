@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Test a dihybrid ratio in eight steps using one draw of pea seed counts."""
+"""Test a dihybrid ratio using one draw of pea seed counts."""
 
 import random
 
 import bptools
-from bpq_chains.writer import QuestionChain, collect_and_write_chains
+from bpq_chains.writer import QuestionChain, collect_and_write_chains, make_chain_parser
 import chisquarelib
 
 
@@ -84,16 +84,18 @@ def draw_exercise() -> tuple[list, list, list, tuple]:
 
 
 #============================================
-def setup_tables(observed: list, expected: list) -> str:
+def setup_tables(observed: list, expected: list, statistic: float | None = None) -> str:
 	"""Pair the counts and the right-tail lookup table in one shared setup."""
 	rows = [[phenotype, exp, obs, '__', '__']
 		for phenotype, exp, obs in zip(chisquarelib.PEA_PHENOTYPES, expected, observed)]
+	footer_value = '__' if statistic is None else statistic
 	worksheet = chisquarelib.render_table(chisquarelib.CALCULATION_HEADERS, rows,
-		footer=(sum(observed), '__'))
+		footer=(sum(observed), footer_value), footer_decimals=DECIMAL_PLACES)
+	work = 'each contribution and the total' if statistic is None else 'the contribution'
 	return ('<p>Two pea plants heterozygous for seed color and shape were crossed '
 		'(YyRr &times; YyRr). Yellow seeds and round seeds are dominant. '
 		'Use a chi-square goodness-of-fit test for independent assortment at '
-		f'a {SIGNIFICANCE} of {ALPHA:.2f}. Round each contribution and the total '
+		f'a {SIGNIFICANCE} of {ALPHA:.2f}. Round {work} '
 		'to two decimal places.</p>' + chisquarelib.with_compact_reference(worksheet))
 
 
@@ -106,31 +108,54 @@ def numeric_answers(calculations: tuple) -> tuple[list[str], str]:
 
 
 #============================================
-def make_chain() -> QuestionChain:
-	"""Build one chain with eight independently keyed multiple-choice parts."""
+def make_chain(short_exam: bool = False) -> QuestionChain:
+	"""Build the eight-part quiz or the five-part exam from the same kind of draw."""
 	observed, expected, row_options, total_options = draw_exercise()
-	# Testcross, reversed dominance, swapped categories, or a 2:1 ratio per trait.
-	ratios = ('1:1:1:1', '1:3:3:9', '3:3:9:1', '4:2:2:1', '9:3:3:1')
-	null_choices = [f'The offspring phenotype probabilities follow a <code>{ratio}</code> ratio.'
-		for ratio in ratios]
-	questions = [(f'What is the {NULL_HYPOTHESIS}?', null_choices, null_choices[-1])]
-	for index, phenotype in ROW_QUESTIONS:
+	statistic = total_options[0][0]
+	if short_exam:
+		null_answer = 'The expected offspring phenotype ratio is 9:3:3:1 in the order shown in the table.'
+		null_choices = [null_answer,
+			# Directional alternatives for two phenotypes, as in the archived dihybrid exam.
+			'The expected fraction of yellow round offspring is greater than 9/16.',
+			'The expected fraction of green wrinkled offspring is less than 1/16.']
+		random.shuffle(null_choices)
+		row_questions = (random.choice(ROW_QUESTIONS),)
+	else:
+		# Testcross, reversed dominance, swapped categories, or a 2:1 ratio per trait.
+		ratios = ('1:1:1:1', '1:3:3:9', '3:3:9:1', '4:2:2:1', '9:3:3:1')
+		null_choices = [f'The offspring phenotype probabilities follow a <code>{ratio}</code> ratio.'
+			for ratio in ratios]
+		null_answer = null_choices[-1]
+		row_questions = ROW_QUESTIONS
+	questions = [(f'What is the {NULL_HYPOTHESIS}?', null_choices, null_answer)]
+	for index, phenotype in row_questions:
 		questions.append((f'Which calculation gives the chi-square contribution of the {phenotype} row?',
 			*numeric_answers(row_options[index])))
-	statistic = bptools.colorHTMLText('chi-square statistic (&chi;<sup>2</sup>)', '00775f')
-	questions.append((f'Which sum gives the total {statistic}? '
-		'Choices show rounded terms. Totals use the unrounded values.',
-		*numeric_answers(total_options)))
 	degrees = bptools.colorHTMLText('degrees of freedom', '6c6c00')
-	degree_choices = [f'<code>{value}</code>' for value in (1, 2, 3, 4, sum(observed) - 1)]
-	questions.append((f'How many {degrees} does the test have?',
-		degree_choices, f'<code>{DF}</code>'))
-	critical_choices = [f'<code>{chisquarelib.get_critical_value(ALPHA, df):.2f}</code>'
-		for df in REFERENCE_DF]
+	critical_values = {df: chisquarelib.get_critical_value(ALPHA, df) for df in REFERENCE_DF}
+	critical_value = critical_values[DF]
 	critical = bptools.colorHTMLText('critical value', '003fff')
-	questions.append((f'What is the {critical} at a {SIGNIFICANCE} of {ALPHA:.2f}?',
-		critical_choices, critical_choices[REFERENCE_DF.index(DF)]))
-	p_value = chisquarelib.get_p_value(total_options[0][0], DF)
+	if short_exam:
+		pairs = (
+			(1, critical_values[1]),
+			(2, critical_values[2]),
+			(DF, chisquarelib.get_critical_value(0.10, DF)),  # Read the neighboring alpha column.
+			(DF, critical_value),
+			(DF + 1, critical_value),  # Use the category count as df.
+		)
+		choices = [f'<code>{df} and {value:.2f}</code>' for df, value in pairs]
+		questions.append((f'How many {degrees} does the test have, and what is the {critical} '
+			f'at a {SIGNIFICANCE} of {ALPHA:.2f}?', choices, f'<code>{DF} and {critical_value:.2f}</code>'))
+	else:
+		statistic_label = bptools.colorHTMLText('chi-square statistic (&chi;<sup>2</sup>)', '00775f')
+		questions.append((f'Which sum gives the total {statistic_label}? '
+			'Choices show rounded terms. Totals use the unrounded values.', *numeric_answers(total_options)))
+		degree_choices = [f'<code>{value}</code>' for value in (1, 2, 3, 4, sum(observed) - 1)]
+		questions.append((f'How many {degrees} does the test have?', degree_choices, f'<code>{DF}</code>'))
+		critical_choices = [f'<code>{value:.2f}</code>' for value in critical_values.values()]
+		questions.append((f'What is the {critical} at a {SIGNIFICANCE} of {ALPHA:.2f}?',
+			critical_choices, f'<code>{critical_value:.2f}</code>'))
+	p_value = chisquarelib.get_p_value(statistic, DF)
 	intervals = [f'<code>{interval}</code>' for interval in (
 		'p &lt; 0.01',
 		'0.01 &le; p &lt; 0.05',
@@ -141,24 +166,38 @@ def make_chain() -> QuestionChain:
 	interval_index = sum(p_value >= cutoff for cutoff in P_CUTOFFS)
 	p_value_label = bptools.colorHTMLText('p-value', 'c80085')
 	questions.append((f'Which interval contains the {p_value_label}?', intervals, intervals[interval_index]))
-	decisions = [
-		f'Reject the {NULL_HYPOTHESIS}. The departure is significant.',
-		f'Reject the {NULL_HYPOTHESIS}. The departure is not significant.',
-		f'Fail to reject the {NULL_HYPOTHESIS}. The departure is significant.',
-		f'Fail to reject the {NULL_HYPOTHESIS}. The departure is not significant.',
-		f'Fail to reject the {NULL_HYPOTHESIS}. The data prove the expected ratio.',
-	]
-	decision = decisions[0 if p_value < ALPHA else 3]
-	random.shuffle(decisions)
+	if short_exam:
+		reject = bptools.colorHTMLText('<strong>REJECT</strong>', 'e60000')
+		fail_to_reject = bptools.colorHTMLText('<strong>FAIL to REJECT</strong>', '008000')
+		decisions = [
+			f'The chi-square statistic (&chi;<sup>2</sup>) is {comparison} than the {critical}, '
+			f'so we {action} the {NULL_HYPOTHESIS}.'
+			for action in (reject, fail_to_reject)
+			for comparison in ('greater', 'less')
+		]
+		decision = decisions[0 if statistic > critical_value else 3]
+	else:
+		decisions = [
+			f'Reject the {NULL_HYPOTHESIS}. The departure is significant.',
+			f'Reject the {NULL_HYPOTHESIS}. The departure is not significant.',
+			f'Fail to reject the {NULL_HYPOTHESIS}. The departure is significant.',
+			f'Fail to reject the {NULL_HYPOTHESIS}. The departure is not significant.',
+			f'Fail to reject the {NULL_HYPOTHESIS}. The data prove the expected ratio.',
+		]
+		decision = decisions[0 if p_value < ALPHA else 3]
+		random.shuffle(decisions)
 	questions.append((f'What do you conclude at a {SIGNIFICANCE} of {ALPHA:.2f}?', decisions, decision))
 	parts = [bptools.formatBB_MC_Question(number, f'<p>{stem}</p>', choices, key)
 		for number, (stem, choices, key) in enumerate(questions, 1)]
-	return QuestionChain(setup_tables(observed, expected), parts)
+	return QuestionChain(setup_tables(observed, expected, statistic if short_exam else None), parts)
 
 
 #============================================
 def main() -> None:
-	collect_and_write_chains(make_chain)
+	parser = make_chain_parser(description=__doc__,
+		short_exam_help='Generate the 5-question exam with a filled-in chi-square total (default: 8-question quiz).')
+	args = parser.parse_args()
+	collect_and_write_chains(lambda: make_chain(args.short_exam), args=args)
 
 
 if __name__ == '__main__':
