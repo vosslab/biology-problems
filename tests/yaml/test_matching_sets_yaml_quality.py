@@ -22,6 +22,25 @@ def test_matching_sets_yaml_quality():
 	assert errors == [], "Matching sets YAML errors:\n" + "\n".join(errors)
 
 
+def test_matching_key_length_warning_counts_visible_characters(tmp_path):
+	checker = import_from_repo_path("problems/matching_sets/check_matching_yaml.py")
+	bank = tmp_path / "matching.yml"
+	data = {
+		"keys description": "titles",
+		"values description": "descriptions",
+		"matching pairs": {"<b>A &amp; B</b>": ["X & Y", "Longer description", "Tiny"]},
+	}
+	bank.write_text(yaml.safe_dump(data))
+	issue, = checker.validate_yaml_path(bank)
+	assert issue.severity == "WARN"
+	assert "5 > 4 visible characters" in issue.message
+	assert "'Tiny'" in issue.message
+
+	data["keys as choices"] = False
+	bank.write_text(yaml.safe_dump(data))
+	assert checker.validate_yaml_path(bank) == []
+
+
 def _exclude_pair_set(doc):
 	excluded = set()
 	for key in ("exclude pairs", "exclude_pairs"):

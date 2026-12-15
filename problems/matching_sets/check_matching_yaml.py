@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 # PIP3 modules
+import lxml.html
 import yaml
 
 
@@ -131,6 +132,11 @@ def _parse_yaml_all_docs(yaml_path, raw_text):
 		return list(yaml.load_all(raw_text, Loader=UniqueKeyLoader))
 	except yaml.YAMLError as exc:
 		raise ValueError(f"YAML parse error: {exc}") from exc
+
+
+def _visible_length(text: str) -> int:
+	fragment = lxml.html.fragment_fromstring(text, create_parent=True)
+	return len(' '.join(fragment.text_content().split()))
 
 
 def _validate_matching_sets_yaml(yaml_path, doc):
@@ -378,6 +384,17 @@ def _validate_matching_sets_yaml(yaml_path, doc):
 					message="`matching pairs` values must be a string or list of strings",
 				)
 			)
+		if keys_as_choices is True and isinstance(key, str) and key.strip():
+			key_length = _visible_length(key)
+			descriptions = value if isinstance(value, list) else [value]
+			for description in descriptions:
+				if not isinstance(description, str) or not description.strip():
+					continue
+				description_length = _visible_length(description)
+				if key_length > description_length:
+					issues.append(YamlIssue(yaml_path=yaml_path, severity="WARN",
+						message=f"Matching key {key!r} is longer than its description "
+						f"({key_length} > {description_length} visible characters): {description!r}"))
 
 	return issues
 

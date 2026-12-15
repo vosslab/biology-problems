@@ -45,6 +45,8 @@
 - Let matching banks use their keys as choices and use that orientation for Disney movie titles.
 - Make YAML matching keys the choices by default, with an explicit reverse orientation for
   banks whose values are short or intentionally shared answers.
+- Document short keys and longer descriptions in the matching authoring guide and warn
+  when a key is longer than a description in the default orientation.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

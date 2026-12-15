@@ -7,7 +7,7 @@ This folder contains YAML "matching set" banks and small helper scripts that tur
 1. Copy `problems/matching_sets/TEMPLATE.yml` to a new file (pick a clear name like `enzyme_classes.yml`).
    - Suggested naming convention: use a clear topic prefix so sets map to chapters, like `enzymes_*`, `macromolecules_*`, `membranes_*`, `genetics_*`, `cell_biology_*`, `metabolism_*`.
 2. Edit the four description lines: `key description`, `keys description`, `value description`, `values description`.
-3. Add 8 to 20 keys under `matching pairs:` (your left column concepts).
+3. Add 8 to 20 short terms or titles as keys under `matching pairs:`.
 4. For each key, add phrasing variants only where real alternative phrasings exist (see Values without cues in [QUESTION_PEDAGOGY_GUIDE.md](../../docs/QUESTION_PEDAGOGY_GUIDE.md)).
 5. Test-generate a small sample (see `Quick Test Commands` below).
 
@@ -43,8 +43,8 @@ If your goal is to test conceptual claims, misconception discrimination, or "whi
 
 Each YAML file defines:
 
-- A set of **keys** (the left column of the match list)
-- A set of **values** (the right column; one value per key per question)
+- A set of **keys** (short terms or titles that become the choice bank by default)
+- A set of **values** (descriptions, with one variant drawn per key for each question)
 - Optional rules that control wording, formatting, and "do not place these together" exclusions
 
 ### Required Top-Level Keys
@@ -57,14 +57,17 @@ Each YAML file defines:
 
 Internally, a matching question is represented as:
 
-- `prompts_list`: the left-column headings (your YAML keys)
-- `choices_list`: the right-column options (your YAML values)
+- `prompts_list`: the descriptions students match to the choices. These become numbered
+  blanks in a printed exam.
+- `choices_list`: the short terms or titles. These become lettered choices in a printed exam.
 
-In other words: keys become prompts, and values become choices.
+The default maps YAML keys to `choices_list` and the selected description variants to
+`prompts_list`. Set `keys as choices: false` when the bank intentionally uses its values as
+choices, for example when several keys share a category as their answer.
 
 ## Deterministic Prompt Colors (default behavior)
 
-For MATCH questions, this repo will automatically color the `prompts_list` (left-column headings) using a deterministic color wheel, to make matching tables easier to scan.
+For MATCH questions, this repo will automatically color `prompts_list` using a deterministic color wheel, to make matching tables easier to scan.
 
 - Colors are assigned deterministically by sorting prompts alphabetically, so the same prompt set gets the same colors run-to-run.
 - If any prompt already contains HTML color markup (for example `<span style="color: ...">`), automatic prompt coloring is disabled for the entire question (so author-chosen colors are preserved).
@@ -72,11 +75,12 @@ For MATCH questions, this repo will automatically color the `prompts_list` (left
 ### Common Optional Top-Level Keys
 
 - `items to match per question`: how many key/value pairs appear in each matching question (default is `5` in the scripts)
+- `keys as choices`: defaults to `true` for matching questions. Set it to `false` to use the values as choices.
 - `question override`: HTML/text that replaces the default question prompt
 - `replacement_rules`: a mapping of literal substring replacements (often used for coloring or consistent formatting)
-- `exclude pairs`: a list of 2-item lists like `[key_a, key_b]` to prevent those two keys from appearing in the same question. `null` means no exclusions. `exclude_pairs` is accepted as the same field. The list must be shorter than the prompt list. Prompts stay short and reusable. Do not add an exclude pair for every wording of one choice.
+- `exclude pairs`: a list of 2-item lists like `[key_a, key_b]` to prevent those two keys from appearing in the same question. `null` means no exclusions. `exclude_pairs` is accepted as the same field. The list must be shorter than the list of keys. Do not add an exclude pair for every wording of one choice.
 - `distractor only`: Latin-style wrong answers used only by the which-one multiple-choice generators. These strings are never matching keys and never correct answers. They are ignored when the question is flipped to ask for a meaning. `null` means none.
-- `unused choices`: extra right-hand answers for a matching question. They are shown, and none of them is a correct match. `null` means none. The note then says that one choice, or not every choice, will not be used.
+- `unused choices`: extra entries in the choice bank. They are shown, and none of them is a correct match. `null` means none. The note tells students that the bank contains unused choices.
 
 ### Optional (Recommended) Metadata Keys
 
@@ -94,17 +98,18 @@ The typical pattern is:
 
 ```yml
 matching pairs:
-  Key A:
-    - value A1
-    - value A2
-  Key B:
-    - value B1
+  Movie title:
+    - First description of the movie
+    - Alternate description of the same movie
 ```
 
 Notes:
 
 - Each key must map to a YAML list (even if you only have one value).
 - For each generated question, the generator will pick **one** value per key (randomly from that key's list).
+- For the default orientation, keep the key no longer than **each** of its descriptions:
+  `len(key) <= len(description)`. Count visible characters after stripping HTML markup,
+  decoding entities, and normalizing whitespace. The YAML checker warns about longer keys.
 - Values may contain HTML (for example `<sub>`, `<strong>`, `<p>`) and/or HTML entities (for example `&Delta;`).
 
 ## Biology Pattern: One Concept Per Key (with phrasing variants)
@@ -215,13 +220,13 @@ Three quick checks that prevent "test-taking" answers:
 
 ### Normalize Formatting So Values Do Not "Telegraph" The Match
 
-A very common matching-bank failure mode is that the value repeats a key word from the prompt.
+A very common matching-bank failure mode is that the description repeats a distinctive word from the key.
 That makes the item solvable by scanning for the repeated word instead of understanding the biology.
 
 Quick check:
 
-- If a prompt contains a distinctive word (for example `adenylyl`, `rhodopsin`, `transducin`, `phosphodiesterase`), do not repeat that same word in its matching values.
-- Prefer functional descriptions that avoid the prompt noun (for example "enzyme that produces cAMP from ATP" instead of "adenylyl cyclase that produces cAMP").
+- If a key contains a distinctive word (for example `adenylyl`, `rhodopsin`, `transducin`, `phosphodiesterase`), avoid repeating it in the descriptions.
+- Prefer functional descriptions that avoid the key noun (for example "enzyme that produces cAMP from ATP" instead of "adenylyl cyclase that produces cAMP").
 
 ## Difficulty Control (quick slider)
 
