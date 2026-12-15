@@ -14,8 +14,9 @@ def make_chain() -> bpq_chains.writer.QuestionChain:
 	"""Use one linked draw so the map distance is meaningful."""
 	mapping = tetrad_map_class_lib.TetradMappingClass(2, debug=False)
 	mapping.setup_question()
-	total = mapping.progeny_count_int
 	tetrads = mapping.progeny_tetrads_count_dict
+	tetrad_chain_lib.vary_parental_count(tetrads, mapping.tetrads_by_class['pd'])
+	total = sum(tetrads.values())
 	first, second = mapping.parental_genotypes_tuple
 	setup = (
 		f'<p>Two haploid yeast strains, <code>{first}</code> and <code>{second}</code>, '
@@ -35,13 +36,14 @@ def make_chain() -> bpq_chains.writer.QuestionChain:
 	]
 	tt_count = tetrads[mapping.tetrads_by_class['tt']]
 	npd_count = tetrads[mapping.tetrads_by_class['npd']]
-	choices, answer = tetrad_chain_lib.distance_choices(tt_count, npd_count, total)
+	pd_count = tetrads[mapping.tetrads_by_class['pd']]
+	choices, answer = tetrad_chain_lib.distance_choices([tt_count], [npd_count], [pd_count])
 	parts = [
 		bpq_chains.writer.MatchingPart('<p>Match each tetrad set to its class.</p>',
 			prompts, tetrad_chain_lib.CLASS_CHOICES, matches),
 		bptools.formatBB_MC_Question(2, '<p>What do the tetrad counts indicate about these genes?</p>',
 			linkage_choices, linkage_choices[0]),
-		bptools.formatBB_MC_Question(3, '<p>Which calculation gives the map distance between these genes?</p>',
+		bptools.formatBB_MC_Question(3, '<p>Which calculation uses the correct tetrad counts for the map distance?</p>',
 			choices, answer),
 	]
 	return bpq_chains.writer.QuestionChain(setup, parts)

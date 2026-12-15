@@ -132,7 +132,19 @@ def generate_choices(answer: int, num_genes: int, num_choices: int,
 				powers[2 ** power2 * 3 ** power3] = (power2, power3)
 	if answer not in powers or not 2 <= num_choices <= len(powers):
 		raise ValueError('Requested choice count cannot be supplied for this cross')
-	wrong = random.sample([value for value in powers if value != answer], num_choices - 1)
+	if question_type == 'phenotypes':
+		# Reserve at most one quarter of the distractors for confusing genotypes with phenotypes.
+		num_with_three = (num_choices - 1) // 4
+		num_powers_of_two = num_choices - num_with_three
+		# At small locus counts, an extra power of two models counting too many variable loci.
+		for power in range(num_genes + 1, num_powers_of_two):
+			powers[2 ** power] = (power, 0)
+		powers_of_two = [value for value, (_, power3) in powers.items() if value != answer and power3 == 0]
+		multiples_of_three = [value for value, (_, power3) in powers.items() if value != answer and power3 > 0]
+		wrong = random.sample(powers_of_two, num_powers_of_two - 1)
+		wrong += random.sample(multiples_of_three, num_with_three)
+	else:
+		wrong = random.sample([value for value in powers if value != answer], num_choices - 1)
 	choices = []
 	answer_text = ''
 	for value in sorted(wrong + [answer]):

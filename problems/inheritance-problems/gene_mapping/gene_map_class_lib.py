@@ -996,24 +996,17 @@ class GeneMappingClass:
 
 		total_str = f'{self.progeny_count_int:,d}'
 		if emphasize_counts:
-			denominator = bptools.colorHTMLText(f'&divide; {total_str}', '666666')
-			choice_text = f'<strong>{numerator_str}</strong> {denominator} = '
-			choice_text += f'{val_sum:,d} {denominator} '
-		else:
-			choice_text = f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
-			choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{total_str}</sub> = '
+			scale = bptools.colorHTMLText(f'&divide; {total_str} &times; 100', '666666')
+			distance = gml.testcross_distance(val_sum, self.progeny_count_int)
+			return f'<strong>{numerator_str}</strong> {scale} &asymp; {float(distance):.1f} cM'
 
 		# Calculate the fraction as a decimal and convert to centiMorgans (cM)
+		choice_text = f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
+		choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{total_str}</sub> = '
 		float_val = val_sum / float(self.progeny_count_int)
 		rate = f'{float_val:.4f}'
 		distance = f'{float_val * 100:.2f}'
-		if emphasize_counts:
-			rate = rate.rstrip('0').rstrip('.')
-			distance = distance.rstrip('0').rstrip('.')
-			relation = '=' if round(float_val, 4) == float_val else '&asymp;'
-			choice_text += f'{relation} {rate} = {distance} cM'
-		else:
-			choice_text += f'{rate} = <strong>{distance} cM</strong>'
+		choice_text += f'{rate} = <strong>{distance} cM</strong>'
 
 		return choice_text
 
@@ -1202,15 +1195,20 @@ class GeneMappingClass:
 			mixed_pairs = [[p, r] for p in parent_counts for r in recomb_counts]
 			random.shuffle(mixed_pairs)
 			candidates = singles + remaining_singles + mixed_pairs + [parent_counts]
-			answer_distance = f'{100 * sum(recomb_counts) / self.progeny_count_int:.2f}'
+			def distance_key(values: list[int]) -> float:
+				if emphasize_counts:
+					return float(gml.testcross_distance(sum(values), self.progeny_count_int))
+				return float(f'{100 * sum(values) / self.progeny_count_int:.2f}')
+
+			answer_distance = distance_key(recomb_counts)
 			choices_by_distance = {answer_distance: answer_text}
 			high_distances = []
 			for values in candidates:
 				if len(choices_by_distance) >= num_choices:
 					break
-				distance = f'{100 * sum(values) / self.progeny_count_int:.2f}'
+				distance = distance_key(values)
 				if distance not in choices_by_distance:
-					if float(distance) >= 49:
+					if distance >= 49:
 						if len(high_distances) >= (num_choices - 1) // 2:
 							continue
 						high_distances.append(distance)
@@ -1218,7 +1216,7 @@ class GeneMappingClass:
 			# Duplicate counts can leave fewer distinct choices than requested.
 			while 2 * len(high_distances) > len(choices_by_distance) - 1:
 				del choices_by_distance[high_distances.pop()]
-			return [choices_by_distance[d] for d in sorted(choices_by_distance, key=float)], answer_text
+			return [choices_by_distance[d] for d in sorted(choices_by_distance)], answer_text
 
 		# Calculate the parental fraction and add as an incorrect distractor choice
 		parent_values = self.get_counts_from_genotype_list(self.parental_genotypes_tuple)

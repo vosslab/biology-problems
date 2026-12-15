@@ -103,6 +103,8 @@ the key. A separate quarter-turn enumeration verifies the keys in tests.
 The figure uses an orthographic isometric projection, equal scales for all objects, dark
 edges, and three grayscale face values on white. Exposed faces are drawn from back to front.
 Selected views show every cube and change the reference viewing direction for the key.
+The target and choices have distinct projected cube positions and bend directions when read
+from either end of a chain.
 The SVG has a stable 660 by 370 viewBox, editable polygon groups, live labels, and a title
 and description. Its embed mode is an SVG data image in the BBQ stem. Inspect it at screen
 size and at the roughly 6.5-inch width of the printed bonus page.

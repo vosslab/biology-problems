@@ -3,7 +3,7 @@
 
 import itertools
 import random
-from collections import Counter
+from collections import defaultdict
 
 import bptools
 
@@ -62,6 +62,7 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 	parent = random.choice(genemaplib.generate_genotypes(genes))
 	tetrads = draw_counts(genes, parent)
 	parental_tetrad = tetradlib.make_ditype_from_genotype_str(parent, genes)
+	tetrad_chain_lib.vary_parental_count(tetrads, parental_tetrad)
 	other_parent = genemaplib.invert_genotype(parent, genes)
 	total = sum(tetrads.values())
 	locus_pairs = list(itertools.combinations(range(len(genes)), 2))
@@ -76,22 +77,24 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 		pair = '&ndash;'.join(gene_pair)
 		projected = tetrad_solver_lib.get_pair_genotypes_from_tetrad(parental_tetrad, loci)
 		_, parental_phase = tetrad_solver_lib.classify_pair_tetrad(projected)
-		counts = Counter()
+		counts_by_class = defaultdict(list)
 		matches = []
 		for tetrad, count in sorted(tetrads.items()):
 			classification = classify_tetrad(tetrad, loci, parental_phase)
 			matches.append(classification)
-			counts[classification] += count
+			counts_by_class[classification].append(count)
 
 		if short_exam and index > 0:
 			preclassified[gene_pair.lower()] = [CLASS_CODES[match] for match in matches]
 		else:
 			stem = f'<p>For <strong>{pair}</strong>, match each tetrad set to its class. Letters may repeat.</p>'
 			parts.append(MatchingPart(stem, prompts, tetrad_chain_lib.CLASS_CHOICES, matches))
-		stem = f'<p>Which calculation gives the direct map distance for <strong>{pair}</strong>?</p>'
-		choices, answer = tetrad_chain_lib.distance_choices(counts[TT], counts[NPD], total)
+		stem = f'<p>Which calculation uses the correct tetrad counts for the <strong>{pair}</strong> map distance?</p>'
+		tt_sets = counts_by_class[TT]
+		npd_sets = counts_by_class[NPD]
+		choices, answer = tetrad_chain_lib.distance_choices(tt_sets, npd_sets, counts_by_class[PD])
 		parts.append(bptools.formatBB_MC_Question(len(parts) + 1, stem, choices, answer))
-		distances[gene_pair] = tetrad_solver_lib.calculate_distance_from_counts(counts[TT], counts[NPD], total)
+		distances[gene_pair] = tetrad_solver_lib.calculate_distance_from_counts(sum(tt_sets), sum(npd_sets), total)
 
 	instructions = (
 		'Use only the named gene pair when classifying each set. You can record classifications '

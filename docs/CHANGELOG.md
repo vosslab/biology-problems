@@ -65,6 +65,17 @@
 
 ### Behavior or Interface Changes
 
+- Show individual worksheet counts as sums in the tetrad chain distance choices and keep the
+  worked cM results.
+- Require distinct projected orientations for the mental-rotation target and every choice.
+- Use mostly powers of two for offspring phenotype-count distractors, with at most one quarter
+  of the distractors containing a factor of three.
+- Show fly testcross distances in cM to one decimal place and repeat the two supplied distances
+  in the short exam's gene-order question.
+- Generate fractional distances in the fly testcross and tetrad chains and show all distance
+  choices to two decimal places.
+- Keep the supplied map distance equation fixed across tetrad chain choices and vary the
+  tetrad counts students must select and tally.
 - Use generic monospace styling for allele combinations in testcross chain choices.
 - Emphasize the changing counts and weights in gene-mapping chain calculations while retaining
   their worked steps and results. Show the expected double-crossover count as a number in
@@ -105,6 +116,8 @@
 
 - Load the numbered-card bag and riddle train illustrations from `data/` using the shared
   `bptools.get_repo_data_path()` helper.
+
+- Use 16 px train riddle text and provide a printed answer line in the SVG when requested.
 
 - Archive older entries in [CHANGELOG-2026-12a.md](CHANGELOG-2026-12a.md).
 

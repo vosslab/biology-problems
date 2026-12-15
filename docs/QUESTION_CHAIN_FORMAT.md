@@ -65,8 +65,8 @@ The generator defaults to four genes. The Genetics Final task passes `-g 6`.
 Use `-e` or `--short-exam` on chain generators that offer a short exam.
 Generators enable this option by passing `short_exam_help` to `make_chain_parser()`.
 
-The two-point and three-point testcross chains and the two-gene and three-gene tetrad
-chains generate counts that yield exact whole-number distance answers by default.
+Both fly testcross chains and both tetrad chains use fractional distance answers.
+Fly testcross choices show map distances in cM to one decimal place. Tetrad choices use two.
 
 The short exam from `three_gene_tetrad_chain.py` has 10 questions.
 The worksheet fills in the tetrad classes for two gene pairs and asks students to classify the
@@ -74,10 +74,10 @@ six sets for the remaining pair, calculate all three distances, and identify the
 The default worksheet asks for all 18 classifications and has 22 questions.
 
 The default `three_point_testcross_chain.py` worksheet is the 11-question quiz. The eight-question
-exam supplies the recombination frequencies for two named gene pairs. Students identify
-recombinant pairs, calculate the frequency for the remaining gene pair, and count the observed
-double-crossover offspring. Both versions show the calculation for the expected double-crossover
-count in the interference question.
+exam supplies the map distances for two named gene pairs and repeats them in the gene-order
+question. Students identify recombinant pairs, calculate the distance for the remaining gene
+pair, and count the observed double-crossover offspring. Both versions show the calculation for
+the expected double-crossover count in the interference question.
 
 The `dihybrid_chi_square_chain.py` short exam has five questions. Students
 choose the null hypothesis, calculate one row contribution, find the degrees of freedom and

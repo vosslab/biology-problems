@@ -50,6 +50,12 @@ def test_shared_cross_asks_for_both_parents_gametes(monkeypatch: pytest.MonkeyPa
 		choice = part.choices_list[part.answer_index]
 		answer = lxml.html.fragment_fromstring(choice, create_parent=True).text_content()
 		assert int(answer.rsplit('=', 1)[-1]) == expected
+	phenotypes = chain.parts[-1]
+	values = [int(lxml.html.fragment_fromstring(choice, create_parent=True).text_content().rsplit('=', 1)[-1])
+		for choice in phenotypes.choices_list]
+	assert len(values) == len(set(values)) == 5
+	assert values[phenotypes.answer_index] == 16
+	assert sum(value % 3 == 0 for value in values) == 1
 
 
 def test_saved_scenario_is_reusable_and_protected(tmp_path: pathlib.Path) -> None:

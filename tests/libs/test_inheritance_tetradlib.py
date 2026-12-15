@@ -1,4 +1,6 @@
 
+import re
+
 from lib_test_utils import import_from_repo_path
 
 import lxml.etree
@@ -69,6 +71,30 @@ def test_two_gene_distance_skips_ambiguous_parental_counts() -> None:
 	counts = generator.construct_progeny_counts(20, 1200)
 	assert sum(counts.values()) == 1200
 	assert (counts['tt'] / 2 + 3 * counts['npd']) * 100 / 1200 == 20
+
+
+def test_tetrad_chain_distance_choices_vary_counts_in_the_supplied_equation() -> None:
+	generator = import_from_repo_path('problems/inheritance-problems/gene_mapping/tetrad_chain_lib.py')
+	tt_sets, npd_sets, pd_sets = [1176, 1710], [27, 120], [850, 1571]
+	choices, answer = generator.distance_choices(tt_sets, npd_sets, pd_sets)
+	worksheet_counts = {0, *tt_sets, *npd_sets, *pd_sets}
+	inputs = set()
+	for choice in choices:
+		document = lxml.html.fragment_fromstring(choice, create_parent=True)
+		tt_text, npd_text = document.xpath('.//strong/text()')
+		prefix = f'(\u00bd \u00d7 {tt_text} + 3 \u00d7 {npd_text}) \u00f7 5,454 \u00d7 100 \u2248 '
+		match = re.fullmatch(re.escape(prefix) + r'(\d+\.\d{2}) cM', document.text_content())
+		assert match is not None
+		tt, npd = (tuple(int(count.replace(',', '')) for count in re.findall(r'[\d,]+', term))
+			for term in (tt_text, npd_text))
+		assert set(tt + npd) <= worksheet_counts
+		inputs.add((tt, npd))
+		assert float(match[1]) == pytest.approx((sum(tt) / 2 + 3 * sum(npd)) / 5454 * 100, abs=0.005)
+		if choice == answer:
+			assert tt_text == '(1,176 + 1,710)'
+			assert npd_text == '(27 + 120)'
+	assert answer in choices
+	assert len(inputs) == len(choices) == 4
 
 
 @pytest.mark.parametrize(('short_exam', 'question_count'), [(False, 22), (True, 10)])

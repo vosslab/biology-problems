@@ -5,12 +5,18 @@ import copy
 import math
 import random
 import itertools
+from fractions import Fraction
 from functools import lru_cache
 
 import bptools
 import genemap_art.individual_phenotypes as individual_phenotypes
 
 debug = False
+
+#===========================================================
+def testcross_distance(recombinants: int, total: int) -> Fraction:
+	"""Return the fly chain map distance in cM at the displayed precision."""
+	return round(Fraction(100 * recombinants, total), 1)
 
 #===========================================================
 # Function to generate a unique set of gene letters

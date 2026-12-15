@@ -1,7 +1,11 @@
 """Build a shared scenario for the two- and three-point testcross chains."""
 
+# Standard Library
+import itertools
+
 # Local repo modules
 import gene_map_class_lib
+import genemaplib
 
 
 #============================================
@@ -17,10 +21,10 @@ def genotype_choice(genotype: str, dark_colors: list, light_colors: list) -> str
 
 #============================================
 def draw_cross(num_genes: int) -> gene_map_class_lib.GeneMappingClass:
-	"""Draw whole-number distances and identifiable crossover classes."""
+	"""Draw fractional distances and identifiable crossover classes."""
 	for _ in range(100):
 		cross = gene_map_class_lib.GeneMappingClass(num_genes)
-		cross.question_type = 'num'
+		cross.question_type = 'mc'
 		cross.setup_question()
 		counts = cross.genotype_counts
 		ranked = sorted(counts, key=counts.get)
@@ -32,6 +36,13 @@ def draw_cross(num_genes: int) -> gene_map_class_lib.GeneMappingClass:
 			if (not double_count or counts[ranked[1]] == counts[ranked[2]]
 					or double_count != cross.progeny_groups_count_dict[(1, 3)]):
 				continue
+		distances = []
+		for pair in itertools.combinations(cross.gene_letters_str, 2):
+			recombinants = cross.get_all_recombinants_for_gene_pair(pair)
+			count = sum(counts[genotype] for genotype in recombinants)
+			distances.append(genemaplib.testcross_distance(count, cross.progeny_count_int))
+		if any(value.denominator == 1 for value in distances) or len(set(distances)) != len(distances):
+			continue
 		return cross
 	raise ValueError('Could not draw a testcross with identifiable crossover classes')
 

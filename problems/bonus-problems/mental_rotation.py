@@ -36,7 +36,7 @@ def normalize(points: tuple) -> tuple:
 
 #============================================
 def rotated_views(points: tuple) -> list:
-	"""Enumerate the 24 signed axis permutations with determinant +1."""
+	"""Enumerate the 24 proper rotations while preserving the chain's traversal order."""
 	views = []
 	for axes in itertools.permutations(range(3)):
 		inversions = sum(axes[i] > axes[j] for i in range(3) for j in range(i + 1, 3))
@@ -46,14 +46,14 @@ def rotated_views(points: tuple) -> list:
 			turned = tuple(tuple(signs[i] * point[axes[i]] for i in range(3)) for point in points)
 			# The camera direction in the object's frame distinguishes depth from picture-plane turns.
 			camera = tuple(signs[axes.index(i)] for i in range(3))
-			views.append((normalize(turned), camera))
+			views.append((turned, camera))
 	return views
 
 
 #============================================
 def rotation_key(points: tuple) -> tuple:
 	"""Canonical geometry under translation and proper rotations only."""
-	key = min(view for view, _ in rotated_views(points))
+	key = min(normalize(view) for view, _ in rotated_views(points))
 	return key
 
 
@@ -100,6 +100,27 @@ def all_cubes_visible(cubes: tuple) -> bool:
 
 
 #============================================
+def project_lattice(point: tuple) -> tuple:
+	"""Project to integer screen coordinates before scaling the two axes."""
+	x, y, z = point
+	return x - y, x + y - 2 * z
+
+
+#============================================
+def projected_view_keys(path: tuple) -> tuple:
+	"""Identify the visible bend sequence and occupied cube positions."""
+	projected = [project_lattice(point) for point in path]
+	steps = ((bx - ax, by - ay) for (ax, ay), (bx, by) in itertools.pairwise(projected))
+	directions = tuple(step for step, _ in itertools.groupby(steps))
+	# Comparing from either endpoint also catches the same pose with the arms reversed.
+	reversed_directions = tuple((-dx, -dy) for dx, dy in reversed(directions))
+	orientation = min(directions, reversed_directions)
+	left, top = map(min, zip(*projected))
+	positions = tuple(sorted((x - left, y - top) for x, y in projected))
+	return orientation, positions
+
+
+#============================================
 def make_puzzle() -> tuple:
 	"""Draw a reference and three distinct error-derived distractors of equal cube count."""
 	for _ in range(100):
@@ -125,25 +146,38 @@ def make_puzzle() -> tuple:
 		if not all(view_sets):
 			continue
 		reference, reference_camera = random.choice(view_sets[0])
-		depth_turns = [view for view, camera in view_sets[0]
-			if camera != reference_camera and view != reference]
-		if not depth_turns:
+		orientation, positions = projected_view_keys(reference)
+		used_orientations = {orientation}
+		used_positions = {positions}
+		objects = []
+		for index, views in enumerate(view_sets):
+			candidates = []
+			for view, camera in views:
+				if index == 0 and camera == reference_camera:
+					continue
+				orientation, positions = projected_view_keys(view)
+				if orientation not in used_orientations and positions not in used_positions:
+					candidates.append((view, orientation, positions))
+			if not candidates:
+				break
+			view, orientation, positions = random.choice(candidates)
+			objects.append(normalize(view))
+			used_orientations.add(orientation)
+			used_positions.add(positions)
+		if len(objects) != len(view_sets):
 			continue
-		objects = [random.choice(depth_turns)]
-		objects += [random.choice(views)[0] for views in view_sets[1:]]
 		correct = objects[0]
 		random.shuffle(objects)
 		answer_index = objects.index(correct)
-		return reference, objects, answer_index
+		return normalize(reference), objects, answer_index
 	raise RuntimeError('Could not construct a visible, unambiguous mental rotation puzzle')
 
 
 #============================================
 def project(point: tuple) -> tuple:
 	"""Orthographic isometric projection looking from positive XYZ toward the origin."""
-	x, y, z = point
-	result = ((x - y) * math.sqrt(3) / 2, (x + y) / 2 - z)
-	return result
+	x, y = project_lattice(point)
+	return x * math.sqrt(3) / 2, y / 2
 
 
 #============================================

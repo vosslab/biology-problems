@@ -106,16 +106,19 @@ def test_three_point_short_exam_names_every_pair_and_shows_expected_double_cross
 	assert len(full.parts) == 11
 	assert len(short.parts) == 8
 	setup = lxml.html.fragment_fromstring(short.setup_html, create_parent=True).text_content()
-	assert 'between genes A and C is 14%' in setup
-	assert 'between genes B and C is 21%' in setup
+	reminder = 'Genes A and C are 14.0 cM apart. Genes B and C are 21.0 cM apart.'
+	assert reminder in setup
 	assert sum('Choose two answers.' in part.question_text for part in short.parts) == 3
-	frequency, = [part for part in short.parts if 'gives the recombination frequency' in part.question_text]
-	stem = lxml.html.fragment_fromstring(frequency.question_text).text_content()
-	assert stem == 'Which calculation gives the recombination frequency between genes A and B?'
-	assert frequency.answer_text.endswith('31%')
+	distance, = [part for part in short.parts if 'gives the map distance' in part.question_text]
+	stem = lxml.html.fragment_fromstring(distance.question_text).text_content()
+	assert stem == 'Which calculation gives the map distance between genes A and B?'
+	assert distance.answer_text.endswith('31.0 cM')
 	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
 	for chain in (full, short):
-		gene_order, = [part for part in chain.parts if 'Which gene order fits the data?' in part.question_text]
+		gene_order, = [part for part in chain.parts if 'Which gene order' in part.question_text]
+		order_stem = lxml.html.fragment_fromstring(gene_order.question_text, create_parent=True).text_content()
+		assert (reminder in order_stem) == (chain is short)
+		assert '31.0 cM' not in order_stem
 		for choice in gene_order.choices_list:
 			labels = lxml.html.fragment_fromstring(choice, create_parent=True).xpath('./strong/span')
 			assert sorted(label.text_content() for label in labels) == ['A', 'B', 'C']
@@ -136,19 +139,27 @@ def test_interference_choices_keep_one_denominator_when_rounded_results_coincide
 	assert all(choice.xpath('.//span[@style="color: #666666;"]/text()') == ['20,472'] for choice in choices)
 
 
-@pytest.mark.parametrize(('script', 'distance_count', 'unit'), [
-	('two_point_testcross_chain', 1, ' cM'),
-	('three_point_testcross_chain', 3, '%'),
-	('two_gene_tetrad_chain', 1, ' cM'),
-	('three_gene_tetrad_chain', 3, ' cM'),
+@pytest.mark.parametrize(('script', 'kwargs', 'distance_count', 'precision'), [
+	('two_point_testcross_chain', {}, 1, 1),
+	('three_point_testcross_chain', {}, 3, 1),
+	('three_point_testcross_chain', {'short_exam': True}, 1, 1),
+	('two_gene_tetrad_chain', {}, 1, 2),
+	('three_gene_tetrad_chain', {}, 3, 2),
+	('three_gene_tetrad_chain', {'short_exam': True}, 3, 2),
 ])
-def test_gene_mapping_chains_default_to_exact_whole_number_distances(script, distance_count, unit):
+def test_gene_mapping_chains_use_fractional_keys_and_uniform_precision(script, kwargs, distance_count, precision):
 	generator = import_from_repo_path(f'problems/inheritance-problems/gene_mapping/{script}.py')
-	answers = [part.answer_text for part in generator.make_chain().parts if hasattr(part, 'answer_text')
-		and part.answer_text.endswith(unit) and ('map distance' in part.question_text
-			or 'calculation gives the recombination frequency' in part.question_text)]
-	assert len(answers) == distance_count
-	for answer in answers:
-		calculation = lxml.html.fragment_fromstring(answer, create_parent=True).text_content()
-		assert '\u2248' not in calculation
-		assert re.search(r' = [0-9]+' + unit + r'$', calculation)
+	distance_items = [part for part in generator.make_chain(**kwargs).parts if hasattr(part, 'answer_text')
+		and part.answer_text.endswith(' cM') and 'map distance' in part.question_text]
+	assert len(distance_items) == distance_count
+	for item in distance_items:
+		distances = set()
+		for choice in item.choices_list:
+			calculation = lxml.html.fragment_fromstring(choice, create_parent=True).text_content()
+			assert '\u2248' in calculation
+			result = re.search(rf'\d+\.(\d{{{precision}}}) cM$', calculation)
+			assert result is not None
+			distances.add(result[0])
+			if choice == item.answer_text:
+				assert int(result[1]) != 0
+		assert len(distances) == len(item.choices_list)
