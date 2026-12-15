@@ -21,6 +21,7 @@
 
 ### Behavior or Interface Changes
 
+- Put the bold tetrad set label and count on one line beneath each ascus illustration.
 - Bold the colored gene letters in testcross and tetrad gene-order choices.
 - Use Extra dark tetrad-class colors and carry the worksheet's gene colors into gene-order choices.
 - Exclude pairs of taxa with similar label colors from the same gene-tree question.
@@ -42,6 +43,8 @@
 - Give the riddle bubble more of the canvas by reducing the locomotive and narrowing its column.
 - Crop mental-rotation SVGs to a shared canvas sized to the projected cubes.
 - Let matching banks use their keys as choices and use that orientation for Disney movie titles.
+- Make YAML matching keys the choices by default, with an explicit reverse orientation for
+  banks whose values are short or intentionally shared answers.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

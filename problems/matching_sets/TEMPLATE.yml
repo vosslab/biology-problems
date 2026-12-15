@@ -1,6 +1,7 @@
 #YAML file for Matching Questions
 
 items to match per question: 4
+# Keys are lettered choices. Values are numbered prompts, with one variant drawn per key.
 
 
 #both singular and plural

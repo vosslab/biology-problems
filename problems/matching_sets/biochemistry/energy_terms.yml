@@ -1,4 +1,5 @@
 items to match per question: 2
+keys as choices: false
 question override: Match each energy requirement category with its corresponding energy
   term.
 key description: energy requirement category

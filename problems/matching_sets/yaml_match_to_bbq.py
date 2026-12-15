@@ -31,7 +31,7 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 		exclude_pairs_list = yaml_data.get('exclude_pairs') or []
 
 	list_of_complete_questions = []
-	keys_as_choices = yaml_data.get('keys as choices', False)
+	keys_as_choices = yaml_data.get('keys as choices', True)
 
 	#MAT TAB question text TAB answer text TAB matching text TAB answer two text TAB matching two text
 	#"Match each of the following <keys> with their corresponding <values>"

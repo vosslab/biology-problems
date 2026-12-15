@@ -45,9 +45,9 @@ def mini_genotype_table(genotype_str):
 #===========================================================
 def _make_visual_panel(rows: list, gene_letters: str, colors: tuple, *, compact: bool = False) -> str:
 	columns = 3 if len(gene_letters) == 3 else 4
-	width, set_label_size = 156, '0.85em'
+	width = 156
 	if compact:
-		columns, width, set_label_size = 2, 104, '1em'
+		columns, width = 2, 104
 	td_center = 'align="center" style="border: 1px solid #888; padding: 2px;"'
 	table = '<table style="border-collapse: collapse; color: #202020; background: #ffffff;">'
 	for index, (set_number, tetrad_tuple, count) in enumerate(rows):
@@ -55,8 +55,7 @@ def _make_visual_panel(rows: list, gene_letters: str, colors: tuple, *, compact:
 			table += '<tr>'
 		ascus = asci.ascus_svg(tetrad_tuple, gene_letters, colors=colors, width=width)
 		table += f'<td {td_center}>{ascus}'
-		table += f'<div>{count:,d} tetrads</div>'
-		table += f'<div style="text-align: right; font-size: {set_label_size};">Set {set_number}</div></td>'
+		table += f'<div style="white-space: nowrap;"><strong>Set {set_number}:</strong> {count:,d} tetrads</div></td>'
 		if (index + 1) % columns == 0 or index == len(rows) - 1:
 			table += '</tr>'
 	table += '</table>'

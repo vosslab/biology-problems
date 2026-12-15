@@ -26,7 +26,9 @@ def test_ascus_table_preserves_genotypes_counts_and_gene_colors() -> None:
 			spores = cell.xpath('.//*[@data-genotype]')
 			assert sorted(node.get('data-genotype') for node in spores) == sorted(tetrad)
 			count_text = f'{counts[tetrad]:,d}'
-			assert cell.xpath('./div/text()') == [f'{count_text} tetrads', f'Set {number}']
+			caption, = cell.xpath('./div')
+			assert ''.join(caption.itertext()) == f'Set {number}: {count_text} tetrads'
+			assert caption.findtext('strong') == f'Set {number}:'
 			assert row.findtext('th') == str(number)
 			assert row.xpath('./td[last()]/text()') == [count_text]
 			spore_texts = [''.join(spore.itertext()) for spore in row.xpath('./td[position() <= 4]')]
