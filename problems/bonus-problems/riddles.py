@@ -21,13 +21,18 @@ SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
 
 #============================================
 def render_riddle_svg(question: str, answer_line: bool = False) -> str:
-	"""Set the YAML riddle as editable speech, preserving verse and growing the bubble."""
+	"""Fit the bubble to the top-aligned riddle text and preserve verse breaks."""
+	text_left = 222
+	first_baseline = 32
 	line_height = 20
 	lines = []
 	for verse_line in question.split('\n'):
 		lines.extend(textwrap.wrap(verse_line, width=52, break_on_hyphens=False) or [''])
-	bubble_height = max(112, 30 + line_height * len(lines))
-	bottom = 8 + bubble_height
+	# Allow 10 px per character for the 16 px monospace font.
+	right = text_left + 10 * max(map(len, lines)) + 24
+	bottom = max(58, first_baseline + line_height * (len(lines) - 1) + 18)
+	tail_bottom = min(94, bottom - 16)
+	tail_top = max(24, tail_bottom - 24)
 	xml.etree.ElementTree.register_namespace('', SVG_NAMESPACE)
 	root, elements = xml.etree.ElementTree.XMLID(ART_FILE.read_text())
 	footer_height = 28 if answer_line else 8
@@ -36,20 +41,20 @@ def render_riddle_svg(question: str, answer_line: bool = False) -> str:
 	root.set('viewBox', f'0 0 780 {height}')
 	elements['background'].set('height', str(height))
 	elements['train-description'].text = 'A sinister bottle-green steam locomotive asks: ' + question
-	elements['speech-bubble'].set('d', f'M220 8 H752 Q774 8 774 30 V{bottom - 22} '
-		f'Q774 {bottom} 752 {bottom} H220 Q198 {bottom} 198 {bottom - 22} '
-		'V94 L151 97 L198 62 V30 Q198 8 220 8 Z')
+	elements['speech-bubble'].set('d',
+		f'M214 8 H{right - 16} Q{right} 8 {right} 24 V{bottom - 16} '
+		f'Q{right} {bottom} {right - 16} {bottom} H214 Q198 {bottom} 198 {bottom - 16} '
+		f'V{tail_bottom} L151 97 L198 {tail_top} V24 Q198 8 214 8 Z')
 	text_group = elements['riddle-text']
 	for child in list(text_group):
 		text_group.remove(child)
-	first_baseline = 8 + (bubble_height - line_height * len(lines)) // 2 + 15
 	for index, line in enumerate(lines):
 		label = xml.etree.ElementTree.SubElement(text_group, f'{{{SVG_NAMESPACE}}}text',
-			{'x': '222', 'y': str(first_baseline + line_height * index)})
+			{'x': str(text_left), 'y': str(first_baseline + line_height * index)})
 		label.text = line
 	answer = elements['riddle-answer']
 	if answer_line:
-		answer.set('transform', f'translate(222 {bottom + 20})')
+		answer.set('transform', f'translate({text_left} {height - 1})')
 	else:
 		root.remove(answer)
 	return xml.etree.ElementTree.tostring(root, encoding='unicode')

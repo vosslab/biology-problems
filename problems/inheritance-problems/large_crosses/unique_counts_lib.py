@@ -65,7 +65,7 @@ def make_scenario(num_genes: int) -> dict:
 	"""Draw a cross useful for all four count questions."""
 	if not 2 <= num_genes <= len(genotypelib.uppercase):
 		raise ValueError('Number of genes must be between 2 and 20')
-	names = [html.unescape(name) for name in cross_table.choose_student_names(2)]
+	names = [html.unescape(name) for name in bptools.choose_student_names(2)]
 	# Choose colors once with the names so the saved scenario owns their identity.
 	colors = bptools.default_color_wheel(num_colors=2)
 	# Preserve useful gamete and phenotype counts without forcing the parents to match.

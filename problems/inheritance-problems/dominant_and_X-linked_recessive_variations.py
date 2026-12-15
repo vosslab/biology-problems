@@ -6,7 +6,6 @@ import itertools
 from fractions import Fraction
 
 import bptools
-import cross_table
 import disorderlib
 
 
@@ -39,8 +38,8 @@ GROUP_TYPES = ('sons', 'daughters', 'children')
 
 XLR_COLOR = '#603c00'
 AD_COLOR = '#460a5c'
-MALE_COLOR = '043e62'
-FEMALE_COLOR = '660033'
+MALE_COLOR = '076dad'
+FEMALE_COLOR = 'cc0066'
 
 
 #=====================
@@ -207,7 +206,7 @@ def write_question(N, args):
 	AD_unaffected = AD_disorder_dict['unaffected phenotype']
 
 	ad_genotypes, xlr_genotypes, event, group, prob = generate_scenario()
-	names = cross_table.choose_student_names(2)
+	names = bptools.choose_student_names(2)
 	man = bptools.colorHTMLText(f'{names[0]} (&male;)', MALE_COLOR)
 	woman = bptools.colorHTMLText(f'{names[1]} (&female;)', FEMALE_COLOR)
 

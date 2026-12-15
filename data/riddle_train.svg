@@ -313,10 +313,10 @@
 </g>
 </g>
 </g>
-<path id="speech-bubble" d="M220 8 H752 Q774 8 774 30 V98 Q774 120 752 120 H220 Q198 120 198 98 V94 L151 97 L198 62 V30 Q198 8 220 8 Z" fill="#fff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/>
-<g id="riddle-text" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, monospace" font-size="16" fill="#111"><text x="222" y="70">Your riddle goes here.</text></g>
-<g id="riddle-answer" transform="translate(222 140)" fill="#111" font-family="Atkinson Hyperlegible Next, sans-serif" font-size="14">
-  <text x="0" y="0">Single word answer:</text>
-  <line x1="134" y1="1" x2="430" y2="1" stroke="#111" stroke-width="1.2"/>
+<path id="speech-bubble" d="M214 8 H450 Q466 8 466 24 V42 Q466 58 450 58 H214 Q198 58 198 42 L151 97 L198 24 Q198 8 214 8 Z" fill="#fff" stroke="#171717" stroke-width="2.6" stroke-linejoin="round"/>
+<g id="riddle-text" font-family="Atkinson Hyperlegible Mono, DejaVu Sans Mono, monospace" font-size="16" fill="#111"><text x="222" y="32">Your riddle goes here.</text></g>
+<g id="riddle-answer" transform="translate(222 157)" fill="#111" font-family="Atkinson Hyperlegible Next, sans-serif" font-size="14">
+  <text x="0" y="-3">Single word answer:</text>
+  <line x1="134" y1="0" x2="430" y2="0" stroke="#111" stroke-width="1.2"/>
 </g>
 </svg>

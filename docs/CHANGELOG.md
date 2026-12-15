@@ -21,7 +21,7 @@
 
 ### Behavior or Interface Changes
 
-- Use student names in the two-trait family clues and Extra dark colors for the parental
+- Use student names in the two-trait family clues and palette Dark shades for the parental
   and offspring sex labels.
 - Use Extra dark tetrad class colors for bold worksheet counts and Dark gray for fixed equation terms.
 - Show tetrad chain map distances to one decimal place and keep the correct choices fractional.
@@ -57,6 +57,8 @@
 
 ### Fixes and Maintenance
 
+- Share the student-name sampler through `bptools` so the two-trait generator runs from
+  the exam formatter's standalone Python path.
 - Write out the four chi-square conclusion choices in the short dihybrid exam, with bold red
   REJECT and bold green FAIL to REJECT.
 - State the short dihybrid exam's null hypothesis as an expected 9:3:3:1 ratio in the table's
@@ -123,6 +125,8 @@
   `bptools.get_repo_data_path()` helper.
 
 - Use 16 px train riddle text and provide a printed answer line in the SVG when requested.
+- Align the train riddle answer rule with the bottom of the SVG.
+- Fit the train's speech bubble to the wrapped riddle and top-align the text.
 
 - Archive older entries in [CHANGELOG-2026-12a.md](CHANGELOG-2026-12a.md).
 

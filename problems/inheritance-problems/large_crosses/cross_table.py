@@ -1,8 +1,5 @@
 """Blank working tables for independent-assortment questions."""
 
-import html
-import random
-
 import bptools
 
 
@@ -18,15 +15,6 @@ def color_count_term(term: str) -> str:
 	color = TERM_COLORS[term.removesuffix('s')]
 	text = bptools.colorHTMLText(term, color)
 	return text
-
-
-def choose_student_names(count):
-	"""Sample distinct names from the repository list, escaped for HTML text."""
-	with open(bptools.get_repo_data_path('student_names.txt'), encoding='utf-8') as names_file:
-		names = list(dict.fromkeys(line.strip() for line in names_file if line.strip()))
-	# ASVS V1.2.1: encode file content for the HTML text context.
-	return [html.escape(name).encode('ascii', 'xmlcharrefreplace').decode('ascii')
-		for name in random.sample(names, count)]
 
 
 def make_work_table(gene_list1, names, gene_list2=None, last_step='gametes'):

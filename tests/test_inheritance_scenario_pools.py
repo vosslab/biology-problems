@@ -1,12 +1,22 @@
 """Permanent contract: distinct assessment items, valid answer choices, finite consumption."""
 
+# Standard Library
+import os
+import sys
 import random
 import argparse
 import itertools
+import subprocess
 from fractions import Fraction
+from pathlib import Path
 
+# Pip Modules
 import lxml.html
 import pytest
+import qti_package_maker.package_interface
+
+# Local Repo Modules
+import file_utils
 import lib_test_utils
 
 
@@ -72,14 +82,14 @@ def test_two_trait_scenarios_require_both_traits_and_match_gamete_counts():
 def test_two_trait_question_names_parents_in_family_clues(monkeypatch):
 	module = lib_test_utils.import_from_repo_path(
 		"problems/inheritance-problems/dominant_and_X-linked_recessive_variations.py")
-	monkeypatch.setattr(module.cross_table, 'choose_student_names', lambda count: ['Adam', 'Nicole'])
+	monkeypatch.setattr(module.bptools, 'choose_student_names', lambda count: ['Adam', 'Nicole'])
 	monkeypatch.setattr(module, 'generate_scenario',
 		lambda: (('Aa', 'Aa'), ('XAY', 'XAXa'), 'only_xlr', 'sons', Fraction(1, 8)))
 	monkeypatch.setattr(module, 'random', random.Random(0))
 	item = module.write_question(1, argparse.Namespace())
 	document = lxml.html.fragment_fromstring(item.question_text, create_parent=True)
-	assert document.xpath('.//span[@style="color: #043e62;"]/text()') == ['Adam (\u2642)', 'sons']
-	assert document.xpath('.//span[@style="color: #660033;"]/text()') == ['Nicole (\u2640)']
+	assert document.xpath('.//span[@style="color: #076dad;"]/text()') == ['Adam (\u2642)', 'sons']
+	assert document.xpath('.//span[@style="color: #cc0066;"]/text()') == ['Nicole (\u2640)']
 	stem = document.text_content()
 	assert "Nicole's father has" in stem
 	assert "Nicole's mother has" in stem
@@ -87,6 +97,19 @@ def test_two_trait_question_names_parents_in_family_clues(monkeypatch):
 	assert all('The disorder affects' in paragraph.text_content() for paragraph in paragraphs[:2])
 	assert document.xpath('./p/em')[0].text_content().startswith('Reminder: ')
 	assert item.answer_text == '1/8, 12.5%'
+
+
+def test_two_trait_generator_runs_with_only_repo_and_qti_import_roots(tmp_path: Path) -> None:
+	"""Exercise the standalone subprocess environment used by exam export."""
+	root = Path(file_utils.get_repo_root())
+	qti_root = Path(qti_package_maker.package_interface.__file__).resolve().parents[1]
+	script = root / 'problems/inheritance-problems/dominant_and_X-linked_recessive_variations.py'
+	env = {**os.environ, 'PYTHONPATH': os.pathsep.join(map(str, (root, qti_root)))}
+	result = subprocess.run([sys.executable, str(script), '-d', '1', '-x', '1'],
+		cwd=tmp_path, env=env, capture_output=True, text=True)
+	assert result.returncode == 0, result.stderr
+	output, = tmp_path.glob('bbq-*.txt')
+	assert output.read_text().startswith('MC\t')
 
 
 @pytest.mark.parametrize("female, male, daughter_fraction", [

@@ -192,6 +192,16 @@ def get_repo_data_path(*parts: str | os.PathLike[str]) -> str:
 	"""Build an absolute path under the repository's data directory."""
 	return get_repo_path("data", *parts)
 
+#==========================
+def choose_student_names(count: int) -> list[str]:
+	"""Sample distinct names from the repository list, escaped for HTML text."""
+	with open(get_repo_data_path('student_names.txt'), encoding='utf-8') as names_file:
+		names = list(dict.fromkeys(line.strip() for line in names_file if line.strip()))
+	# Encode file content for the HTML text context.
+	selected = [html.escape(name).encode('ascii', 'xmlcharrefreplace').decode('ascii')
+		for name in random.sample(names, count)]
+	return selected
+
 #===========================================================
 #===========================================================
 def number_to_ordinal(integer):

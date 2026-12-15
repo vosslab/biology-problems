@@ -87,6 +87,12 @@ Use each gene's worksheet color in the gene-order choices.
 | Nonparental ditype (NPD) | Green Extra dark |
 | Tetratype (TT) | Purple Extra dark |
 
+## Two-trait inheritance family clues
+
+Use Sky blue Dark for the male parent label and sons. Use Pink Dark for the female parent
+label and daughters. Color each parent's name with its sex symbol at the first mention.
+Use the normal text color for later mentions of the names and for relatives.
+
 ## Hypothesis testing and chi-square terms
 
 Use these text colors in the [hypothesis testing terms bank](../problems/matching_sets/biostatistics/hypothesis_testing_terms.yml),
