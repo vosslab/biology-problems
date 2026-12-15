@@ -21,6 +21,7 @@
 
 ### Behavior or Interface Changes
 
+- Match the recessive-phenotype heading size to the card text and reduce the gap below it.
 - Use Extra dark accents in cytogenetics questions and color count phrases with their units.
 - Lighten gene-tree leaf labels and matching distance-matrix header fills. Darken three label
   text colors and verify that all 26 pairs reach at least 5.74:1 contrast.

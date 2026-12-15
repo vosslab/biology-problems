@@ -27,7 +27,8 @@ assert len(get_gene_letters(5)) == 5
 def get_phenotype_info(gene_letters_str, phenotype_dict, dark_colors=None) -> str:
 	organism = phenotype_dict['common name']
 	phenotype_info_text = ''
-	phenotype_info_text += '<h6>Characteristics of Recessive Phenotypes</h6>'
+	phenotype_info_text += ('<h5 style="font-size: 18px; margin: 0 0 4px;">'
+		'Characteristics of Recessive Phenotypes</h5>')
 
 	linking_words = ('linked with', 'associated with', 'related to',
 		'connected with', 'analogous to', 'affiliated with', 'correlated with',)
