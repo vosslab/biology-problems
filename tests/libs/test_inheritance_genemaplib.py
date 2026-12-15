@@ -115,6 +115,10 @@ def test_three_point_short_exam_names_every_pair_and_shows_expected_double_cross
 	assert frequency.answer_text.endswith('31%')
 	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
 	for chain in (full, short):
+		gene_order, = [part for part in chain.parts if 'Which gene order fits the data?' in part.question_text]
+		for choice in gene_order.choices_list:
+			labels = lxml.html.fragment_fromstring(choice, create_parent=True).xpath('./strong/span')
+			assert sorted(label.text_content() for label in labels) == ['A', 'B', 'C']
 		stem = lxml.html.fragment_fromstring(chain.parts[-1].question_text).text_content()
 		assert '1,000 \u00d7 0.14 \u00d7 0.21 \u2248 29' in stem
 	interference = lxml.html.fragment_fromstring(short.parts[-1].answer_text, create_parent=True)

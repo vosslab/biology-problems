@@ -77,14 +77,15 @@ For reproduction, older examples use fills `#8FFF8F`, `#D6FFAD`, `#FF8F8F`, `#8F
 
 ## Tetrad classes
 
-Use the Lecture 09 class colors for classification labels, supplied worksheet classes,
-formula symbols, and substituted counts. Use Dark gray for the surrounding calculation.
+Use Extra dark shades of the Lecture 09 class hues for classification labels, supplied worksheet
+classes, formula symbols, and substituted counts. Use Dark gray for the surrounding calculation.
+Use each gene's worksheet color in the gene-order choices.
 
 | Class | Text |
 | --- | --- |
-| Parental ditype (PD) | Light orange Dark |
-| Nonparental ditype (NPD) | Green Dark |
-| Tetratype (TT) | Purple Dark |
+| Parental ditype (PD) | Light orange Extra dark |
+| Nonparental ditype (NPD) | Green Extra dark |
+| Tetratype (TT) | Purple Extra dark |
 
 ## Hypothesis testing and chi-square terms
 

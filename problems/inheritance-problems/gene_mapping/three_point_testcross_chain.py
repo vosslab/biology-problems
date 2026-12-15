@@ -144,7 +144,7 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 		stem = f'<p>Which calculation gives the recombination frequency between genes {gene_pairs[outside]}?</p>'
 		parts.append(frequency_question(len(parts) + 1, stem, outside_counts, options, total))
 
-	orders = {''.join(letters): ' &ndash; '.join(gene_label(gene, cross) for gene in letters)
+	orders = {''.join(letters): ' &ndash; '.join(f'<strong>{gene_label(gene, cross)}</strong>' for gene in letters)
 		for letters in itertools.permutations(genes) if letters[0] < letters[-1]}
 	canonical_order = min(order, order[::-1])
 	parts.append(bptools.formatBB_MC_Question(len(parts) + 1, '<p>Which gene order fits the data?</p>',

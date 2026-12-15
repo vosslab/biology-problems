@@ -43,11 +43,12 @@ def classify_tetrad(tetrad: tuple, loci: tuple, parental_phase: tuple) -> int:
 
 
 #============================================
-def gene_order_question(number: int, distances: dict[str, float]) -> bptools.item_types.MC:
+def gene_order_question(number: int, distances: dict[str, float], gene_colors: dict[str, str]) -> bptools.item_types.MC:
 	"""Offer one full order per possible arrangement, accounting for reversal."""
-	genes = sorted(set(''.join(distances)))
+	genes = sorted(gene_colors)
+	labels = {gene: bptools.colorHTMLText(gene, gene_colors[gene]) for gene in genes}
 	order = tetrad_solver_lib.get_gene_order_from_distances(distances).upper()
-	orders = {''.join(letters): ' &ndash; '.join(letters)
+	orders = {''.join(letters): ' &ndash; '.join(f'<strong>{labels[gene]}</strong>' for gene in letters)
 		for letters in itertools.permutations(genes) if letters[0] < letters[-1]}
 	answer = orders[min(order, order[::-1])]
 	stem = '<p>Which gene order fits the data?</p>'
@@ -98,14 +99,16 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 	)
 	if short_exam:
 		instructions = 'Classify each set for the gene pair with the blank column.'
+	_, dark_colors = bptools.light_and_dark_color_wheel(len(genes))
+	gene_colors = dict(zip(genes.upper(), dark_colors, strict=True))
 	setup = (
 		f'<p>Two haploid yeast strains, <code>{parent}</code> and <code>{other_parent}</code>, '
 		f'were crossed. A plus sign marks a wildtype allele. {instructions}</p>'
 		+ tetrad_chain_lib.DISTANCE_FORMULA
-		+ tetradlib.make_progeny_html_table(tetrads, total, asci_side_by_side=True,
+		+ tetradlib.make_progeny_html_table(tetrads, total, dark_colors=dark_colors, asci_side_by_side=True,
 			pair_classes=preclassified)
 	)
-	parts.append(gene_order_question(len(parts) + 1, distances))
+	parts.append(gene_order_question(len(parts) + 1, distances, gene_colors))
 	chain = QuestionChain(setup, parts)
 	return chain
 

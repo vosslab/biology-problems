@@ -21,6 +21,8 @@
 
 ### Behavior or Interface Changes
 
+- Bold the colored gene letters in testcross and tetrad gene-order choices.
+- Use Extra dark tetrad-class colors and carry the worksheet's gene colors into gene-order choices.
 - Exclude pairs of taxa with similar label colors from the same gene-tree question.
 - Match the recessive-phenotype heading size to the card text and reduce the gap below it.
 - Use Extra dark accents in cytogenetics questions and color count phrases with their units.
@@ -39,6 +41,7 @@
 - Widen the Fun Points speech bubble and reduce the space around its text and illustration.
 - Give the riddle bubble more of the canvas by reducing the locomotive and narrowing its column.
 - Crop mental-rotation SVGs to a shared canvas sized to the projected cubes.
+- Let matching banks use their keys as choices and use that orientation for Disney movie titles.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

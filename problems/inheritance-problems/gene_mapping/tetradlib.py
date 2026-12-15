@@ -15,7 +15,7 @@ import genemap_art.asci as asci
 debug = True
 
 light_colors, dark_colors = bptools.light_and_dark_color_wheel(3)
-CLASS_COLORS = {'PD': '935d00', 'NPD': '007a00', 'TT': 'a719db'}
+CLASS_COLORS = {'PD': '603c00', 'NPD': '004f00', 'TT': '460a5c'}
 
 #===========================================================
 #===========================================================

@@ -31,12 +31,14 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 		exclude_pairs_list = yaml_data.get('exclude_pairs') or []
 
 	list_of_complete_questions = []
+	keys_as_choices = yaml_data.get('keys as choices', False)
 
 	#MAT TAB question text TAB answer text TAB matching text TAB answer two text TAB matching two text
 	#"Match each of the following <keys> with their corresponding <values>"
 	if yaml_data.get("question override") is None:
+		prompt_side, choice_side = ('values', 'keys') if keys_as_choices else ('keys', 'values')
 		question = ("<p>Match each of the following {0} with their corresponding {1}.</p>".format(
-			yaml_data['keys description'], yaml_data['values description']))
+			yaml_data[f'{prompt_side} description'], yaml_data[f'{choice_side} description']))
 	else:
 		question = yaml_data.get("question override")
 	unused_choices = yaml_data.get('unused choices') or []
@@ -87,13 +89,12 @@ def permuteMatchingPairs(yaml_data, num_choices=None, max_questions=None):
 			if isinstance(value, list):
 				value = random.choice(value)
 			matching_list.append(value)
-		matching_list.extend(unused_choices)
+		prompts, choices = (matching_list, answers_list) if keys_as_choices else (answers_list, matching_list)
+		choices.extend(unused_choices)
 		N += 1
-		answers_list = bptools.applyReplacementRulesToList(answers_list, yaml_data.get('replacement_rules'))
-		#answers_list = bptools.append_clear_font_space_to_list(answers_list)
-		matching_list = bptools.applyReplacementRulesToList(matching_list, yaml_data.get('replacement_rules'))
-		#matching_list = bptools.append_clear_font_space_to_list(matching_list)
-		complete_question = bptools.formatBB_MAT_Question(N, question, answers_list, matching_list)
+		prompts = bptools.applyReplacementRulesToList(prompts, yaml_data.get('replacement_rules'))
+		choices = bptools.applyReplacementRulesToList(choices, yaml_data.get('replacement_rules'))
+		complete_question = bptools.formatBB_MAT_Question(N, question, prompts, choices)
 		list_of_complete_questions.append(complete_question)
 
 	print('Generated {0} scenarios this run (attempts: {1})'.format(len(list_of_complete_questions), attempts))

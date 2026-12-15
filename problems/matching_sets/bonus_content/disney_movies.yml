@@ -2,12 +2,13 @@
 # Author-supplied clues may exceed 100 characters; preserve their wording.
 topic: Disney and Pixar movies
 items to match per question: 12
+keys as choices: true
 key description: Disney or Pixar movie
 keys description: Disney and Pixar movies
 value description: plot clue
 values description: plot clues
 question override: >-
-  <p>Bonus: Match each of the following Disney and Pixar movies with their corresponding plot clues.</p>
+  <p>Bonus: Match each plot clue to its Disney or Pixar movie.</p>
 
 matching pairs:
   Snow White and the Seven Dwarfs:

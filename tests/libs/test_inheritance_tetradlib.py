@@ -85,3 +85,11 @@ def test_three_gene_chain_scores_only_blank_classification_columns(short_exam, q
 	assert graded_assignments + len(chain.parts) - len(matching) == question_count
 	assert 'Which gene order fits the data?' in chain.parts[-1].question_text
 	assert len(chain.parts[-1].choices_list) == 3
+	worksheet_colors = {
+		label.text_content(): label.get('style').split(';', 1)[0]
+		for label in worksheet.xpath('.//th/span[starts-with(@style, "color:")]')
+	}
+	for choice in chain.parts[-1].choices_list:
+		labels = lxml.html.fragment_fromstring(choice, create_parent=True).xpath('./strong/span')
+		assert len(labels) == 3
+		assert {label.text_content(): label.get('style').split(';', 1)[0] for label in labels} == worksheet_colors
