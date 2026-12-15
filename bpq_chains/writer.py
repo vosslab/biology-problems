@@ -29,7 +29,6 @@ class QuestionChain:
 
 	setup_html: str
 	parts: collections.abc.Sequence[item_types.MC | item_types.MA | MatchingPart]
-	choice_font: str = "Atkinson Hyperlegible Next"
 
 
 #============================================
@@ -119,15 +118,13 @@ def _encode_chain(chain: QuestionChain, number: int) -> dict:
 	if not isinstance(chain, QuestionChain):
 		raise ValueError(f"{location}: expected a QuestionChain object")
 	_require_html(chain.setup_html, "setup_html", location)
-	if not isinstance(chain.choice_font, str) or not chain.choice_font.strip():
-		raise ValueError(f"{location}: choice_font must be a nonblank font family")
 	if not isinstance(chain.parts, collections.abc.Sequence) or len(chain.parts) < 2:
 		raise ValueError(f"{location}: parts must contain at least two questions")
 	parts = [
 		_encode_part(part, f"{location}, part {position}")
 		for position, part in enumerate(chain.parts, start=1)
 	]
-	encoded = {"setup_html": chain.setup_html, "choice_font": chain.choice_font.strip(), "parts": parts}
+	encoded = {"setup_html": chain.setup_html, "parts": parts}
 	return encoded
 
 

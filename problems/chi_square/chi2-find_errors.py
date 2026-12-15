@@ -34,8 +34,8 @@ choices = [
 	'The wrong numbers in the calculation were used for division, you need to divide by a different number.',
 	'The numbers in the calculation have to be squared and they are not squared.',
 	'The decision about the null hypothesis uses the wrong comparison or '
-	'<span style="color: #8601af;">level of significance (&alpha;)</span>.',
-	'The expected progeny for the <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> is incorrect. '
+	f'{chisquarelib.SIGNIFICANCE_LABEL}.',
+	f'The expected progeny for the {chisquarelib.NULL_HYPOTHESIS_LABEL} is incorrect. '
 	'They did the calculation wrong. ',
 	'The degrees of freedom is wrong, it should be a different value.',
 ]
@@ -256,16 +256,13 @@ def questionContent(chisq: float, df: int=3, alpha: float=0.05, flip: bool=False
 
 	# Start building the first part of the question string
 	# Now using f-strings for string formatting
-	question += (
-		"<p>The final result gives the "
-		"<span style='color: #935d00;'>chi-square statistic (&chi;<sup>2</sup>)</span> of "
-	)
+	question += f'<p>The final result gives the {chisquarelib.STATISTIC_LABEL} of '
 	question += f"{chisq:.2f} with {df} degrees of freedom. "
 
 	# Append information about the critical value and significance level
 	question += (
 		"Consulting the Table of &chi;&sup2; Critical Values and a "
-		"<span style='color: #8601af;'>level of significance (&alpha;)</span>="
+		f'{chisquarelib.SIGNIFICANCE_LABEL}='
 	)
 	question += f"{alpha:.2f}, we obtain a critical value of {critical_value:.2f}.</p>"
 
@@ -287,12 +284,12 @@ def questionContent(chisq: float, df: int=3, alpha: float=0.05, flip: bool=False
 	# Build the last part of the question string based on the results of the chi-squared test
 	# Complete the question string with chi-squared test results
 	question += (
-		'<p>Since the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> '
+		f'<p>Since the {chisquarelib.STATISTIC_LABEL} '
 		f'of {chisq:.2f} is {results[0]} than the '
 	)
 	question += (
 		f'critical value of {critical_value:.2f}, the '
-		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> '
+		f'{chisquarelib.NULL_HYPOTHESIS_LABEL} '
 		f'has {results[1].upper()}.</p>'
 	)
 

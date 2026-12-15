@@ -9,8 +9,6 @@ import chisquarelib
 
 
 ALPHA = 0.05
-SIGNIFICANCE = bptools.colorHTMLText('level of significance (&alpha;)', 'a719db')
-NULL_HYPOTHESIS = bptools.colorHTMLText('null hypothesis (H<sub>0</sub>)', '49358c')
 WEIGHTS = (9, 3, 3, 1)
 DF = len(WEIGHTS) - 1
 REFERENCE_DF = (1, 2, 3, 4, 5)
@@ -95,7 +93,7 @@ def setup_tables(observed: list, expected: list, statistic: float | None = None)
 	return ('<p>Two pea plants heterozygous for seed color and shape were crossed '
 		'(YyRr &times; YyRr). Yellow seeds and round seeds are dominant. '
 		'Use a chi-square goodness-of-fit test for independent assortment at '
-		f'a {SIGNIFICANCE} of {ALPHA:.2f}. Round {work} '
+		f'a {chisquarelib.SIGNIFICANCE_LABEL} of {ALPHA:.2f}. Round {work} '
 		'to two decimal places.</p>' + chisquarelib.with_compact_reference(worksheet))
 
 
@@ -127,14 +125,16 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 			for ratio in ratios]
 		null_answer = null_choices[-1]
 		row_questions = ROW_QUESTIONS
-	questions = [(f'What is the {NULL_HYPOTHESIS}?', null_choices, null_answer)]
+	questions = [(f'What is the {chisquarelib.NULL_HYPOTHESIS_LABEL}?', null_choices, null_answer)]
 	for index, phenotype in row_questions:
 		questions.append((f'Which calculation gives the chi-square contribution of the {phenotype} row?',
 			*numeric_answers(row_options[index])))
-	degrees = bptools.colorHTMLText('degrees of freedom', '6c6c00')
+	degrees = chisquarelib.DEGREES_OF_FREEDOM_LABEL
 	critical_values = {df: chisquarelib.get_critical_value(ALPHA, df) for df in REFERENCE_DF}
 	critical_value = critical_values[DF]
-	critical = bptools.colorHTMLText('critical value', '003fff')
+	critical = chisquarelib.CRITICAL_VALUE_LABEL
+	null_hypothesis = chisquarelib.NULL_HYPOTHESIS_LABEL
+	significance = chisquarelib.SIGNIFICANCE_LABEL
 	if short_exam:
 		pairs = (
 			(1, critical_values[1]),
@@ -145,15 +145,14 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 		)
 		choices = [f'<code>{df} and {value:.2f}</code>' for df, value in pairs]
 		questions.append((f'How many {degrees} does the test have, and what is the {critical} '
-			f'at a {SIGNIFICANCE} of {ALPHA:.2f}?', choices, f'<code>{DF} and {critical_value:.2f}</code>'))
+			f'at a {significance} of {ALPHA:.2f}?', choices, f'<code>{DF} and {critical_value:.2f}</code>'))
 	else:
-		statistic_label = bptools.colorHTMLText('chi-square statistic (&chi;<sup>2</sup>)', '00775f')
-		questions.append((f'Which sum gives the total {statistic_label}? '
+		questions.append((f'Which sum gives the total {chisquarelib.STATISTIC_LABEL}? '
 			'Choices show rounded terms. Totals use the unrounded values.', *numeric_answers(total_options)))
 		degree_choices = [f'<code>{value}</code>' for value in (1, 2, 3, 4, sum(observed) - 1)]
 		questions.append((f'How many {degrees} does the test have?', degree_choices, f'<code>{DF}</code>'))
 		critical_choices = [f'<code>{value:.2f}</code>' for value in critical_values.values()]
-		questions.append((f'What is the {critical} at a {SIGNIFICANCE} of {ALPHA:.2f}?',
+		questions.append((f'What is the {critical} at a {significance} of {ALPHA:.2f}?',
 			critical_choices, f'<code>{critical_value:.2f}</code>'))
 	p_value = chisquarelib.get_p_value(statistic, DF)
 	intervals = [f'<code>{interval}</code>' for interval in (
@@ -164,29 +163,27 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 		'0.50 &le; p &le; 1.00',
 	)]
 	interval_index = sum(p_value >= cutoff for cutoff in P_CUTOFFS)
-	p_value_label = bptools.colorHTMLText('p-value', 'c80085')
-	questions.append((f'Which interval contains the {p_value_label}?', intervals, intervals[interval_index]))
+	questions.append((f'Which interval contains the {chisquarelib.P_VALUE_LABEL}?',
+		intervals, intervals[interval_index]))
 	if short_exam:
-		reject = bptools.colorHTMLText('<strong>REJECT</strong>', 'e60000')
-		fail_to_reject = bptools.colorHTMLText('<strong>FAIL to REJECT</strong>', '008000')
 		decisions = [
 			f'The chi-square statistic (&chi;<sup>2</sup>) is {comparison} than the {critical}, '
-			f'so we {action} the {NULL_HYPOTHESIS}.'
-			for action in (reject, fail_to_reject)
+			f'so we {action} the {null_hypothesis}.'
+			for action in (chisquarelib.REJECT_LABEL, chisquarelib.FAIL_TO_REJECT_LABEL)
 			for comparison in ('greater', 'less')
 		]
 		decision = decisions[0 if statistic > critical_value else 3]
 	else:
 		decisions = [
-			f'Reject the {NULL_HYPOTHESIS}. The departure is significant.',
-			f'Reject the {NULL_HYPOTHESIS}. The departure is not significant.',
-			f'Fail to reject the {NULL_HYPOTHESIS}. The departure is significant.',
-			f'Fail to reject the {NULL_HYPOTHESIS}. The departure is not significant.',
-			f'Fail to reject the {NULL_HYPOTHESIS}. The data prove the expected ratio.',
+			f'Reject the {null_hypothesis}. The departure is significant.',
+			f'Reject the {null_hypothesis}. The departure is not significant.',
+			f'Fail to reject the {null_hypothesis}. The departure is significant.',
+			f'Fail to reject the {null_hypothesis}. The departure is not significant.',
+			f'Fail to reject the {null_hypothesis}. The data prove the expected ratio.',
 		]
 		decision = decisions[0 if p_value < ALPHA else 3]
 		random.shuffle(decisions)
-	questions.append((f'What do you conclude at a {SIGNIFICANCE} of {ALPHA:.2f}?', decisions, decision))
+	questions.append((f'What do you conclude at a {significance} of {ALPHA:.2f}?', decisions, decision))
 	parts = [bptools.formatBB_MC_Question(number, f'<p>{stem}</p>', choices, key)
 		for number, (stem, choices, key) in enumerate(questions, 1)]
 	return QuestionChain(setup_tables(observed, expected, statistic if short_exam else None), parts)

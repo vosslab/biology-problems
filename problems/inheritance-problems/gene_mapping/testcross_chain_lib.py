@@ -12,7 +12,7 @@ def genotype_choice(genotype: str, dark_colors: list, light_colors: list) -> str
 		style = f'color: #{dark}; background-color: #f8f8f8;' if allele == '+' else (
 			f'color: #000000; background-color: #{light};')
 		alleles.append(f'<span style="{style}">{allele}</span>')
-	return '<code>' + ''.join(alleles) + '</code>'
+	return '<span style="font-family: monospace;">' + ''.join(alleles) + '</span>'
 
 
 #============================================

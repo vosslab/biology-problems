@@ -1,11 +1,32 @@
 
 import random
+import re
 from html import unescape
 
 import lxml.html
 import pytest
 
+import bptools
 from lib_test_utils import import_from_repo_path
+from lib_test_utils import repo_abs_path
+
+
+def test_chi_square_term_colors_match_the_matching_bank():
+	chisquarelib = import_from_repo_path('problems/chi_square/chisquarelib.py')
+	bank_path = repo_abs_path('problems/matching_sets/biostatistics/chi-square_terms.yml')
+	replacements = bptools.readYamlFile(bank_path)['replacement_rules']
+	labels = {
+		'nullhyp': chisquarelib.NULL_HYPOTHESIS_LABEL,
+		'althyp': chisquarelib.ALTERNATIVE_HYPOTHESIS_LABEL,
+		'losa': chisquarelib.SIGNIFICANCE_LABEL,
+		'dof': chisquarelib.DEGREES_OF_FREEDOM_LABEL,
+		'critval': chisquarelib.CRITICAL_VALUE_LABEL,
+		'c2s': chisquarelib.STATISTIC_LABEL,
+		'p-value': chisquarelib.P_VALUE_LABEL,
+	}
+	color = re.compile(r'\bcolor:\s*(#[0-9a-f]{6})\b', re.IGNORECASE)
+	for key, label in labels.items():
+		assert color.search(label)[1].lower() == color.search(replacements[key])[1].lower(), key
 
 
 def test_chisquarelib_probability_helpers():
@@ -90,5 +111,5 @@ def test_dihybrid_short_exam_uses_the_prefilled_statistic_for_its_conclusion(mon
 	]
 	assert [choice.text_content() for choice in choices] == [unescape(label) for label in expected_labels]
 	actions = [choice.xpath('.//span[strong]/@style') for choice in choices]
-	assert actions == [['color: #e60000;']] * 2 + [['color: #008000;']] * 2
+	assert actions == [['color: #d40000;']] * 2 + [['color: #007a00;']] * 2
 	assert conclusion.answer_index == answer_index

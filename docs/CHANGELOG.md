@@ -30,8 +30,14 @@
 
 ### Behavior or Interface Changes
 
-- Write the chain's choice font into chain JSON, with Atkinson Hyperlegible Next
-  as the default for generators.
+- Use generic monospace styling for allele combinations in testcross chain choices.
+- Emphasize the changing counts and weights in gene-mapping chain calculations while retaining
+  their worked steps and results. Show the expected double-crossover count as a number in
+  interference choices.
+- Document chi-square term colors in the repository palette and use its purple, red, and green
+  shades for the null hypothesis and conclusion decisions.
+- Share the matching bank's standardized term colors across the chi-square generators and
+  use the statistic color for worksheet totals.
 
 ## 2026-12-10
 

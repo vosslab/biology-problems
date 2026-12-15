@@ -23,13 +23,13 @@ def gene_label(gene: str, cross: gene_map_class_lib.GeneMappingClass) -> str:
 
 #============================================
 def frequency_choice(counts: list[int], total: int) -> str:
-	"""Show the contributing counts and the rounded recombination percentage."""
-	numerator = '+'.join(f'{count:,}' for count in counts)
+	"""Emphasize the offspring counts and show the recombination percentage."""
+	numerator = ' + '.join(f'{count:,}' for count in counts)
 	frequency = fractions.Fraction(100 * sum(counts), total)
 	value = round(frequency, 2)
 	percent = f'{float(value):.2f}'.rstrip('0').rstrip('.')
 	relation = '=' if frequency == value else '&asymp;'
-	return f'({numerator})/{total:,} &times; 100 {relation} {percent}%'
+	return f'<strong>({numerator})</strong> &divide; {total:,} &times; 100 {relation} {percent}%'
 
 
 #============================================
@@ -45,26 +45,27 @@ def frequency_question(number: int, stem: str, counts: list[int],
 #============================================
 def interference_question(number: int, observed: int, expected: fractions.Fraction,
 		single_class: int, single_crossovers: int, total: int, *,
-		interval_rates: tuple[fractions.Fraction, fractions.Fraction] | None = None) -> bptools.item_types.MC:
+		short_exam: bool = False) -> bptools.item_types.MC:
 	"""Test interference once, across the two intervals between the outside genes."""
-	if interval_rates is None:
-		expected_text = f'{float(expected):,.2f}'.rstrip('0').rstrip('.')
+	expected_text = f'{float(expected):,.4f}'.rstrip('0').rstrip('.')
+	if short_exam:
+		premise = ('Use the two shorter recombination frequencies to estimate the double-crossover '
+			'count expected if crossing over occurs independently in the adjacent intervals. ')
+	else:
 		premise = (
 			'If crossing over in the two adjacent intervals occurs independently, '
 			f'the expected number of double-crossover offspring is {expected_text}. '
 		)
-	else:
-		first, second = (f'{float(rate):g}' for rate in interval_rates)
-		expected_text = f'({total:,} &times; {first} &times; {second})'
-		premise = ('Use the two shorter recombination frequencies to estimate the double-crossover '
-			'count expected if crossing over occurs independently in the adjacent intervals. ')
-	observed_text = f'{observed:,}'
+	observed_ratio = f'<strong>{observed:,}</strong> &divide; {expected_text}'
+	single_class_ratio = f'<strong>{single_class:,}</strong> &divide; {expected_text}'
+	single_crossover_ratio = f'<strong>{single_crossovers:,}</strong> &divide; {expected_text}'
+	total_ratio = f'<strong>{single_crossovers:,}</strong> &divide; {total:,}'
 	values = (
-		(1 - observed / expected, f'1 &ndash; ({observed_text}/{expected_text})'),
-		(single_class / expected, f'{single_class:,}/{expected_text}'),
-		(1 - single_class / expected, f'1 &ndash; ({single_class:,}/{expected_text})'),
-		(1 - single_crossovers / expected, f'1 &ndash; ({single_crossovers:,}/{expected_text})'),
-		(1 - fractions.Fraction(single_crossovers, total), f'1 &ndash; ({single_crossovers:,}/{total:,})'),
+		(1 - observed / expected, f'1 &minus; ({observed_ratio})'),
+		(single_class / expected, single_class_ratio),
+		(1 - single_class / expected, f'1 &minus; ({single_class_ratio})'),
+		(1 - single_crossovers / expected, f'1 &minus; ({single_crossover_ratio})'),
+		(1 - fractions.Fraction(single_crossovers, total), f'1 &minus; ({total_ratio})'),
 	)
 	choices = {}
 	for value, calculation in values:
@@ -141,7 +142,7 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 		if pair == parents:
 			continue
 		first, second = (counts[genotype] for genotype in pair)
-		count_choices[first + second] = f'{first:,}+{second:,} = {first + second:,}'
+		count_choices[first + second] = f'{first:,} + {second:,} = {first + second:,}'
 	parts.append(bptools.formatBB_MC_Question(len(parts) + 1,
 		'<p>How many double-crossover offspring were observed?</p>',
 		[count_choices[value] for value in sorted(count_choices)], count_choices[dco_count]))
@@ -149,13 +150,11 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 	right_rate = fractions.Fraction(sum(right_counts), total)
 	expected = total * left_rate * right_rate
 	setup = testcross_chain_lib.setup_html(cross)
-	interval_rates = None
 	if short_exam:
 		shorter, longer = sorted((left_rate, right_rate))
-		interval_rates = (shorter, longer)
 		setup += f'<p>The two shorter recombination frequencies are {float(shorter):.2%} and {float(longer):.2%}.</p>'
 	parts.append(interference_question(len(parts) + 1, dco_count, expected,
-		counts[doubles[0]], sum(left_counts) - dco_count, total, interval_rates=interval_rates))
+		counts[doubles[0]], sum(left_counts) - dco_count, total, short_exam=short_exam))
 	return bpq_chains.writer.QuestionChain(setup, parts)
 
 

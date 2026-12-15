@@ -130,10 +130,8 @@ def make_question(kind: str, num_choices: int = 4) -> tuple:
 		for label, part, count in zip(scenario["labels"], weights, observed)]
 	question = chisquarelib.render_table(["Offspring phenotype", "Predicted ratio", "Observed"], rows)
 	question += scenario["context"]
-	hypothesis = {"null": ("null", "0", "#0247fe"), "alt": ("alternative", "a", "#b74300")}[kind]
-	name, symbol, color = hypothesis
-	question += f"<p>Which statement is the <span style='color: {color};'>{name} hypothesis "
-	question += f"(H<sub>{symbol}</sub>)</span> for this chi-square test?</p>"
+	hypothesis = {'null': chisquarelib.NULL_HYPOTHESIS_LABEL, 'alt': chisquarelib.ALTERNATIVE_HYPOTHESIS_LABEL}[kind]
+	question += f'<p>Which statement is the {hypothesis} for this chi-square test?</p>'
 	choices, answer = _make_single_statement_choices(scenario, kind, observed, expected, num_choices)
 
 	return question, choices, answer

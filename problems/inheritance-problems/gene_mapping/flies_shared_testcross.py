@@ -7,11 +7,12 @@ import bptools
 import gene_map_class_lib
 
 
-def distance_question(number: int, cross: object, pair: tuple, setup: str = '') -> object:
+def distance_question(number: int, cross: object, pair: tuple, setup: str = '', *,
+		emphasize_counts: bool = False) -> object:
 	"""Reuse BPQ's count-selection choices for an interval."""
 	first, second = sorted(gene.upper() for gene in pair)
 	stem = f'<p>What is the map distance between genes <i>{first}</i> and <i>{second}</i>?</p>'
-	choices, answer = cross.make_choices(pair, num_choices=5)
+	choices, answer = cross.make_choices(pair, num_choices=5, emphasize_counts=emphasize_counts)
 	return bptools.formatBB_MC_Question(number, setup + stem, choices, answer)
 
 

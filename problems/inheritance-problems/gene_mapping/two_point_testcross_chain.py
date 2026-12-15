@@ -28,7 +28,7 @@ def make_chain() -> bpq_chains.writer.QuestionChain:
 	)
 	parts = [
 		bptools.formatBB_MC_Question(1, stem, ['cis', 'trans'], phase),
-		flies_shared_testcross.distance_question(2, cross, tuple(cross.gene_letters_str)),
+		flies_shared_testcross.distance_question(2, cross, tuple(cross.gene_letters_str), emphasize_counts=True),
 		bptools.formatBB_MA_Question(3, '<p>Which offspring classes carry parental allele '
 			'combinations from the heterozygous female? Choose two answers.</p>',
 			choices, parental),

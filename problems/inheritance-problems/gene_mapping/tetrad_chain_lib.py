@@ -32,7 +32,7 @@ def distance_choices(tt_count: int, npd_count: int, total: int) -> tuple[list[st
 		distance = 100 * (tt_weight * tt_count + npd_weight * npd_count) / total
 		rounded = round(distance, 2)
 		relation = '=' if math.isclose(distance, rounded) else '&asymp;'
-		choice = f'({numerator}) &divide; {total:,} &times; 100 {relation} {rounded:g} cM'
+		choice = f'<strong>({numerator})</strong> &divide; {total:,} &times; 100 {relation} {rounded:g} cM'
 		options.setdefault(rounded, choice)
 	correct = round(tetrad_solver_lib.calculate_distance_from_counts(tt_count, npd_count, total), 2)
 	wrong = [value for value in options if value != correct]

@@ -43,6 +43,24 @@ where it crosses highlighted rows. Preserve the timing of classification and res
 For reproduction, older examples use fills `#8FFF8F`, `#D6FFAD`, `#FF8F8F`, `#8FABFF`, and
 `#DC9AF4`, in table order. The covered gene column keeps its neutral fill.
 
+## Chi-square terms and decisions
+
+Use these text colors for highlighted terms, decision words, and the total statistic in
+chi-square generators. Use the same term colors in the chi-square matching bank. Keep
+highlighted decision words bold in conclusion choices.
+
+| Meaning | Text |
+| --- | --- |
+| Null hypothesis | Purple Extra dark |
+| Alternative hypothesis | Dark orange Dark |
+| Level of significance | Purple Dark |
+| Degrees of freedom | Dark yellow Dark |
+| Critical value | Blue Dark |
+| Chi-square statistic | Teal Dark |
+| p-value | Magenta Dark |
+| REJECT | Red Dark |
+| FAIL to REJECT | Green Dark |
+
 ## Procedure sequences
 
 For four steps, use Red, Green, Blue, and Purple. For six, use Red, Dark orange, Dark yellow,

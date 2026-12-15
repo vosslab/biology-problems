@@ -105,4 +105,6 @@ def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_larg
 	frequency, = [part for part in short.parts if 'gives the largest' in part.question_text]
 	assert frequency.answer_text.endswith('30.8%')
 	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
-	assert '22/(1,000 &times; 0.142 &times; 0.21)' in short.parts[-1].answer_text
+	interference = short.parts[-1]
+	assert ' &divide; 29.82)' in interference.answer_text
+	assert interference.answer_text.endswith('26.22%')

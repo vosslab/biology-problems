@@ -15,27 +15,16 @@ import chisquarelib
 # - - students need to choose the correct degree of freedom
 #      and decide whether to accept or to reject the null.
 
+COMPARISONS = (
+	'<span style="color: darkblue; font-weight: bold;">GREATER than</span>',
+	'<span style="color: Indigo; font-weight: bold;">LESS than</span>',
+)
+ACCEPT_LABEL = bptools.colorHTMLText('<strong>ACCEPT</strong>', chisquarelib.FAIL_TO_REJECT_COLOR)
 choices = [
-	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
-		+'<span style="color: darkblue; font-weight: bold;">GREATER than</span> '
-		+'the critical value and we '
-		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the '
-		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
-		+'<span style="color: darkblue; font-weight: bold;">GREATER than</span> '
-		+'the critical value and we '
-		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the '
-		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
-		+'<span style="color: Indigo; font-weight: bold;">LESS than</span> '
-		+'the critical value and we '
-		+'<span style="color: darkred; font-weight: bold;">REJECT</span> the '
-		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	'the <span style="color: #935d00;">chi-square statistic (&chi;<sup>2</sup>)</span> is '
-		+'<span style="color: Indigo; font-weight: bold;">LESS than</span> '
-		+'the critical value and we '
-		+'<span style="color: darkgreen; font-weight: bold;">ACCEPT</span> the '
-		'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+	f'the {chisquarelib.STATISTIC_LABEL} is {comparison} the critical value and we '
+	f'{decision} the {chisquarelib.NULL_HYPOTHESIS_LABEL}'
+	for comparison in COMPARISONS
+	for decision in (chisquarelib.REJECT_LABEL, ACCEPT_LABEL)
 ]
 
 letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -175,7 +164,7 @@ def questionContent(p):
 
 	question += "<p>They need you to decide whether you reject or fail to reject "
 	question += (
-		"the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span> "
+		f'the {chisquarelib.NULL_HYPOTHESIS_LABEL} '
 		"using the information provided.</p> "
 	)
 	return question

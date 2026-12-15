@@ -28,8 +28,6 @@ error_types = {
 	2: 'forget to square the top divide by observed',
 }
 
-accept_str = '<span style="color: #009900;"><strong>FAIL to REJECT</strong></span>' #GREEN
-reject_str = '<span style="color: #e60000;"><strong>REJECT</strong></span>' #RED
 # Share each table's accent with its answer-choice labels.
 TABLE_COLORS = ("#5d3b00", "#004d99", "#b30077")
 tables_list = [
@@ -39,19 +37,9 @@ tables_list = [
 
 
 choices_list = [
-	f'{tables_list[0]} with &chi;&sup2; = XXXX is correct and we {reject_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	f'{tables_list[1]} with &chi;&sup2; = XXXX is correct and we {reject_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	f'{tables_list[2]} with &chi;&sup2; = XXXX is correct and we {reject_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-
-	f'{tables_list[0]} with &chi;&sup2; = XXXX is correct and we {accept_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	f'{tables_list[1]} with &chi;&sup2; = XXXX is correct and we {accept_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
-	f'{tables_list[2]} with &chi;&sup2; = XXXX is correct and we {accept_str} the '
-	'<span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span>',
+	f'{table} with &chi;&sup2; = XXXX is correct and we {decision} the {chisquarelib.NULL_HYPOTHESIS_LABEL}'
+	for decision in (chisquarelib.REJECT_LABEL, chisquarelib.FAIL_TO_REJECT_LABEL)
+	for table in tables_list
 ]
 
 
@@ -204,9 +192,7 @@ def questionContent():
 	question += "<p>They used the correct null hypothesis and tried three ways to calculate the statistic.</p>"
 
 	question += "<p><b>Which table is correct, and should they reject or fail to reject "
-	question += (
-		"the <span style='color: #0247fe;'>null hypothesis (H<sub>0</sub>)</span>?</b></p> "
-	)
+	question += f'the {chisquarelib.NULL_HYPOTHESIS_LABEL}?</b></p> '
 	return question
 
 """bad_ratios = [

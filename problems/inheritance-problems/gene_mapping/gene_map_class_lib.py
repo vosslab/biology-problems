@@ -971,7 +971,7 @@ class GeneMappingClass:
 
 	#====================================
 	#====================================
-	def values_to_text(self, values: tuple) -> str:
+	def values_to_text(self, values: tuple, *, emphasize_counts: bool = False) -> str:
 		"""
 		Converts a tuple of values into a formatted HTML string representing the genetic distance.
 
@@ -994,21 +994,21 @@ class GeneMappingClass:
 		else:
 			numerator_str = f'{val_sum:,d}'
 
-		# Start with the fraction using proper <sup>/<sub> pairing
 		total_str = f'{self.progeny_count_int:,d}'
-		choice_text = (
-			f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
-		)
-
-		# Add the total recombinant count to the numerator and format the fraction
-		choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{self.progeny_count_int:,d}</sub> = '
+		if emphasize_counts:
+			choice_text = f'<strong>{numerator_str}</strong> &divide; {total_str} = '
+			choice_text += f'{val_sum:,d} &divide; {total_str} = '
+		else:
+			choice_text = f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
+			choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{total_str}</sub> = '
 
 		# Calculate the fraction as a decimal and convert to centiMorgans (cM)
 		float_val = val_sum / float(self.progeny_count_int)
 		choice_text += f'{float_val:.4f} = '  # Show the fraction as a decimal
 
 		# Display the final genetic distance in cM
-		choice_text += f'<strong>{float_val*100:.2f} cM</strong>'
+		distance_text = f'{float_val*100:.2f} cM'
+		choice_text += distance_text if emphasize_counts else f'<strong>{distance_text}</strong>'
 
 		return choice_text
 
@@ -1064,7 +1064,8 @@ class GeneMappingClass:
 
 	#=====================
 	#=====================
-	def add_combinations(self, k: int, choices_set: set, max_choices: int = None, preferred: set = None):
+	def add_combinations(self, k: int, choices_set: set, max_choices: int = None,
+			preferred: set = None, *, emphasize_counts: bool = False):
 		"""
 		Helper for make_choices().
 		Add combinations of genotypes of length k as distractors, preferring
@@ -1106,7 +1107,7 @@ class GeneMappingClass:
 			new_texts = set()
 			for frac, combo_tuple, values_list in candidates:
 				choices_set.add(combo_tuple)
-				new_texts.add(self.values_to_text(values_list))
+				new_texts.add(self.values_to_text(values_list, emphasize_counts=emphasize_counts))
 			return new_texts
 
 		# Greedy diverse selection on fraction space
@@ -1133,12 +1134,12 @@ class GeneMappingClass:
 		new_texts = set()
 		for frac, combo_tuple, values_list in selected:
 			choices_set.add(combo_tuple)
-			new_texts.add(self.values_to_text(values_list))
+			new_texts.add(self.values_to_text(values_list, emphasize_counts=emphasize_counts))
 		return new_texts
 
 	#=====================
 	#=====================
-	def make_choices(self, gene_pair: tuple = None, num_choices: int = 6):
+	def make_choices(self, gene_pair: tuple = None, num_choices: int = 6, *, emphasize_counts: bool = False):
 		"""
 		Generates a list of possible answer choices for the genetic distance question.
 
@@ -1178,7 +1179,7 @@ class GeneMappingClass:
 		recomb_genotypes = self.get_all_recombinants_for_gene_pair(gene_pair)
 		recomb_set = set(recomb_genotypes)
 		recomb_counts = self.get_counts_from_genotype_list(recomb_genotypes)
-		answer_text = self.values_to_text(recomb_counts)
+		answer_text = self.values_to_text(recomb_counts, emphasize_counts=emphasize_counts)
 		print(f'answer_text={answer_text}')
 		choices_set.add(tuple(sorted(recomb_set)))
 		choices_text_set.add(answer_text)
@@ -1208,7 +1209,7 @@ class GeneMappingClass:
 						if len(high_distances) >= (num_choices - 1) // 2:
 							continue
 						high_distances.append(distance)
-					choices_by_distance[distance] = self.values_to_text(values)
+					choices_by_distance[distance] = self.values_to_text(values, emphasize_counts=emphasize_counts)
 			# Duplicate counts can leave fewer distinct choices than requested.
 			while 2 * len(high_distances) > len(choices_by_distance) - 1:
 				del choices_by_distance[high_distances.pop()]
@@ -1216,7 +1217,7 @@ class GeneMappingClass:
 
 		# Calculate the parental fraction and add as an incorrect distractor choice
 		parent_values = self.get_counts_from_genotype_list(self.parental_genotypes_tuple)
-		parent_text = self.values_to_text(parent_values)
+		parent_text = self.values_to_text(parent_values, emphasize_counts=emphasize_counts)
 		print(f'parent_text={parent_text}')
 		choices_set.add(tuple(sorted(self.parental_genotypes_tuple)))
 
@@ -1224,17 +1225,20 @@ class GeneMappingClass:
 		if self.num_genes_int == 3:
 			# All 2-item pairs of genotypes
 			needed_choices = num_choices - len(choices_text_set)
-			choices_text_set |= self.add_combinations(4, choices_set, needed_choices, recomb_set)
+			choices_text_set |= self.add_combinations(4, choices_set, needed_choices, recomb_set,
+				emphasize_counts=emphasize_counts)
 			if len(choices_text_set) < num_choices:
 				choices_text_set.add(parent_text)
 			# If still short, add triples with small fractions
 			if len(choices_text_set) < num_choices:
 				needed_choices = num_choices - len(choices_text_set)
-				choices_text_set |= self.add_combinations(3, choices_set, needed_choices)
+				choices_text_set |= self.add_combinations(3, choices_set, needed_choices,
+					emphasize_counts=emphasize_counts)
 			# If still short, add pairs with small fractions
 			if len(choices_text_set) < num_choices:
 				needed_choices = num_choices - len(choices_text_set)
-				choices_text_set |= self.add_combinations(2, choices_set, needed_choices)
+				choices_text_set |= self.add_combinations(2, choices_set, needed_choices,
+					emphasize_counts=emphasize_counts)
 
 		return sorted(choices_text_set), answer_text
 

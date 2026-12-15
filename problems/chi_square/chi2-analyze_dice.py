@@ -88,7 +88,7 @@ def get_question_text(data: dict, show_expected: bool = True) -> str:
 		rows.append(row)
 	text = chisquarelib.render_table(headers * 3, rows)
 	text += f'<p>You roll a six-sided die {data["total"]} times. '
-	text += 'The <span style="color: #0247fe;">null hypothesis (H<sub>0</sub>)</span> '
+	text += f'The {chisquarelib.NULL_HYPOTHESIS_LABEL} '
 	text += f'is that each face has probability {slanted_fraction("1", "6")} on every roll.</p>'
 	return text
 
@@ -231,8 +231,7 @@ def row_calc_question(N: int, data: dict) -> object:
 	face = random.choice(target_faces(data))
 	text = get_question_text(data)
 	text += f"<p>Which calculation gives the contribution of face {face} "
-	text += "to the <span style='color: #935d00;'>chi-square statistic "
-	text += "(&chi;<sup>2</sup>)</span>?</p>"
+	text += f'to the {chisquarelib.STATISTIC_LABEL}?</p>'
 	item = arithmetic_question(N, text, row_calc_options(data, face), fixed_decimals=True)
 	return item
 

@@ -1,8 +1,9 @@
 # BPQ question chain format
 
 Use a question chain when several independently graded questions refer to one scenario, such as a
-cross, a progeny table, or a chi-square calculation. Generate the scenario once in `make_chain()`.
-Return its setup and all parts in the order students should see them.
+cross, a progeny table, or a chi-square calculation. Chain JSON is the generator output for
+Exam Formatting Tools. Generate the scenario once in `make_chain()` and return its setup
+and all parts in the order students should see them.
 
 ## Write a generator
 
@@ -11,9 +12,8 @@ Import `QuestionChain`, `MatchingPart`, and `collect_and_write_chains` from
 choice and multiple answer. For matching, supply the prompts, a shared choice bank, and one
 zero-based choice index per prompt. Reuse an index when the same choice answers multiple prompts.
 
-The default choice font is Atkinson Hyperlegible Next. Pass `choice_font` to `QuestionChain`
-when a generator needs a different family for its answer choices. Use `<code>` for genotypes,
-sequences, and other text that needs fixed-width alignment.
+Use an inline `font-family: monospace` style for genotypes and other text that needs
+fixed-width alignment. Exam Formatting Tools selects the typefaces when it renders the exam.
 
 `bptools.formatBB_MA_Question` requires at least three choices and defaults to at least two
 correct answers and at least one distractor. The JSON contract accepts one or more distinct
@@ -84,8 +84,7 @@ the total chi-square statistic. The default quiz has eight questions.
 
 The UTF-8 JSON root object has `schema_version` set to `1` and an ordered array named `chains`.
 Each chain object carries nonblank `setup_html` and an ordered `parts` array of at least two parts.
-The setup may contain prose, tables, or images. The `choice_font` field gives the font family
-for choice text across the chain.
+The setup may contain prose, tables, or images.
 
 | Part field | Meaning |
 | --- | --- |
