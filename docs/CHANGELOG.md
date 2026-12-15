@@ -65,6 +65,7 @@
 
 ### Behavior or Interface Changes
 
+- Reduce the vertical whitespace in linear and circular restriction-digest maps.
 - Show individual worksheet counts as sums in the tetrad chain distance choices and keep the
   worked cM results.
 - Require distinct projected orientations for the mental-rotation target and every choice.

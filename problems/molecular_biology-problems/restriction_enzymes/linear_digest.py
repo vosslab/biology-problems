@@ -45,7 +45,7 @@ def make_linear_map(length: int, label_dict: dict[int, str], dna_type: str) -> s
 	side_pad = 20
 	baseline_left = side_pad + continuation_width
 	baseline_width = length * space_width
-	baseline_top = 68
+	baseline_top = 40
 	canvas_width = baseline_left + baseline_width + side_pad + continuation_width
 	color_map = dna_render_lib.enzyme_color_map(list(label_dict.values()))
 	parts = []
@@ -70,7 +70,7 @@ def make_linear_map(length: int, label_dict: dict[int, str], dna_type: str) -> s
 		if enzyme_name is not None:
 			tick_color = color_map[enzyme_name]
 			parts.append(dna_render_lib.make_positioned(
-				dna_render_lib.make_enzyme_label(enzyme_name, tick_color), position, 20
+				dna_render_lib.make_enzyme_label(enzyme_name, tick_color), position, 4
 			))
 		tick_left = position - dna_render_lib.TICK_THICKNESS // 2
 		tick_length = dna_render_lib.TICK_LENGTH
@@ -82,12 +82,12 @@ def make_linear_map(length: int, label_dict: dict[int, str], dna_type: str) -> s
 		parts.append(
 			dna_render_lib.make_vertical_tick(tick_color, tick_left, tick_top, tick_length))
 		parts.append(dna_render_lib.make_positioned(
-			dna_render_lib.make_coordinate_label(coordinate, include_unit=False), position, 90
+			dna_render_lib.make_coordinate_label(coordinate, include_unit=False), position, baseline_top + 19
 		))
 
-	parts.append(dna_render_lib.make_positioned('Scale in kb', canvas_width // 2, 114))
+	parts.append(dna_render_lib.make_positioned('Scale in kb', canvas_width // 2, baseline_top + 43))
 	map_html = dna_render_lib.make_canvas(
-		canvas_width, 136, ''.join(parts), 'Linear restriction-digest DNA map.'
+		canvas_width, baseline_top + 63, ''.join(parts), 'Linear restriction-digest DNA map.'
 	)
 	return map_html
 
