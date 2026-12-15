@@ -1,10 +1,12 @@
 
 import fractions
 import random
+import re
 import string
 
 import lxml.etree
 import lxml.html
+import pytest
 
 from lib_test_utils import import_from_repo_path
 
@@ -83,7 +85,7 @@ def test_three_point_distractors_prefer_single_genotype_swaps():
 	assert all(len(set(combo) & preferred) == 3 for combo in used if set(combo) != preferred)
 
 
-def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_largest(monkeypatch):
+def test_three_point_short_exam_names_every_pair_and_shows_expected_double_crossovers(monkeypatch):
 	generator = import_from_repo_path(
 		'problems/inheritance-problems/gene_mapping/three_point_testcross_chain.py')
 	mapping_type = generator.gene_map_class_lib.GeneMappingClass
@@ -92,7 +94,7 @@ def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_larg
 	cross.gene_order_str = 'acb'
 	cross.parental_genotypes_tuple = ('+++', 'abc')
 	cross.genotype_counts = {'+++': 330, 'abc': 340, 'a++': 57, '+bc': 63,
-		'+b+': 91, 'a+c': 97, '++c': 8, 'ab+': 14}
+		'+b+': 91, 'a+c': 99, '++c': 8, 'ab+': 12}
 	cross.progeny_count_int = 1000
 	cross.dark_colors = ['000000'] * 3
 	cross.light_colors = ['ffffff'] * 3
@@ -100,22 +102,49 @@ def test_three_point_short_exam_supplies_shorter_frequencies_and_scores_the_larg
 	monkeypatch.setattr(generator.testcross_chain_lib, 'setup_html', lambda cross: '<p>Testcross.</p>')
 
 	short = generator.make_chain(short_exam=True)
-	assert len(generator.make_chain().parts) == 11
+	full = generator.make_chain()
+	assert len(full.parts) == 11
 	assert len(short.parts) == 8
-	assert '14.20% and 21.00%' in short.setup_html
+	setup = lxml.html.fragment_fromstring(short.setup_html, create_parent=True).text_content()
+	assert 'between genes A and C is 14%' in setup
+	assert 'between genes B and C is 21%' in setup
 	assert sum('Choose two answers.' in part.question_text for part in short.parts) == 3
-	frequency, = [part for part in short.parts if 'gives the largest' in part.question_text]
-	assert frequency.answer_text.endswith('30.8%')
+	frequency, = [part for part in short.parts if 'gives the recombination frequency' in part.question_text]
+	stem = lxml.html.fragment_fromstring(frequency.question_text).text_content()
+	assert stem == 'Which calculation gives the recombination frequency between genes A and B?'
+	assert frequency.answer_text.endswith('31%')
 	assert not any('represents the double crossovers' in part.question_text for part in short.parts)
+	for chain in (full, short):
+		stem = lxml.html.fragment_fromstring(chain.parts[-1].question_text).text_content()
+		assert '1,000 \u00d7 0.14 \u00d7 0.21 \u2248 29' in stem
 	interference = lxml.html.fragment_fromstring(short.parts[-1].answer_text, create_parent=True)
-	assert interference.xpath('.//span[@style="color: #666666;"]/text()') == ['30']
-	assert interference.text_content().endswith('26.7%')
+	assert interference.xpath('.//span[@style="color: #666666;"]/text()') == ['29']
+	assert interference.text_content().endswith('31.0%')
 
 
 def test_interference_choices_keep_one_denominator_when_rounded_results_coincide():
 	generator = import_from_repo_path(
 		'problems/inheritance-problems/gene_mapping/three_point_testcross_chain.py')
-	item = generator.interference_question(1, 13648, fractions.Fraction(20472), 6808, 39020)
+	rates = (fractions.Fraction(2, 5), fractions.Fraction(1, 4))
+	item = generator.interference_question(1, 13648, 204720, rates, 6808, 39020)
 	choices = [lxml.html.fragment_fromstring(choice, create_parent=True) for choice in item.choices_list]
 	assert len(choices) == 4
 	assert all(choice.xpath('.//span[@style="color: #666666;"]/text()') == ['20,472'] for choice in choices)
+
+
+@pytest.mark.parametrize(('script', 'distance_count', 'unit'), [
+	('two_point_testcross_chain', 1, ' cM'),
+	('three_point_testcross_chain', 3, '%'),
+	('two_gene_tetrad_chain', 1, ' cM'),
+	('three_gene_tetrad_chain', 3, ' cM'),
+])
+def test_gene_mapping_chains_default_to_exact_whole_number_distances(script, distance_count, unit):
+	generator = import_from_repo_path(f'problems/inheritance-problems/gene_mapping/{script}.py')
+	answers = [part.answer_text for part in generator.make_chain().parts if hasattr(part, 'answer_text')
+		and part.answer_text.endswith(unit) and ('map distance' in part.question_text
+			or 'calculation gives the recombination frequency' in part.question_text)]
+	assert len(answers) == distance_count
+	for answer in answers:
+		calculation = lxml.html.fragment_fromstring(answer, create_parent=True).text_content()
+		assert '\u2248' not in calculation
+		assert re.search(r' = [0-9]+' + unit + r'$', calculation)

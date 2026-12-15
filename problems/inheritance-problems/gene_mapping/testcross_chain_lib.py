@@ -17,10 +17,10 @@ def genotype_choice(genotype: str, dark_colors: list, light_colors: list) -> str
 
 #============================================
 def draw_cross(num_genes: int) -> gene_map_class_lib.GeneMappingClass:
-	"""Draw counts that distinguish the parental and double-crossover classes."""
+	"""Draw whole-number distances and identifiable crossover classes."""
 	for _ in range(100):
 		cross = gene_map_class_lib.GeneMappingClass(num_genes)
-		cross.question_type = 'mc'
+		cross.question_type = 'num'
 		cross.setup_question()
 		counts = cross.genotype_counts
 		ranked = sorted(counts, key=counts.get)
@@ -50,6 +50,8 @@ def setup_html(cross: gene_map_class_lib.GeneMappingClass) -> str:
 	counts = cross.get_progeny_html_table()
 	phenotypes = cross.get_phenotype_info()
 	if cross.num_genes_int == 3:
-		return (setup + '<div style="display: inline-flex; align-items: flex-start; gap: 16px;">'
-			+ '<div style="width: 365px;">' + phenotypes + '</div><div>' + counts + '</div></div>')
+		return (setup + '<div style="display: flex; flex-wrap: wrap; align-items: flex-start; '
+			'max-width: 880px; gap: 16px;">'
+			+ '<div style="flex: 1 1 365px; min-width: 0;">' + phenotypes + '</div>'
+			+ '<div>' + counts + '</div></div>')
 	return setup + counts + phenotypes

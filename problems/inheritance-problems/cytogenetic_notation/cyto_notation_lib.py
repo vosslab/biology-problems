@@ -16,6 +16,22 @@ STRUCTURAL_EVENTS = {
 	"rob": "a Robertsonian translocation",
 }
 
+# Lecture 10 notation colors and the repository's chromosome alteration colors.
+CHROMOSOME_COLOR = "#D40000"
+ARM_COLOR = "#B74300"
+REGION_COLOR = "#007A00"
+BAND_COLOR = "#003FFF"
+SUBBAND_COLOR = "#A719DB"
+REFERENCE_COLOR = "#666666"
+SAMPLE_COUNT_COLOR = "#00775F"
+COPY_CHANGE_COLORS = {"+": "#003FFF", "-": "#D40000"}
+ALTERATION_COLORS = {
+	"deletion": "#CC0066",
+	"duplication": "#007A00",
+	"inversion": "#935D00",
+	"translocation": "#0067CC",
+}
+
 Cytoband = tuple[int, int, str]
 CellLine = tuple[int, str, tuple[str, ...], int | None]
 
@@ -36,23 +52,61 @@ def parse_band(notation: str) -> tuple[str, str, Cytoband]:
 	return chromosome, arm, (int(region), int(band), subband or "")
 
 
-def notation_html(notation: str) -> str:
-	return f"<span style='font-family: monospace; font-weight: bold;'>{html.escape(notation)}</span>"
+def color_text(value: str | int, color: str) -> str:
+	return f'<span style="color: {color};">{html.escape(str(value))}</span>'
+
+
+def gamete_count_html(count: int, haploid: int) -> str:
+	if count == haploid:
+		return color_text(count, REFERENCE_COLOR)
+	sign = "+" if count > haploid else "-"
+	return color_text(count, COPY_CHANGE_COLORS[sign])
+
+
+def _monospace(markup: str) -> str:
+	return f'<span style="font-family: monospace;"><strong>{markup}</strong></span>'
+
+
+def band_html(notation: str, *, compare: bool = False) -> str:
+	chromosome, arm, (region, band, subband) = parse_band(notation)
+	if not compare:
+		# Keep the digits together when the question tests how to split them.
+		prefix = color_text(chromosome, CHROMOSOME_COLOR) + color_text(arm, ARM_COLOR)
+		return _monospace(prefix + notation[len(chromosome) + 1:])
+	parts = [color_text(chromosome + arm, REFERENCE_COLOR),
+		color_text(region, REGION_COLOR), color_text(band, BAND_COLOR)]
+	if subband:
+		parts.append(color_text(f".{subband}", SUBBAND_COLOR))
+	return _monospace("".join(parts))
+
+
+def karyotype_html(notation: str) -> str:
+	"""Mark fields while retaining the written order and spelling of every cell line."""
+	markup = re.sub(r"([0-9]+)(\s*,\s*)([XY]+)",
+		lambda match: color_text(match[1], CHROMOSOME_COLOR) + match[2] + color_text(match[3], ARM_COLOR),
+		html.escape(notation))
+	markup = re.sub(r"([+-])(?:[0-9]+|[XY])",
+		lambda match: color_text(match[0], COPY_CHANGE_COLORS[match[1]]), markup)
+	markup = re.sub(r"\[([0-9]+)\]", lambda match: f"[{color_text(match[1], SAMPLE_COUNT_COLOR)}]", markup)
+	return _monospace(markup)
 
 
 def karyotype_text(count: int, complement: str, *events: str) -> str:
 	return ",".join((str(count), complement, *events))
 
 
-def sex_chromosome_description(complement: str) -> str:
+def sex_chromosome_description(complement: str, *, styled: bool = False) -> str:
 	parts = []
 	for chromosome in ("X", "Y"):
 		copies = complement.count(chromosome)
-		if copies == 1:
-			parts.append(f"one {chromosome} chromosome")
-		elif copies > 1:
-			quantity = {2: "two", 3: "three"}.get(copies, str(copies))
-			parts.append(f"{quantity} {chromosome} chromosomes")
+		if not copies:
+			continue
+		quantity = {1: "one", 2: "two", 3: "three"}.get(copies, str(copies))
+		label = f"{quantity} {chromosome}"
+		if styled:
+			label = color_text(label, ARM_COLOR)
+		unit = "chromosome" if copies == 1 else "chromosomes"
+		parts.append(f"{label} {unit}")
 	return " and ".join(parts)
 
 
@@ -165,18 +219,33 @@ def describe_event(event: str) -> str:
 	return f"{name} from {first} to {second}"
 
 
-def describe_karyotype(cells: list[CellLine]) -> str:
+def event_description_html(event: str) -> str:
+	description = describe_event(event)
+	code, separator, _ = event.partition("(")
+	if not separator:
+		return html.escape(description)
+	term = STRUCTURAL_EVENTS[code].split()[-1]
+	return html.escape(description).replace(term, color_text(term, ALTERATION_COLORS[term]), 1)
+
+
+def describe_karyotype(cells: list[CellLine], *, styled: bool = False) -> str:
 	"""Describe observed chromosomes, retaining each mosaic line's count when present."""
 	all_counted = all(cell[3] is not None for cell in cells)
 	total = sum(cell[3] for cell in cells) if all_counted and len(cells) > 1 else None
 	descriptions = []
+	# In mosaics with counts, emphasize the sample sizes in the longer descriptions.
+	style_fields = styled and total is None
+	event_description = event_description_html if style_fields else describe_event
 	for count, complement, events, cell_count in sorted(cells, key=lambda cell: (_mosaic_line_order(cell), *cell[:3])):
-		details = [sex_chromosome_description(complement)]
-		details.extend(describe_event(event) for event in events)
-		description = f"{count} chromosomes with " + ", plus ".join(details)
+		details = [sex_chromosome_description(complement, styled=style_fields)]
+		details.extend(event_description(event) for event in events)
+		count_text = color_text(count, CHROMOSOME_COLOR) if style_fields else str(count)
+		description = f"{count_text} chromosomes with " + ", plus ".join(details)
 		if cell_count is not None:
-			count_text = f"{cell_count} of {total}" if total else str(cell_count)
-			description += f" ({count_text} cells)"
+			sample_text = f"{cell_count} of {total}" if total else str(cell_count)
+			if styled:
+				sample_text = color_text(sample_text, SAMPLE_COUNT_COLOR)
+			description += f" ({sample_text} cells)"
 		descriptions.append(description)
 	if len(descriptions) == 1:
 		return descriptions[0]

@@ -13,11 +13,22 @@
 - Add `--short-exam` to `three_gene_tetrad_chain.py` for a 10-question worksheet with two
   classification columns filled in. Ask for a full gene order in both worksheet modes.
 - Add `--short-exam` to `three_point_testcross_chain.py` for an eight-question exam that supplies
-  the two shorter recombination frequencies and asks students to calculate the largest. Keep the
-  11-question quiz as the default.
+  the frequencies for two named gene pairs and asks students to calculate the frequency for the
+  remaining pair. Keep the 11-question quiz as the default.
 - Add `--short-exam` to `dihybrid_chi_square_chain.py` for a five-question exam with a filled-in
   statistic, a combined degrees-of-freedom and critical-value question, and four conclusion choices.
 - Define `-e/--short-exam` in the shared parser for chain generators that offer an exam mode.
+
+### Behavior or Interface Changes
+
+- Use Lecture 10 and repository palette accents in cytogenetics banks for cytobands, karyotype
+  fields, rearrangement names, and chromosome counts. Keep shared comparison values subdued.
+- Use the whole-number distance scenarios for testcross chains. Show the multiplication for
+  the expected double-crossover count within the interference question.
+- Set the paired degrees-of-freedom and critical-value answers in monospace with an italic
+  conjunction in the regular question font.
+- Widen the phenotype cards in three-point testcross setups to reduce text wrapping.
+- Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance
 

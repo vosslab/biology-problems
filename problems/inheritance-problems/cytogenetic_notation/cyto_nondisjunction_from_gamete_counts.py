@@ -6,14 +6,17 @@ import itertools
 import random
 
 import bptools
+import cyto_notation_lib
 
 
 def question_data(haploid: int, meiosis_i: bool) -> tuple[str, list[str], str]:
 	middle_counts = (haploid - 1, haploid + 1) if meiosis_i else (haploid, haploid)
-	first, second = middle_counts
+	low, first, second, high = [cyto_notation_lib.gamete_count_html(count, haploid)
+		for count in (haploid - 1, *middle_counts, haploid + 1)]
+	diploid = cyto_notation_lib.color_text(2 * haploid, cyto_notation_lib.REFERENCE_COLOR)
 	stem = (
-		f"<p>During meiosis in a diploid cell with {2 * haploid} chromosomes, one nondisjunction event "
-		f"produces gametes with {haploid - 1}, {first}, {second}, and {haploid + 1} chromosomes. "
+		f"<p>During meiosis in a diploid cell with {diploid} chromosomes, one nondisjunction event "
+		f"produces gametes with {low}, {first}, {second}, and {high} chromosomes. "
 		"What failed to separate?</p>"
 	)
 	choices = [

@@ -13,10 +13,13 @@ LABELS = ("1p36.32", "4p15.32", "4q21.23", "4q31.21", "7q11.23", "10q23.32")
 
 
 def describe_location(region: int | None, band: int, subband: int, subdivision: int | None = None) -> str:
-	region_text = region if region is not None else "unspecified"
-	location = f"Region {region_text}, band {band}, sub-band {subband}"
+	region_text = cyto_notation_lib.color_text(
+		region if region is not None else "unspecified", cyto_notation_lib.REGION_COLOR)
+	band_text = cyto_notation_lib.color_text(band, cyto_notation_lib.BAND_COLOR)
+	subband_text = cyto_notation_lib.color_text(subband, cyto_notation_lib.SUBBAND_COLOR)
+	location = f"Region {region_text}, band {band_text}, sub-band {subband_text}"
 	if subdivision is not None:
-		location += f", subdivision {subdivision}"
+		location += f", subdivision {cyto_notation_lib.color_text(subdivision, cyto_notation_lib.SUBBAND_COLOR)}"
 	return location
 
 
@@ -38,7 +41,7 @@ def question_data(label: str, num_choices: int) -> tuple[str, list[str], str]:
 	combined_band = describe_location(None, combined, subband, subdivision)
 	choices = [answer, combined_band, *distractors][:num_choices]
 	random.shuffle(choices)
-	stem = f"{cyto_notation_lib.notation_html(label)}<br />"
+	stem = f"{cyto_notation_lib.band_html(label)}<br />"
 	stem += "Which interpretation of this cytoband label is correct?"
 	return stem, choices, answer
 

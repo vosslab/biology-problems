@@ -6,17 +6,22 @@ import itertools
 import random
 
 import bptools
+import cyto_notation_lib
 
 
-def fusion_choice(first: int, second: int, outcome: str) -> str:
-	return f"{first} + {second} = {first + second} chromosomes ({outcome})"
+def fusion_choice(first: int, haploid: int, outcome: str) -> str:
+	first_text = cyto_notation_lib.gamete_count_html(first, haploid)
+	second_text = cyto_notation_lib.gamete_count_html(haploid, haploid)
+	return f"{first_text} + {second_text} = <strong>{first + haploid}</strong> chromosomes ({outcome})"
 
 
 def question_data(haploid: int, change: int) -> tuple[str, list[str], str]:
 	abnormal = haploid + change
 	outcome, opposite = ("trisomy", "monosomy") if change > 0 else ("monosomy", "trisomy")
+	normal_text = cyto_notation_lib.gamete_count_html(haploid, haploid)
+	abnormal_text = cyto_notation_lib.gamete_count_html(abnormal, haploid)
 	stem = (
-		f"<p>A normal gamete has {haploid} chromosomes. A gamete from the same species with {abnormal} "
+		f"<p>A normal gamete has {normal_text} chromosomes. A gamete from the same species with {abnormal_text} "
 		"chromosomes following a single nondisjunction event fuses with the normal gamete. "
 		"What is the chromosome count and condition of the resulting zygote?</p>"
 	)

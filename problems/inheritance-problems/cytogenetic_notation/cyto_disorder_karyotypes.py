@@ -38,8 +38,8 @@ def choose_notation(notations: list[str], prefer_mosaic: bool) -> str:
 	return random.choice(notations)
 
 
-def describe(notation: str) -> str:
-	return cyto_notation_lib.describe_karyotype(cyto_notation_lib.parse_karyotype(notation))
+def describe(notation: str, *, styled: bool = False) -> str:
+	return cyto_notation_lib.describe_karyotype(cyto_notation_lib.parse_karyotype(notation), styled=styled)
 
 
 def _nearby_notations(cells: list[cyto_notation_lib.CellLine]) -> list[str]:
@@ -122,19 +122,20 @@ def write_question_from_entry(
 	target = choose_notation(entry["notation"], args.prefer_mosaic)
 	description = describe(target)
 	notations = [notation for disorder in disorders for notation in disorder["notation"]]
-	alternatives = list(distractor_pool(target, description, notations).items())[:args.num_choices - 1]
+	alternatives = list(distractor_pool(target, description, notations).values())[:args.num_choices - 1]
 	if not alternatives:
 		raise ValueError(f"No distinct distractors for {target}; add more karyotypes to the input bank.")
 
 	name = html.escape(entry["name"])
+	description_html = describe(target, styled=True)
 	if args.question_mode == "notation_to_description":
-		stem = f"{name}<br />{cyto_notation_lib.notation_html(target)}<br />Which description matches the karyotype?"
-		answer = description
-		choices = [answer, *(text for text, _ in alternatives)]
+		stem = f"{name}<br />{cyto_notation_lib.karyotype_html(target)}<br />Which description matches the karyotype?"
+		answer = description_html
+		choices = [answer, *(describe(notation, styled=True) for notation in alternatives)]
 	else:
-		stem = f"{name}<br />{description}.<br />Which notation matches the karyotype?"
-		answer = cyto_notation_lib.notation_html(target)
-		choices = [answer, *(cyto_notation_lib.notation_html(notation) for _, notation in alternatives)]
+		stem = f"{name}<br />{description_html}.<br />Which notation matches the karyotype?"
+		answer = cyto_notation_lib.karyotype_html(target)
+		choices = [answer, *(cyto_notation_lib.karyotype_html(notation) for notation in alternatives)]
 	random.shuffle(choices)
 	return bptools.formatBB_MC_Question(N, stem, choices, answer)
 

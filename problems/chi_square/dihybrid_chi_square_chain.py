@@ -144,9 +144,9 @@ def make_chain(short_exam: bool = False) -> QuestionChain:
 			(DF, critical_value),
 			(DF + 1, critical_value),  # Use the category count as df.
 		)
-		choices = [f'<code>{df} and {value:.2f}</code>' for df, value in pairs]
+		choices = {(df, value): f'<code>{df}</code> <i>and</i> <code>{value:.2f}</code>' for df, value in pairs}
 		questions.append((f'How many {degrees} does the test have, and what is the {critical} '
-			f'at a {significance} of {ALPHA:.2f}?', choices, f'<code>{DF} and {critical_value:.2f}</code>'))
+			f'at a {significance} of {ALPHA:.2f}?', list(choices.values()), choices[(DF, critical_value)]))
 	else:
 		questions.append((f'Which sum gives the total {chisquarelib.STATISTIC_LABEL}? '
 			'Choices show rounded terms. Totals use the unrounded values.', *numeric_answers(total_options)))

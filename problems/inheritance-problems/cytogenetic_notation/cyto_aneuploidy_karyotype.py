@@ -15,7 +15,7 @@ def autosomal_trisomy_data() -> tuple[str, list[str], str]:
 	chromosome, other_chromosome = random.sample(COMMON_AUTOSOMAL_TRISOMIES, 2)
 	complement, other_complement = random.sample(cyto_notation_lib.SEX_COMPLEMENTS, 2)
 	gain = "+" + chromosome
-	description = cyto_notation_lib.describe_karyotype([(47, complement, (gain,), None)])
+	description = cyto_notation_lib.describe_karyotype([(47, complement, (gain,), None)], styled=True)
 	stem = f"<p>A karyotype shows {description}. Which notation represents this karyotype?</p>"
 	answer = cyto_notation_lib.karyotype_text(47, complement, gain)
 	distractors = [
@@ -28,8 +28,8 @@ def autosomal_trisomy_data() -> tuple[str, list[str], str]:
 		# Count the usual 46 chromosomes despite the extra copy.
 		cyto_notation_lib.karyotype_text(46, complement, gain),
 	]
-	notations = [cyto_notation_lib.notation_html(notation) for notation in distractors]
-	return stem, notations, cyto_notation_lib.notation_html(answer)
+	notations = [cyto_notation_lib.karyotype_html(notation) for notation in distractors]
+	return stem, notations, cyto_notation_lib.karyotype_html(answer)
 
 
 def whole_chromosome_change_data(chromosome: str, sign: str) -> tuple[str, list[str], str]:
@@ -38,7 +38,7 @@ def whole_chromosome_change_data(chromosome: str, sign: str) -> tuple[str, list[
 	if chromosome in cyto_notation_lib.AUTOSOMES:
 		complement = random.choice(cyto_notation_lib.SEX_COMPLEMENTS)
 		notation = cyto_notation_lib.karyotype_text(count, complement, sign + chromosome)
-		stem = f"{cyto_notation_lib.notation_html(notation)}<br />Which whole-chromosome change does this show?"
+		stem = f"{cyto_notation_lib.karyotype_html(notation)}<br />Which whole-chromosome change does this show?"
 		answer = cyto_notation_lib.describe_event(sign + chromosome)
 		other = random.choice([label for label in cyto_notation_lib.AUTOSOMES if label != chromosome])
 		opposite = "-" if sign == "+" else "+"
@@ -60,10 +60,10 @@ def whole_chromosome_change_data(chromosome: str, sign: str) -> tuple[str, list[
 		else:
 			key = random.choice(("XXX", "XXY", "XYY"))
 		notation = cyto_notation_lib.karyotype_text(count, key)
-		stem = f"{cyto_notation_lib.notation_html(notation)}<br />Which sex chromosomes are present?"
-		answer = cyto_notation_lib.sex_chromosome_description(key)
+		stem = f"{cyto_notation_lib.karyotype_html(notation)}<br />Which sex chromosomes are present?"
+		answer = cyto_notation_lib.sex_chromosome_description(key, styled=True)
 		# Miscount the copies or mistake X for Y. XX and XY ignore the aneuploidy.
-		distractors = [cyto_notation_lib.sex_chromosome_description(token) for token in observed if token != key]
+		distractors = [cyto_notation_lib.sex_chromosome_description(token, styled=True) for token in observed if token != key]
 	return stem, distractors, answer
 
 

@@ -77,7 +77,8 @@ def band_choices(chromosome: str, arm: str, bands: list[cyto_notation_lib.Cytoba
 		target: str) -> tuple[list[str], str]:
 	# Tuples compare region, band, then the digits within the band, in that order.
 	answer_band = max(bands) if target == "distal" else min(bands)
-	choices = [cyto_notation_lib.notation_html(cyto_notation_lib.band_to_text(chromosome, arm, band)) for band in bands]
+	choices = [cyto_notation_lib.band_html(cyto_notation_lib.band_to_text(chromosome, arm, band), compare=True)
+		for band in bands]
 	return choices, choices[bands.index(answer_band)]
 
 #======================================

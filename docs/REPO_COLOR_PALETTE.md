@@ -15,6 +15,30 @@ type and use the chromosome fills to identify the source material.
 | Inversion | Light orange Dark |
 | Translocation | Navy Dark |
 
+## Cytogenetic notation and chromosome counts
+
+Follow the Lecture 10 colors for chromosome addresses, karyotype fields, and whole-chromosome
+gains and losses. Use the chromosome alteration colors above for rearrangement names. Keep the
+rearrangement codes in the notation neutral so students read the code to identify the alteration.
+
+| Meaning | Text |
+| --- | --- |
+| Chromosome in an address or total chromosomes in a karyotype | Red Dark |
+| Chromosome arm or sex chromosome complement | Dark orange Dark |
+| Cytoband region | Green Dark |
+| Cytoband band | Blue Dark |
+| Sub-band and subdivision | Purple Dark |
+| Extra chromosome | Blue Dark |
+| Missing chromosome | Red Dark |
+| Mosaic sample counts or the label Cell I in a cell comparison | Teal Dark |
+| Label Cell II in a cell comparison | Purple Extra dark |
+| Shared chromosome and arm in band comparisons or reference chromosome counts | Dark gray |
+
+Keep the numeric portion of an address together when the question asks students to identify its
+parts. In band-order questions use the region, band, and sub-band colors for the varying digits.
+Use the same field colors across answer choices and keep the labels and numbers visible.
+In mosaic descriptions with sample counts, emphasize those counts in the prose.
+
 ## Inversion meiosis questions
 
 Choose two distinct hue families per question. Use Light fills for the homologs and the

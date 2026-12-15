@@ -6,6 +6,7 @@ import itertools
 import random
 
 import bptools
+import cyto_notation_lib
 
 
 def question_data(haploid: int, whole_sets: int, change: int) -> tuple[str, list[str], str]:
@@ -16,12 +17,15 @@ def question_data(haploid: int, whole_sets: int, change: int) -> tuple[str, list
 	polyploid = f"{set_count} complete chromosome sets ({whole_sets * haploid} total)"
 	cells = [aneuploid, polyploid]
 	random.shuffle(cells)
+	reference_count = cyto_notation_lib.color_text(diploid, cyto_notation_lib.REFERENCE_COLOR)
+	cell_one = cyto_notation_lib.color_text("Cell I", "#00775F")
+	cell_two = cyto_notation_lib.color_text("Cell II", "#460A5C")
 	stem = (
-		f"<p>A diploid species has {diploid} chromosomes. "
-		f"Cell I has {cells[0]}. Cell II has {cells[1]}. Which cells are aneuploid?</p>"
+		f"<p>A diploid species has {reference_count} chromosomes. "
+		f"{cell_one} has {cells[0]}. {cell_two} has {cells[1]}. Which cells are aneuploid?</p>"
 	)
 	# The distractors swap the cells, classify both alike, or classify neither as aneuploid.
-	choices = ["Cell I only", "Cell II only", "Both cells", "Neither cell"]
+	choices = [f"{cell_one} only", f"{cell_two} only", "Both cells", "Neither cell"]
 	answer = choices[cells.index(aneuploid)]
 	return stem, choices, answer
 

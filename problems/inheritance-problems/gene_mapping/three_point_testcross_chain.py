@@ -22,12 +22,17 @@ def gene_label(gene: str, cross: gene_map_class_lib.GeneMappingClass) -> str:
 
 
 #============================================
+def decimal_text(value: fractions.Fraction, places: int) -> str:
+	return f'{float(value):.{places}f}'.rstrip('0').rstrip('.')
+
+
+#============================================
 def frequency_choice(counts: list[int], total: int) -> str:
 	"""Emphasize the offspring counts and show the recombination percentage."""
 	numerator = ' + '.join(f'{count:,}' for count in counts)
 	frequency = fractions.Fraction(100 * sum(counts), total)
 	value = round(frequency, 2)
-	percent = f'{float(value):.2f}'.rstrip('0').rstrip('.')
+	percent = decimal_text(value, 2)
 	relation = '=' if frequency == value else '&asymp;'
 	scale = bptools.colorHTMLText(f'&divide; {total:,} &times; 100', '666666')
 	return f'<strong>({numerator})</strong> {scale} {relation} {percent}%'
@@ -44,21 +49,18 @@ def frequency_question(number: int, stem: str, counts: list[int],
 
 
 #============================================
-def interference_question(number: int, observed: int, expected: fractions.Fraction,
-		single_class: int, single_crossovers: int, *,
-		short_exam: bool = False) -> bptools.item_types.MC:
+def interference_question(number: int, observed: int, total: int,
+		interval_rates: tuple[fractions.Fraction, fractions.Fraction], single_class: int,
+		single_crossovers: int) -> bptools.item_types.MC:
 	"""Test interference once, across the two intervals between the outside genes."""
+	left_rate, right_rate = interval_rates
+	expected = total * left_rate * right_rate
 	# Use the same whole expected count in the displayed formulas and their results.
 	expected_count = round(expected)
 	expected_text = f'{expected_count:,}'
-	if short_exam:
-		premise = ('Use the two shorter recombination frequencies to estimate the double-crossover '
-			'count expected if crossing over occurs independently in the adjacent intervals. ')
-	else:
-		premise = (
-			'If crossing over in the two adjacent intervals occurs independently, '
-			f'the expected number of double-crossover offspring is {expected_text}. '
-		)
+	relation = '=' if expected == expected_count else '&asymp;'
+	expected_calculation = (f'{total:,} &times; {decimal_text(left_rate, 4)} &times; {decimal_text(right_rate, 4)} '
+		f'{relation} {expected_text}')
 	expected_denominator = bptools.colorHTMLText(expected_text, '666666')
 	observed_ratio = f'<strong>{observed:,}</strong> &divide; {expected_denominator}'
 	single_class_ratio = f'<strong>{single_class:,}</strong> &divide; {expected_denominator}'
@@ -82,7 +84,9 @@ def interference_question(number: int, observed: int, expected: fractions.Fracti
 	options = list(choices.values())[:4]
 	answer = options[0]
 	random.shuffle(options)
-	stem = f'<p>{premise}Which calculation gives the crossover interference across these intervals?</p>'
+	stem = ('<p>If crossing over in the two adjacent intervals occurs independently, '
+		f'the expected number of double-crossover offspring is {expected_calculation}. '
+		'Which calculation gives the crossover interference across these intervals?</p>')
 	return bptools.formatBB_MC_Question(number, stem, options, answer)
 
 
@@ -115,12 +119,13 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 	recombinant_counts = {pair: [counts[genotype] for genotype in sorted(genotypes)]
 		for pair, genotypes in recombinants.items()}
 	left, right = (tuple(sorted(pair)) for pair in (order[:2], order[1:]))
+	outside = tuple(sorted(order[::2]))
 	left_counts, right_counts = recombinant_counts[left], recombinant_counts[right]
 	combined = [sum(left_counts), sum(right_counts)]
 	count_options = [*recombinant_counts.values(), combined]
+	gene_pairs = {pair: ' and '.join(gene_label(gene, cross) for gene in pair) for pair in recombinants}
 	for pair, genotypes in recombinants.items():
-		first, second = (gene_label(gene, cross) for gene in pair)
-		gene_pair = f'{first} and {second}'
+		gene_pair = gene_pairs[pair]
 		answers = [label for reciprocal, label in labels.items() if reciprocal[0] in genotypes]
 		parts.append(bptools.formatBB_MA_Question(len(parts) + 1,
 			f'<p>Which two pairs are recombinant for genes {gene_pair}? Choose two answers.</p>',
@@ -129,14 +134,14 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 			stem = f'<p>Which calculation gives the recombination frequency between genes {gene_pair}?</p>'
 			parts.append(frequency_question(len(parts) + 1, stem, recombinant_counts[pair], count_options, total))
 	if short_exam:
-		outside_counts = recombinant_counts[tuple(sorted(order[::2]))]
+		outside_counts = recombinant_counts[outside]
 		options = [
 			outside_counts,
 			outside_counts[:-1], # Omit one recombinant genotype.
 			[*outside_counts, dco_count], # Include double crossovers once.
 			combined, # Add the two shorter frequencies, counting double crossovers twice.
 		]
-		stem = '<p>Which calculation gives the largest of the three pairwise recombination frequencies?</p>'
+		stem = f'<p>Which calculation gives the recombination frequency between genes {gene_pairs[outside]}?</p>'
 		parts.append(frequency_question(len(parts) + 1, stem, outside_counts, options, total))
 
 	orders = {''.join(letters): ' &ndash; '.join(gene_label(gene, cross) for gene in letters)
@@ -154,16 +159,14 @@ def make_chain(short_exam: bool = False) -> bpq_chains.writer.QuestionChain:
 	parts.append(bptools.formatBB_MC_Question(len(parts) + 1,
 		'<p>How many double-crossover offspring were observed?</p>',
 		[count_choices[value] for value in sorted(count_choices)], count_choices[dco_count]))
-	left_rate = fractions.Fraction(sum(left_counts), total)
-	right_rate = fractions.Fraction(sum(right_counts), total)
-	expected = total * left_rate * right_rate
+	interval_rates = {pair: fractions.Fraction(sum(recombinant_counts[pair]), total) for pair in (left, right)}
 	setup = testcross_chain_lib.setup_html(cross)
 	if short_exam:
-		shorter, longer = sorted((round(left_rate, 4), round(right_rate, 4)))
-		expected = total * shorter * longer
-		setup += f'<p>The two shorter recombination frequencies are {float(shorter):.2%} and {float(longer):.2%}.</p>'
-	parts.append(interference_question(len(parts) + 1, dco_count, expected,
-		counts[doubles[0]], sum(left_counts) - dco_count, short_exam=short_exam))
+		frequencies = [f'between genes {gene_pairs[pair]} is {decimal_text(rate * 100, 2)}%'
+			for pair, rate in sorted(interval_rates.items())]
+		setup += f'<p>The recombination frequency {frequencies[0]}, and the frequency {frequencies[1]}.</p>'
+	parts.append(interference_question(len(parts) + 1, dco_count, total,
+		(interval_rates[left], interval_rates[right]), counts[doubles[0]], sum(left_counts) - dco_count))
 	return bpq_chains.writer.QuestionChain(setup, parts)
 
 

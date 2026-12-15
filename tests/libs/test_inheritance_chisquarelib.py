@@ -107,7 +107,7 @@ def test_dihybrid_short_exam_uses_the_prefilled_statistic_for_its_conclusion(mon
 		'The expected offspring phenotype ratio is 9:3:3:1 in the order shown in the table.')
 	worksheet = lxml.html.fragment_fromstring(chain.setup_html, create_parent=True)
 	assert worksheet.xpath('.//tfoot/tr/td[last()]')[0].text_content() == unescape(f'&chi;2 = {total:.2f}')
-	assert chain.parts[2].answer_text == '<code>3 and 7.81</code>'
+	assert chain.parts[2].answer_text == '<code>3</code> <i>and</i> <code>7.81</code>'
 	conclusion = chain.parts[-1]
 	choices = [lxml.html.fragment_fromstring(choice, create_parent=True)
 		for choice in conclusion.choices_list]

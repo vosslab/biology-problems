@@ -4,12 +4,17 @@ import re
 
 import pytest
 import yaml
+from lxml import html
 
 from lib_test_utils import import_from_repo_path
 
 
 FOLDER = "problems/inheritance-problems/cytogenetic_notation"
 cyto_notation_lib = import_from_repo_path(f"{FOLDER}/cyto_notation_lib.py")
+
+
+def visible_text(markup: str) -> str:
+	return html.fragment_fromstring(markup, create_parent=True).text_content()
 
 
 def test_autosomal_change_follows_sex_chromosomes() -> None:
@@ -25,7 +30,7 @@ def test_nondisjunction_key_follows_gamete_counts(
 		first_division: bool, gametes: list[int], failed_structure: str) -> None:
 	nondisjunction = import_from_repo_path(f"{FOLDER}/cyto_nondisjunction_from_gamete_counts.py")
 	stem, _, answer = nondisjunction.question_data(6, first_division)
-	assert list(map(int, re.findall(r"\d+", stem))) == [12, *gametes]
+	assert list(map(int, re.findall(r"\d+", visible_text(stem)))) == [12, *gametes]
 	assert failed_structure in answer.lower()
 	assert answer.endswith("meiosis I" if first_division else "meiosis II")
 
@@ -47,17 +52,22 @@ def test_count_distractor_is_separate_from_reversing_gain_and_loss() -> None:
 def test_reading_a_subband_and_ordering_same_band_choices() -> None:
 	subband = import_from_repo_path(f"{FOLDER}/cyto_band_label_parts.py")
 	band_order = import_from_repo_path(f"{FOLDER}/cyto_band_proximity.py")
-	_, choices, answer = subband.question_data("4q21.23", 5)
-	assert answer == "Region 2, band 1, sub-band 2, subdivision 3"
-	assert "Region 21, band 2, sub-band 3" in choices
-	assert "Region 2, band 1, sub-band 23" in choices
+	stem, choices, answer = subband.question_data("4q21.23", 5)
+	label = html.fragment_fromstring(stem, create_parent=True).find(".//strong")
+	assert label.text_content() == "4q21.23"
+	assert [part.text_content() for part in label] == ["4", "q"]
+	assert visible_text(answer) == "Region 2, band 1, sub-band 2, subdivision 3"
+	assert "Region 21, band 2, sub-band 3" in map(visible_text, choices)
+	assert "Region 2, band 1, sub-band 23" in map(visible_text, choices)
 	assert choices.count(answer) == 1
 
 	bands = [(1, 1, "2"), (1, 1, "1"), (1, 1, "3")]
 	_, proximal = band_order.band_choices("22", "q", bands, "proximal")
 	_, distal = band_order.band_choices("22", "q", bands, "distal")
-	assert ">22q11.1<" in proximal
-	assert ">22q11.3<" in distal
+	assert visible_text(proximal) == "22q11.1"
+	assert visible_text(distal) == "22q11.3"
+	assert f'color: {cyto_notation_lib.REFERENCE_COLOR};">22q<' in proximal
+	assert f'color: {cyto_notation_lib.SUBBAND_COLOR};">.3<' in distal
 
 
 def test_disorder_choices_exclude_equivalent_mosaic_and_keep_distinct_complement() -> None:
@@ -76,6 +86,10 @@ def test_disorder_choices_exclude_equivalent_mosaic_and_keep_distinct_complement
 	assert "mos 45,X[12]/46,XY[8]" in pool.values()
 	assert "two X chromosomes and one Y chromosome" in disorders.describe("47,XXY")
 	assert "one X chromosome and two Y chromosomes" in disorders.describe("47,XYY")
+	styled = disorders.describe(reversed_target, styled=True)
+	assert visible_text(styled) == description
+	assert html.fragment_fromstring(styled, create_parent=True).xpath('.//span/text()') == ['8 of 20', '12 of 20']
+	assert visible_text(cyto_notation_lib.karyotype_html(reversed_target)) == reversed_target
 
 
 def test_translocation_retains_the_chromosome_breakpoint_pairings() -> None:
@@ -112,14 +126,14 @@ def test_bundled_karyotypes_follow_mosaic_order_and_count_rules() -> None:
 def test_rearrangements_distinguish_deletion_extent_and_duplication_orientation() -> None:
 	rearrangements = import_from_repo_path(f"{FOLDER}/cyto_rearrangement_karyotypes.py")
 	_, choices, answer = rearrangements.question_data("del", ("5",), ("q13", "q13"), 5)
-	assert answer == "an interstitial deletion within 5q13"
-	assert "a terminal deletion from 5q13 to the end of the long arm" in choices
+	assert visible_text(answer) == "an interstitial deletion within 5q13"
+	assert "a terminal deletion from 5q13 to the end of the long arm" in map(visible_text, choices)
 	_, choices, answer = rearrangements.question_data("dup", ("1",), ("p31", "p34"), 2)
-	assert answer == "a tandem duplication from 1p34 to 1p31 in the reverse orientation"
-	assert "a tandem duplication from 1p34 to 1p31 in the original orientation" in choices
+	assert visible_text(answer) == "a tandem duplication from 1p34 to 1p31 in the reverse orientation"
+	assert "a tandem duplication from 1p34 to 1p31 in the original orientation" in map(visible_text, choices)
 	stem, _, answer = rearrangements.question_data("rob", ("13", "21"), ("q10", "q10"), 5)
-	assert ">45," in stem and "rob(13;21)(q10;q10)" in stem
-	assert answer == "a Robertsonian translocation joining the long arms of chromosomes 13 and 21"
+	assert visible_text(stem).startswith("45,") and "rob(13;21)(q10;q10)" in visible_text(stem)
+	assert visible_text(answer) == "a Robertsonian translocation joining the long arms of chromosomes 13 and 21"
 
 
 @pytest.mark.parametrize("event", [

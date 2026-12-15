@@ -998,18 +998,22 @@ class GeneMappingClass:
 		if emphasize_counts:
 			denominator = bptools.colorHTMLText(f'&divide; {total_str}', '666666')
 			choice_text = f'<strong>{numerator_str}</strong> {denominator} = '
-			choice_text += f'{val_sum:,d} {denominator} = '
+			choice_text += f'{val_sum:,d} {denominator} '
 		else:
 			choice_text = f'<sup>{numerator_str}</sup>/<sub>{total_str}</sub> = '
 			choice_text += f'<sup>{val_sum:,d}</sup>/<sub>{total_str}</sub> = '
 
 		# Calculate the fraction as a decimal and convert to centiMorgans (cM)
 		float_val = val_sum / float(self.progeny_count_int)
-		choice_text += f'{float_val:.4f} = '  # Show the fraction as a decimal
-
-		# Display the final genetic distance in cM
-		distance_text = f'{float_val*100:.2f} cM'
-		choice_text += distance_text if emphasize_counts else f'<strong>{distance_text}</strong>'
+		rate = f'{float_val:.4f}'
+		distance = f'{float_val * 100:.2f}'
+		if emphasize_counts:
+			rate = rate.rstrip('0').rstrip('.')
+			distance = distance.rstrip('0').rstrip('.')
+			relation = '=' if round(float_val, 4) == float_val else '&asymp;'
+			choice_text += f'{relation} {rate} = {distance} cM'
+		else:
+			choice_text += f'{rate} = <strong>{distance} cM</strong>'
 
 		return choice_text
 
