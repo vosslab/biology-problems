@@ -15,7 +15,6 @@ def test_yaml_make_match_sets_permuteMatchingPairs_exclude_pairs_and_replacement
 	random.seed(0)
 
 	yaml_data = {
-		"keys as choices": False,
 		"matching pairs": {
 			"A": "alpha",
 			"B": "beta",
@@ -42,21 +41,16 @@ def test_yaml_make_match_sets_permuteMatchingPairs_exclude_pairs_and_replacement
 	assert all("alpha" not in q for q in questions)
 
 
-def test_yaml_matching_defaults_to_keys_as_choices(monkeypatch):
+def test_yaml_matching_auto_colors_keys_and_preserves_descriptions():
 	module = import_from_repo_path('matching_sets/yaml_match_to_bbq.py')
-	monkeypatch.setattr(bptools, 'formatBB_MAT_Question',
-		lambda _n, question, prompts, choices: (question, prompts, choices))
 	bank = {
 		'keys description': 'titles',
 		'values description': 'clues',
-		'matching pairs': {'Movie A': ['First clue', 'Alternate clue'], 'Movie B': ['Second clue']},
-		'unused choices': ['Movie C'],
+		'matching pairs': {'Movie A': ['First clue'], 'Movie B': ['<em>Second clue</em>']},
 	}
-	for question, prompts, choices in module.permuteMatchingPairs(bank, num_choices=2):
-		assert 'clues with their corresponding titles' in question
-		assert choices[-1] == 'Movie C'
-		assert set(choices[:-1]) == set(bank['matching pairs'])
-		assert all(prompt in bank['matching pairs'][title] for prompt, title in zip(prompts, choices[:-1], strict=True))
+	item = module.permuteMatchingPairs(bank, num_choices=2)[0]
+	assert all('color:' in prompt for prompt in item.prompts_list)
+	assert set(item.choices_list) == {'First clue', '<em>Second clue</em>'}
 
 
 def test_yaml_make_which_one_multiple_choice_makeQuestions2_nonflip_and_flip(monkeypatch):

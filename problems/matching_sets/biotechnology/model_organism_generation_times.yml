@@ -11,7 +11,6 @@ replacement_rules:
 dbsubject: Biotechnology
 
 items to match per question: 3
-keys as choices: false
 
 key description: model organism
 keys description: model organisms

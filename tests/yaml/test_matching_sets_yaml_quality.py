@@ -36,10 +36,6 @@ def test_matching_key_length_warning_counts_visible_characters(tmp_path):
 	assert "5 > 4 visible characters" in issue.message
 	assert "'Tiny'" in issue.message
 
-	data["keys as choices"] = False
-	bank.write_text(yaml.safe_dump(data))
-	assert checker.validate_yaml_path(bank) == []
-
 
 def _exclude_pair_set(doc):
 	excluded = set()

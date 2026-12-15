@@ -49,6 +49,8 @@
   banks whose values are short or intentionally shared answers.
 - Document short keys and longer descriptions in the matching authoring guide and warn
   when a key is longer than a description in the default orientation.
+- Restore the December 10 YMATCH generator and its key-to-prompt orientation.
+- Use the standard YMATCH directions for the Disney movie bank.
 - Document and test the whole-number distance defaults for all four gene-mapping chains.
 
 ### Fixes and Maintenance

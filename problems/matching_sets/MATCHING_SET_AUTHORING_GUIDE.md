@@ -43,13 +43,13 @@ If your goal is to test conceptual claims, misconception discrimination, or "whi
 
 Each YAML file defines:
 
-- A set of **keys** (short terms or titles that become the choice bank by default)
-- A set of **values** (descriptions, with one variant drawn per key for each question)
+- A set of **keys** (short terms or titles)
+- A set of **descriptions**, stored as YAML values. Each question draws one description per key.
 - Optional rules that control wording, formatting, and "do not place these together" exclusions
 
 ### Required Top-Level Keys
 
-- `matching pairs`: a mapping of `key -> list of values`
+- `matching pairs`: a mapping from each key to its list of descriptions
 - `key description` and `keys description`: singular and plural phrases for the key side
 - `value description` and `values description`: singular and plural phrases for the value side
 
@@ -57,25 +57,23 @@ Each YAML file defines:
 
 Internally, a matching question is represented as:
 
-- `prompts_list`: the descriptions students match to the choices. These become numbered
-  blanks in a printed exam.
-- `choices_list`: the short terms or titles. These become lettered choices in a printed exam.
+- `prompts_list`: the YAML keys, printed as numbered prompts.
+- `choices_list`: the selected descriptions, printed as lettered choices.
 
-The default maps YAML keys to `choices_list` and the selected description variants to
-`prompts_list`. Set `keys as choices: false` when the bank intentionally uses its values as
-choices, for example when several keys share a category as their answer.
+The Genetics Final's Disney bonus uses the movie-title keys as lettered choices and the
+plot descriptions as numbered prompts.
 
-## Deterministic Prompt Colors (default behavior)
+## Deterministic Key Colors
 
-For MATCH questions, this repo will automatically color `prompts_list` using a deterministic color wheel, to make matching tables easier to scan.
+YMATCH automatically colors the YAML keys. Descriptions retain formatting supplied by the
+author.
 
-- Colors are assigned deterministically by sorting prompts alphabetically, so the same prompt set gets the same colors run-to-run.
-- If any prompt already contains HTML color markup (for example `<span style="color: ...">`), automatic prompt coloring is disabled for the entire question (so author-chosen colors are preserved).
+- The same set of keys receives the same colors across draws.
+- If a key already contains HTML color markup, YMATCH keeps the authored key colors.
 
 ### Common Optional Top-Level Keys
 
 - `items to match per question`: how many key/value pairs appear in each matching question (default is `5` in the scripts)
-- `keys as choices`: defaults to `true` for matching questions. Set it to `false` to use the values as choices.
 - `question override`: HTML/text that replaces the default question prompt
 - `replacement_rules`: a mapping of literal substring replacements (often used for coloring or consistent formatting)
 - `exclude pairs`: a list of 2-item lists like `[key_a, key_b]` to prevent those two keys from appearing in the same question. `null` means no exclusions. `exclude_pairs` is accepted as the same field. The list must be shorter than the list of keys. Do not add an exclude pair for every wording of one choice.
@@ -106,8 +104,8 @@ matching pairs:
 Notes:
 
 - Each key must map to a YAML list (even if you only have one value).
-- For each generated question, the generator will pick **one** value per key (randomly from that key's list).
-- For the default orientation, keep the key no longer than **each** of its descriptions:
+- For each generated question, the generator draws **one** description from each selected key's list.
+- Keep the key no longer than **each** of its descriptions:
   `len(key) <= len(description)`. Count visible characters after stripping HTML markup,
   decoding entities, and normalizing whitespace. The YAML checker warns about longer keys.
 - Values may contain HTML (for example `<sub>`, `<strong>`, `<p>`) and/or HTML entities (for example `&Delta;`).

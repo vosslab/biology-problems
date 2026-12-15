@@ -57,7 +57,6 @@ ALLOWED_KEYS = {
 	"exclude_pairs",
 	"items to match per question",
 	"key description",
-	"keys as choices",
 	"keys description",
 	"learning_objective",
 	"matching pairs",
@@ -162,11 +161,6 @@ def _validate_matching_sets_yaml(yaml_path, doc):
 			)
 		)
 		return issues
-
-	keys_as_choices = doc.get("keys as choices", True)
-	if not isinstance(keys_as_choices, bool):
-		issues.append(YamlIssue(yaml_path=yaml_path, severity="ERROR",
-			message="`keys as choices` must be a boolean"))
 
 	if doc.get("question override", None) is None:
 		for required_key in ("keys description", "values description"):
@@ -295,13 +289,12 @@ def _validate_matching_sets_yaml(yaml_path, doc):
 				)
 			)
 		else:
-			correct_choices = set(matching_pairs) if keys_as_choices else set()
-			if not keys_as_choices:
-				for value in matching_pairs.values():
-					if isinstance(value, str):
-						correct_choices.add(value)
-					elif isinstance(value, list):
-						correct_choices.update(item for item in value if isinstance(item, str))
+			correct_choices = set()
+			for value in matching_pairs.values():
+				if isinstance(value, str):
+					correct_choices.add(value)
+				elif isinstance(value, list):
+					correct_choices.update(item for item in value if isinstance(item, str))
 			seen_unused = set()
 			for idx, item in enumerate(unused_choices, start=1):
 				if not isinstance(item, str) or item.strip() == "":
@@ -384,7 +377,7 @@ def _validate_matching_sets_yaml(yaml_path, doc):
 					message="`matching pairs` values must be a string or list of strings",
 				)
 			)
-		if keys_as_choices is True and isinstance(key, str) and key.strip():
+		if isinstance(key, str) and key.strip():
 			key_length = _visible_length(key)
 			descriptions = value if isinstance(value, list) else [value]
 			for description in descriptions:

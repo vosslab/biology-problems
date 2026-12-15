@@ -24,7 +24,6 @@ replacement_rules:
 dbsubject: Biotechnology
 
 items to match per question: 8
-keys as choices: false
 
 key description: scientific name
 keys description: scientific names

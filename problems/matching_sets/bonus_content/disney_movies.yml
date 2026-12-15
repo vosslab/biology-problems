@@ -6,8 +6,6 @@ key description: Disney or Pixar movie
 keys description: Disney and Pixar movies
 value description: plot clue
 values description: plot clues
-question override: >-
-  <p>Bonus: Match each plot clue to its Disney or Pixar movie.</p>
 
 matching pairs:
   Snow White and the Seven Dwarfs:
