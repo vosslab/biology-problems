@@ -67,6 +67,13 @@
 - Apply automatic color to YMATCH's lettered choices while preserving authored styling on its
   numbered prompts.
 
+## 2026-12-16
+
+### Fixes and Maintenance
+
+- Give karyotype notation-to-description questions their own export filename so both
+  directions can be generated in the same directory.
+
 ## 2026-12-15
 
 ### Behavior or Interface Changes

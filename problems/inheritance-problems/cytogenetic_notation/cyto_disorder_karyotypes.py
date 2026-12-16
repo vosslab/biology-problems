@@ -177,7 +177,8 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> None:
 	args = parse_arguments()
-	outfile = bptools.make_outfile(f"{args.num_choices}_choices")
+	direction = "notation-to-description" if args.question_mode == "notation_to_description" else None
+	outfile = bptools.make_outfile(direction, f"{args.num_choices}_choices")
 	bptools.collect_and_write_questions(write_question, args, outfile)
 
 
